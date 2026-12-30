@@ -28,7 +28,7 @@ Repository- und Actions-Berechtigungen auf das Notwendige beschränken. Nur der 
 
 Unit- und Integrationstests verwenden den festen Admidio-Stand gemäß [Entwicklung](ENTWICKLUNG.md). Integrationsjobs laufen auf getrennten temporären Runnern, jeweils mit einer neuen Datenbank `admidio_test` und lokalem Mailpit; keine Zugangsdaten zu Produktion oder externem SMTP verwenden. Dienstpasswörter sind kurzlebige laufbezogene Werte. Die Testskripte löschen und erstellen Testtabellen bewusst neu. Core-Abhängigkeiten werden aus der Lock-Datei installiert. Datenbank-Image-Serien und Mailpit folgen dem vorgelagerten Testaufbau; bei Fehleranalyse tatsächliche Image-Versionen dokumentieren.
 
-Der zentrale PHPStan-Workflow installiert nicht alle Admidio-Entwicklungsabhängigkeiten. Bekannte Einschränkungen betreffen PHPUnit-Aufrufe und Laufzeitkonstanten. Tatsächliches Ergebnis auswerten; ein Fehler ist ein Befund und kein Grund zur pauschalen Unterdrückung. Semgrep bleibt bis zur Befundsichtung beratend. Die Unit-Tests prüfen zusätzlich Manifest und Sprachplatzhalter.
+Der reguläre lokale Code-Check installiert die Core-Entwicklungsabhängigkeiten und lädt die ausschließlich für die Analyse nachgebildeten Laufzeitkonstanten. Er prüft zusätzlich die XML-Sprachdateien auf leere Werte, Duplikate und Schlüsselgleichheit. Der zentrale Workflow v1.3.0 bleibt als manuelle Diagnose verfügbar, da er diese Core-Abhängigkeiten noch nicht installiert. Fehler nicht pauschal unterdrücken. Semgrep bleibt bis zur Befundsichtung beratend. Die Unit-Tests prüfen zusätzlich Manifest und Sprachplatzhalter.
 
 ## Nachweise und ausstehende Prüfungen
 

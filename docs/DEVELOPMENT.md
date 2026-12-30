@@ -19,12 +19,13 @@ Keep the version in `plugin.json`, both READMEs and both changelogs aligned. The
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
 | `php-check.yml` | Every push, manual run | PHP syntax, 8.2 and 8.6 |
-| `code-check.yml` | PR to main, push to main, manual run | Language parity and PHPStan level 2 against a fixed Admidio revision |
+| `code-check.yml` | PR to main, push to main, manual run | Language parity and PHPStan level 2 with installed core dependencies |
+| `code-check-central.yml` | Manual diagnostic | Central language parity/PHPStan without installed core dependencies |
 | `security-scan.yml` | PR to main, push to main, weekly, manual run | Gitleaks and Semgrep; Semgrep findings currently advisory |
 | `plugin-tests.yml` | PR to main, push to main, manual run | Metadata, unit tests and parallel MariaDB / PostgreSQL integration tests |
 | `release.yml` | Version tag | Changelog parity, release metadata, ZIP validation and publication |
 
-All four reusable calls use the version-specific central workflow release `v1.3.0`. Core-based tests and static analysis currently use Admidio commit `ac0a608ec649d50b4ab75b6f9df2426a50e6b62d`. Updating that revision requires checking the results again. PHPStan findings may include unresolved core runtime constants, dependencies or PHPUnit types; do not silently suppress failures. See [quality and release assurance](QUALITY.md).
+All four reusable calls use the version-specific central workflow release `v1.3.0`. Core-based tests and static analysis currently use Admidio commit `ac0a608ec649d50b4ab75b6f9df2426a50e6b62d`. Updating that revision requires checking the results again. Use the local code check for the regular gate and the central diagnostic to assess upstream workflow compatibility. See [quality and release assurance](QUALITY.md).
 
 ## Local tests
 

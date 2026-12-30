@@ -1,0 +1,22 @@
+parameters:
+    level: 2
+    paths:
+        - ..
+    excludePaths:
+        - ../vendor (?)
+        - ../libs (?)
+        - phpstan-bootstrap.php
+    scanDirectories:
+        - ../../../src
+        - ../../../system
+        - ../../../tests
+    bootstrapFiles:
+        - ../../../vendor/autoload.php
+        - ../tests/autoload.php
+        - phpstan-bootstrap.php
+    dynamicConstantNames:
+        - DATE_NOW
+        - DATETIME_NOW
+        - TABLE_PREFIX
+        - ADMIDIO_URL
+        - ADMIDIO_PATH
