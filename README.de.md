@@ -80,7 +80,7 @@ Beim **Deaktivieren** bleiben alle Daten erhalten. Beim **Entfernen** löscht da
 
 - [Anleitung](docs/ANLEITUNG.md): Rechenregeln, Module und alle Seiten · [Englische Übersicht](docs/GUIDE.md)
 - [Umstieg von Mitgliedsbeitrag](docs/UMSTIEG-MITGLIEDSBEITRAG.md) · [Englische Übersicht](docs/MIGRATION.md)
-- [Prüfanleitung](docs/PRUEFUNG.md) · [Englischer Testleitfaden](docs/TESTING.md)
+- Prüfanleitung [Deutsch](docs/PRUEFUNG.md) / [English](docs/TESTING-MANUAL.md) · [Automatisierte Tests](docs/TESTING.md)
 - [Offene Fragen und Entscheidungen](docs/OFFENE-FRAGEN.md)
 - [Dokumentationsverzeichnis und Übersetzungsstatus](docs/INDEX.md)
 

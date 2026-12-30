@@ -78,11 +78,11 @@ Only in a test installation, and with a backup.
 
 ## Documentation
 
-The following documentation is available; detailed historical planning documents and manual test steps remain in German until their translations are reviewed:
+The following documentation is available; detailed historical planning documents remain in German until their translations are reviewed:
 
 - [English user guide](docs/GUIDE.md) · [Detailed German guide](docs/ANLEITUNG.md)
 - [Migration overview](docs/MIGRATION.md) · [Detailed German migration guide](docs/UMSTIEG-MITGLIEDSBEITRAG.md)
-- [English testing guide](docs/TESTING.md) · [Detailed German manual test guide](docs/PRUEFUNG.md)
+- [Automated testing guide](docs/TESTING.md) · Manual checklist [English](docs/TESTING-MANUAL.md) / [Deutsch](docs/PRUEFUNG.md)
 - [Open questions and decisions](docs/OFFENE-FRAGEN.md) (German historical record)
 - [Documentation index and translation status](docs/INDEX.md)
 

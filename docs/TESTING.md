@@ -1,6 +1,6 @@
 # Testing Finance
 
-**English** · [Deutsch: detailed manual test instructions](PRUEFUNG.md)
+**English** · [Manual checklist (EN)](TESTING-MANUAL.md) · [Deutsche Prüfanleitung](PRUEFUNG.md)
 
 ## Safety
 
@@ -21,7 +21,7 @@ Repeat integration for each database backend with its own credentials, never the
 
 ## Manual acceptance scope
 
-The detailed German [manual checklist](PRUEFUNG.md) remains the reference for individual steps; this English index does not claim that those steps have been executed. Record expected vs observed behavior and evidence for each category.
+The detailed manual checklist is available in [English](TESTING-MANUAL.md) and [German](PRUEFUNG.md). This index and the translation do not claim that those steps have been executed. Record expected vs observed behavior and evidence for each category.
 
 | Section | Scope |
 | --- | --- |

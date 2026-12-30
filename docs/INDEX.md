@@ -8,7 +8,7 @@ Current operational documentation / Aktuelle Betriebs- und Entwicklungsdokumenta
 | --- | --- | --- | --- |
 | User guide / Anleitung | [Guide](GUIDE.md) | [Anleitung](ANLEITUNG.md) | All functional areas / Alle Funktionsbereiche |
 | Migration / Umstieg | [Migration](MIGRATION.md) | [Umstieg](UMSTIEG-MITGLIEDSBEITRAG.md) | Main migration checklist / Wesentliche Umstiegscheckliste |
-| Testing / Prüfung | [Testing](TESTING.md) | [Prüfanleitung](PRUEFUNG.md) | English automated and manual scope overview; German detailed steps / Englische Übersicht, deutsche Einzelschritte |
+| Testing / Prüfung | [Testing](TESTING.md) · [Manual checklist](TESTING-MANUAL.md) | [Prüfanleitung](PRUEFUNG.md) | All 35 numbered sections, 171 checkbox steps / Alle 35 nummerierten Abschnitte, 171 Prüfschritte |
 | Development / Entwicklung | [Development](DEVELOPMENT.md) | [Entwicklung](ENTWICKLUNG.md) | Matched / Abgeglichen |
 | Quality and releases / Qualität und Freigabe | [Quality](QUALITY.md) | [Qualität](QUALITAET.md) | Matched / Abgeglichen |
 | Changelog / Änderungen | [Changelog](../CHANGELOG.md) | [Änderungen](../CHANGELOG.de.md) | Version parity checked / Versionsabgleich geprüft |
@@ -20,4 +20,4 @@ Historical design and decision records / Historische Entwurfs- und Entscheidungs
 - [Cash book takeover plan / Übernahmeplan Kassenbuch (DE)](UEBERNAHMEPLAN-KASSENBUCH.md)
 - [Membership fee takeover plan / Übernahmeplan Mitgliedsbeitrag (DE)](UEBERNAHMEPLAN-MITGLIEDSBEITRAG.md)
 
-The historical records and individual manual test steps still require full English translations; the English operating guides do not supersede the original decision records. / Die historischen Unterlagen und manuellen Einzelschritte benötigen noch vollständige englische Übersetzungen; die englischen Betriebsleitfäden ersetzen keine ursprünglichen Entscheidungsprotokolle.
+The historical records still require full English translations; the English operating guides do not supersede the original decision records. / Die historischen Unterlagen benötigen noch vollständige englische Übersetzungen; die englischen Betriebsleitfäden ersetzen keine ursprünglichen Entscheidungsprotokolle.

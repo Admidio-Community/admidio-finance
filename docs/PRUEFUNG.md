@@ -1,5 +1,7 @@
 # Prüfanleitung für 0.4.23-dev.1 bis 0.4.63-dev.1
 
+[English](TESTING-MANUAL.md) · **Deutsch** · [Automatisierte Tests / Automated tests](TESTING.md)
+
 Stand 29.12.2026. Jeder Abschnitt prüft eine Neuerung und lässt sich einzeln abhaken. Nichts davon ist für den Produktivbetrieb freigegeben.
 
 ## Vorbereitung

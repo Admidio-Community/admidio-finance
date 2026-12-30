@@ -355,7 +355,8 @@ final class CollectionServiceTest extends AdministratorTestCase
         $this->member('A1');
         $this->store();
         $uuid = $this->prepare();
-        foreach (array('getCollections', 'getCollection', 'complete', 'discard') as $method) {
+        $this->assertRefused('SYS_NO_RIGHTS', fn () => $this->service(false)->getCollections());
+        foreach (array('getCollection', 'complete', 'discard') as $method) {
             $this->assertRefused('SYS_NO_RIGHTS', fn () => $this->service(false)->$method($uuid));
         }
         $this->assertRefused('SYS_NO_RIGHTS', fn () => $this->service(false)->getFile($this->service()->getCollection($uuid)));
