@@ -44,7 +44,6 @@ Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht 
 
 | Nr. | Frage | So ist es heute | Vorschlag |
 | --- | --- | --- | --- |
-| E-14 | Was wird aus dem bisherigen Kassenbuch? | Es bleibt zum Nachschlagen. | Nach dem Probelauf archivieren. |
 | E-15 | Sollen Kassenbuch und Veranstaltungsplanung verbunden werden? | Nein. Eine eigene Barkasse je Veranstaltung geht. | Erst nach dem Probelauf. |
 | E-16 | Wann wird aus 0.4 eine 0.5 oder 1.0? | Nur die dritte Stelle zählt hoch. | Nach einem fehlerfreien Probelauf. |
 
