@@ -1,0 +1,286 @@
+{
+    "id": "finance",
+    "name": "PLG_FINANCE_NAME",
+    "description": "PLG_FINANCE_DESCRIPTION",
+    "version": "0.4.65-dev.1",
+    "author": "Fritze1974",
+    "url": "https://github.com/Admidio-Community/admidio-finance",
+    "icon": "bi-cash-coin",
+    "menuParent": "modules",
+    "requires": {
+        "admidio": ">=6.1 <7",
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "AdmidioPlugin\\Finance\\": "src/"
+    },
+    "settings": {
+        "finance_roles_manage": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES",
+            "description": "PLG_FINANCE_SETTING_ROLES_DESC"
+        },
+        "finance_age_key_date": {
+            "type": "enum",
+            "values": {
+                "year_end": "PLG_FINANCE_KEY_DATE_YEAR_END",
+                "year_start": "PLG_FINANCE_KEY_DATE_YEAR_START",
+                "birthday": "PLG_FINANCE_KEY_DATE_BIRTHDAY"
+            },
+            "default": "year_end",
+            "label": "PLG_FINANCE_SETTING_KEY_DATE",
+            "description": "PLG_FINANCE_SETTING_KEY_DATE_DESC"
+        },
+        "finance_age_key_date_offset": {
+            "type": "string",
+            "default": "0",
+            "label": "PLG_FINANCE_SETTING_KEY_DATE_OFFSET",
+            "description": "PLG_FINANCE_SETTING_KEY_DATE_OFFSET_DESC"
+        },
+        "finance_payer_relation_type": {
+            "type": "string",
+            "default": ""
+        },
+        "finance_entry_field": {
+            "type": "string",
+            "default": ""
+        },
+        "finance_entry_date": {
+            "type": "enum",
+            "values": {
+                "acceptance": "PLG_FINANCE_ENTRY_DATE_ACCEPTANCE",
+                "resolution": "PLG_FINANCE_ENTRY_DATE_RESOLUTION"
+            },
+            "default": "acceptance",
+            "label": "PLG_FINANCE_SETTING_ENTRY_DATE",
+            "description": "PLG_FINANCE_SETTING_ENTRY_DATE_DESC"
+        },
+        "finance_cash_final": {
+            "type": "enum",
+            "values": {
+                "now": "PLG_FINANCE_CASH_FINAL_NOW",
+                "month": "PLG_FINANCE_CASH_FINAL_MONTH"
+            },
+            "default": "now",
+            "label": "PLG_FINANCE_SETTING_CASH_FINAL",
+            "description": "PLG_FINANCE_SETTING_CASH_FINAL_DESC"
+        },
+        "finance_year_begin": {
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 12,
+            "label": "PLG_FINANCE_SETTING_YEAR_BEGIN",
+            "description": "PLG_FINANCE_SETTING_YEAR_BEGIN_DESC"
+        },
+        "finance_minimum_amount": {
+            "type": "string",
+            "default": "0",
+            "label": "PLG_FINANCE_SETTING_MINIMUM",
+            "description": "PLG_FINANCE_SETTING_MINIMUM_DESC"
+        },
+        "finance_maximum_amount": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_MAXIMUM",
+            "description": "PLG_FINANCE_SETTING_MAXIMUM_DESC"
+        },
+        "finance_round_down": {
+            "type": "boolean",
+            "default": false,
+            "label": "PLG_FINANCE_SETTING_ROUND_DOWN",
+            "description": "PLG_FINANCE_SETTING_ROUND_DOWN_DESC"
+        },
+        "finance_roles_audit": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_AUDIT",
+            "description": "PLG_FINANCE_SETTING_ROLES_AUDIT_DESC"
+        },
+        "finance_roles_deputy": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_DEPUTY",
+            "description": "PLG_FINANCE_SETTING_ROLES_DEPUTY_DESC"
+        },
+        "finance_roles_expenses": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_EXPENSES",
+            "description": "PLG_FINANCE_SETTING_ROLES_EXPENSES_DESC"
+        },
+        "finance_deputy_days": {
+            "type": "integer",
+            "default": 30,
+            "min": 1,
+            "max": 365,
+            "label": "PLG_FINANCE_SETTING_DEPUTY_DAYS",
+            "description": "PLG_FINANCE_SETTING_DEPUTY_DAYS_DESC"
+        },
+        "finance_audit_mails": {
+            "type": "boolean",
+            "default": false,
+            "label": "PLG_FINANCE_SETTING_AUDIT_MAILS",
+            "description": "PLG_FINANCE_SETTING_AUDIT_MAILS_DESC"
+        },
+        "finance_report_head": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_REPORT_HEAD",
+            "description": "PLG_FINANCE_SETTING_REPORT_HEAD_DESC"
+        },
+        "finance_retention_years": {
+            "type": "integer",
+            "default": 10,
+            "min": 0,
+            "max": 99,
+            "label": "PLG_FINANCE_SETTING_RETENTION",
+            "description": "PLG_FINANCE_SETTING_RETENTION_DESC"
+        },
+        "finance_statement_months": {
+            "type": "integer",
+            "default": 24,
+            "min": 0,
+            "max": 120,
+            "label": "PLG_FINANCE_SETTING_STATEMENTS",
+            "description": "PLG_FINANCE_SETTING_STATEMENTS_DESC"
+        },
+        "finance_roles_numbers": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_NUMBERS",
+            "description": "PLG_FINANCE_SETTING_ROLES_NUMBERS_DESC"
+        },
+        "finance_member_number_format": {
+            "type": "string",
+            "default": "#",
+            "label": "PLG_FINANCE_SETTING_NUMBER_FORMAT",
+            "description": "PLG_FINANCE_SETTING_NUMBER_FORMAT_DESC"
+        },
+        "finance_member_number_last": {
+            "type": "string",
+            "default": ""
+        },
+        "finance_roles_duty": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_DUTY",
+            "description": "PLG_FINANCE_SETTING_ROLES_DUTY_DESC"
+        },
+        "finance_roles_exclusive": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_EXCLUSIVE",
+            "description": "PLG_FINANCE_SETTING_ROLES_EXCLUSIVE_DESC"
+        },
+        "finance_payments": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_associations": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_cash_book": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_cash_items": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_cash_donations": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_cash_tax": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_cash_datev": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_tax_limit_before": {
+            "type": "integer",
+            "default": 25000,
+            "min": 0,
+            "max": 10000000,
+            "label": "PLG_FINANCE_SETTING_TAX_BEFORE",
+            "description": "PLG_FINANCE_SETTING_TAX_BEFORE_DESC"
+        },
+        "finance_tax_limit_now": {
+            "type": "integer",
+            "default": 100000,
+            "min": 0,
+            "max": 10000000,
+            "label": "PLG_FINANCE_SETTING_TAX_NOW",
+            "description": "PLG_FINANCE_SETTING_TAX_NOW_DESC"
+        },
+        "finance_cash_audit": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_payment_requests": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_direct_debit": {
+            "type": "boolean",
+            "default": false
+        },
+        "finance_roles_accounts": {
+            "type": "roles",
+            "default": [],
+            "label": "PLG_FINANCE_SETTING_ROLES_ACCOUNTS",
+            "description": "PLG_FINANCE_SETTING_ROLES_ACCOUNTS_DESC"
+        },
+        "finance_mandate_prefix": {
+            "type": "string",
+            "default": "M-",
+            "label": "PLG_FINANCE_SETTING_MANDATE_PREFIX",
+            "description": "PLG_FINANCE_SETTING_MANDATE_PREFIX_DESC"
+        },
+        "finance_mandate_number": {
+            "type": "enum",
+            "values": {
+                "id": "PLG_FINANCE_MANDATE_NUMBER_ID",
+                "member_number": "PLG_FINANCE_MANDATE_NUMBER_MEMBER"
+            },
+            "default": "id",
+            "label": "PLG_FINANCE_SETTING_MANDATE_NUMBER",
+            "description": "PLG_FINANCE_SETTING_MANDATE_NUMBER_DESC"
+        },
+        "finance_purpose_names": {
+            "type": "boolean",
+            "default": false,
+            "label": "PLG_FINANCE_SETTING_PURPOSE_NAMES",
+            "description": "PLG_FINANCE_SETTING_PURPOSE_NAMES_DESC"
+        },
+        "finance_creditor_name": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_CREDITOR_NAME",
+            "description": "PLG_FINANCE_SETTING_CREDITOR_NAME_DESC"
+        },
+        "finance_creditor_id": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_CREDITOR_ID",
+            "description": "PLG_FINANCE_SETTING_CREDITOR_ID_DESC"
+        },
+        "finance_creditor_iban": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_CREDITOR_IBAN",
+            "description": "PLG_FINANCE_SETTING_CREDITOR_IBAN_DESC"
+        },
+        "finance_creditor_bic": {
+            "type": "string",
+            "default": "",
+            "label": "PLG_FINANCE_SETTING_CREDITOR_BIC",
+            "description": "PLG_FINANCE_SETTING_CREDITOR_BIC_DESC"
+        }
+    }
+}

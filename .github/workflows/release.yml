@@ -1,0 +1,20 @@
+# Build a release as soon as a tag like v1.0.0 is pushed.
+# The actual steps are maintained centrally in Admidio-Community/admidio-plugin-workflows.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-release.yml@v1
+    with:
+      plugin-name: finance
+      release-title: 'Finance for Admidio (finance)'
+      install-note-de: 'Vor einem Update eine Datensicherung anlegen.'
+      install-note-en: 'Create a backup before updating.'

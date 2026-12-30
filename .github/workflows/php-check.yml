@@ -1,0 +1,16 @@
+# PHP check on every push, with the oldest and the newest supported PHP version.
+# The actual steps are maintained centrally in Admidio-Community/admidio-plugin-workflows.
+name: PHP-Check
+
+on:
+  push:
+    branches: [ '**' ]
+
+permissions:
+  contents: read
+
+jobs:
+  php-check:
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-php-check.yml@v1
+    with:
+      php-versions: '["8.2", "8.6"]'

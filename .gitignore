@@ -1,0 +1,19 @@
+# built packages
+*.zip
+release-notes.md
+
+# local configuration and credentials
+.env
+.env.*
+config.php
+
+# database dumps and logs
+*.sql.gz
+*.dump
+*.log
+
+# operating system and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

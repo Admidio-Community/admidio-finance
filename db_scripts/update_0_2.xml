@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<update>
+    <step id="10">ALTER TABLE %PREFIX%_finance_tariffs ADD COLUMN ftr_replaces varchar(500)</step>
+    <step id="20">DELETE FROM %PREFIX%_preferences WHERE prf_name = 'finance_begin'</step>
+    <step>stop</step>
+</update>

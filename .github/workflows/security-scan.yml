@@ -1,0 +1,19 @@
+# Security scan on push, on pull requests and once a week.
+# The actual steps are maintained centrally in Admidio-Community/admidio-plugin-workflows.
+name: Admidio Plugin Security Scan
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  security-scan:
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-security-scan.yml@v1

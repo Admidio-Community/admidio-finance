@@ -1,0 +1,108 @@
+![Banner des Admidio-Plugins für Mitgliedsbeiträge und Kassenbuch: links Logo und Titel, rechts Beispiele für eine Beitragsliste und ein Kassenbuch](docs/images/banner-dark.webp)
+
+# Finanzen – Plugin für Admidio
+
+[English](README.md) · **Deutsch**
+
+[![Admidio 6.1](https://img.shields.io/badge/Admidio-6.1-237887?style=flat-square&labelColor=555555)](https://www.admidio.org/)
+[![PHP 8.2 oder neuer](https://img.shields.io/badge/PHP-8.2%2B-61659A?style=flat-square&labelColor=555555)](#voraussetzungen)
+[![Lizenz GPL-2.0](https://img.shields.io/badge/Lizenz-GPL--2.0-20753A?style=flat-square&labelColor=555555)](LICENSE)
+
+Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidio.org/) nutzen: Beiträge aus einer Tarifliste berechnen, Zahlungen erfassen, SEPA-Lastschriften einziehen und die Vereinskasse führen.
+
+> **In Entwicklung:** nicht für den Produktivbetrieb freigegeben. Bitte nur in einer Testinstallation ausprobieren.
+> Dies ist kein offizielles Projekt des Admidio-Teams.
+
+## Projektstatus
+
+| Punkt | Angabe |
+| --- | --- |
+| Version | Version 0.4.65-dev.1 |
+| Plugin-ID und Ordner | `finance` |
+| Name im Menü | Finanzen |
+| Sprachen der Oberfläche | Englisch, Deutsch (Du und Sie) |
+| Änderungen | [CHANGELOG.md](CHANGELOG.md) |
+
+## Funktionen
+
+Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitgliedsnummern. Alles andere schalten Administratoren als Modul ein.
+
+| Bereich | Was er kann |
+| --- | --- |
+| Tarife und Beiträge | Feste Beträge, Prozentsätze, Betrag × Profilfeld und Staffeln in der Familie. Bedingungen nach Rolle, Alter und Familie. Vorschau, wiederholbarer Beitragslauf und Jahresabschluss |
+| Mitglieder | Fehlende Angaben neuer Mitglieder ergänzen, Mitgliedsnummern vergeben |
+| Zahlungen | Zahlungen, Teilzahlungen und Rückbuchungen erfassen, offene Beträge sehen |
+| Lastschrift | Kontodaten, Mandate und eine SEPA-Datei (pain.008.001.08), die der Verein selbst bei der Bank einreicht |
+| Zahlungsaufforderungen | E-Mails an Mitglieder, die überweisen |
+| Verbände | Zusätzliche Mitgliedschaften mit eigenen Stufen, Nummern und Meldelisten |
+| Kassenbuch | Konten, Buchungen mit Belegen, Kontoauszüge (CAMT.053 und CSV), Monats- und Jahresabschluss, Kassenprüfung, Berichte. Auf Wunsch: offene Posten, Spenden, Umsatzsteuer und DATEV-Export |
+| Listen | Beiträge, Zahlungen und Einzüge als Excel oder CSV |
+
+### Grenzen
+
+- Das Kassenbuch ist noch im Aufbau. Das Banner zeigt Beispieldaten.
+- Eine Verbindung zur Bank gibt es nicht. Die SEPA-Datei reicht der Verein selbst ein.
+- Rechnungen im steuerlichen Sinn, Mahnstufen und Mahngebühren gibt es nicht.
+- In DATEV eingelesen wurde noch keine Datei.
+- Zuwendungsbestätigung, Umsatzsteuer und DATEV-Export folgen den Regeln in Deutschland.
+
+## Voraussetzungen
+
+- Admidio 6.1. Ältere Versionen werden nicht unterstützt.
+- PHP 8.2 oder neuer
+- PostgreSQL oder MariaDB
+
+## Installation
+
+Nur in einer Testinstallation und mit einer Sicherung.
+
+1. Den Inhalt dieses Repositorys in den Ordner `plugins/finance` der Admidio-Installation kopieren.
+2. Das Plugin im Plugin-Manager aktivieren.
+3. In den Einstellungen von Finanzen die Rollen und Regeln wählen. Wer eine dieser Rollen hat, sieht die berechneten Beiträge aller Mitglieder.
+4. Unter Finanzen → Zahnrad → Familien und Beitritt den Beziehungstyp „Beitragszahler“ anlegen und das Profilfeld für das Beitrittsdatum anlegen oder wählen.
+5. Unter Finanzen → Zahnrad → Module einschalten, was der Verein braucht.
+6. Im Profil aller, die nicht selbst zahlen, die Beziehung „Beitragszahler“ zu der Person eintragen, die zahlt.
+
+Beim **Deaktivieren** bleiben alle Daten erhalten. Beim **Entfernen** löscht das Plugin alles, was es in der Datenbank gespeichert hat, und zwar für alle Organisationen: Tariflisten, Beiträge, Zahlungen, Einzüge, Jahresabschlüsse, Verbände und das **ganze Kassenbuch**. Der Beziehungstyp und die eingetragenen Beziehungen bleiben in Admidio.
+
+## Dokumentation
+
+- [Anleitung](docs/ANLEITUNG.md): Rechenregeln, Module und alle Seiten
+- [Umstieg von Mitgliedsbeitrag](docs/UMSTIEG-MITGLIEDSBEITRAG.md)
+- [Prüfanleitung](docs/PRUEFUNG.md)
+- [Offene Fragen und Entscheidungen](docs/OFFENE-FRAGEN.md)
+
+## Sicherheit
+
+Finanzen arbeitet mit personenbezogenen Daten und Bankdaten. Auf den Seiten zur Lastschrift sieht die vollständigen IBANs der Mitglieder nur, wer Kontodaten verwalten darf. Sicherheitslücken bitte vertraulich melden, wie in [SECURITY.md](SECURITY.md) beschrieben, nie als öffentliches Issue.
+
+## Für Entwickler
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src/` | Klassen, Namensraum `AdmidioPlugin\Finance` |
+| `modules/` | Startseite des Plugins |
+| `templates/` | Smarty-Templates |
+| `languages/` | Texte in `en.xml`, `de.xml` (Du) und `de-DE.xml` (Sie) |
+| `db_scripts/` | Tabellen anlegen, aktualisieren und entfernen |
+| `tests/` | Unit- und Integrationstests |
+| `docs/` | Dokumentation und Banner |
+
+Die Tests laufen mit der Testumgebung von Admidio. Das Plugin muss dafür in `plugins/finance` eines Admidio-Quellcodes mit Entwicklungspaketen liegen:
+
+```bash
+vendor/bin/phpunit plugins/finance/tests/Unit
+vendor/bin/phpunit plugins/finance/tests/Integration
+```
+
+Die Integrationstests brauchen eine eigene Testdatenbank, siehe `.env.test.example` von Admidio. **Sie löschen alle Tabellen dieser Datenbank.** Alle Testdaten sind erfunden.
+
+Versionsnummern, automatische Prüfungen und das Paket beschreibt [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md).
+
+## Mitmachen
+
+Fehler und Ideen bitte als Issue in diesem Repository melden oder einen Pull Request schicken. Halte dabei beide READMEs und alle drei Sprachdateien gleich, ergänze Tests bei geänderten Berechnungen und verwende nur erfundene Daten.
+
+## Lizenz
+
+GNU General Public License, Version 2. Siehe [LICENSE](LICENSE).
