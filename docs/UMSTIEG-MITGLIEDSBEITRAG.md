@@ -70,7 +70,7 @@ Der Vergleich liest die Beiträge, die Mitgliedsbeitrag in den Profilen gespeich
 - [ ] In Finanzen den Beitragslauf für das laufende Jahr speichern.
 - [ ] „Umstieg von Mitgliedsbeitrag“ → „Bezahlte Beiträge übernehmen“ öffnen und das Jahr wählen, für das Mitgliedsbeitrag zuletzt gerechnet hat. „Passt genau“ gesammelt übernehmen, „Bitte prüfen“ einzeln ansehen. Das erst nach dem letzten Einzug mit Mitgliedsbeitrag machen, spätere Zahlungen dort kennt Finanzen nicht.
 - [ ] Unter „Beiträge“ prüfen, ob die Summe der offenen Beiträge stimmt, bevor Finanzen zum ersten Mal einzieht oder zur Zahlung auffordert.
-- [ ] Mitgliedsbeitrag nur deaktivieren, **nicht entfernen**. Beim Entfernen löscht es seine Profilfelder mit IBAN und Mandaten, außer CashBook ist installiert. Finanzen warnt davor in der Plugin-Verwaltung, solange es aktiv ist.
+- [ ] Mitgliedsbeitrag nur deaktivieren, **nicht entfernen**. Beim Entfernen löscht es seine Profilfelder mit IBAN und Mandaten. Finanzen warnt davor in der Plugin-Verwaltung, solange es aktiv ist.
 
 ## Was wird aus welcher Rolle?
 

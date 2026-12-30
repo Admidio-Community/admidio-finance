@@ -172,8 +172,6 @@ Damit Regel 2 aufgeht, gehört das Merken von Zahlungen zum Kern. Der Bereich �
 | Beitrag, Beitragstext, Fälligkeit, bezahlt am | je ein Profilfeld, also nur ein Beitrag je Person | **Eigene Tabellen für Beiträge und Zahlungen.** Teilzahlungen und offene Beträge früherer Jahre gehen sonst nicht. |
 | Letzter Einzug | nicht vorhanden | ergibt sich aus den gespeicherten Einzügen, für Altbestand von Hand nachtragbar |
 
-CashBook liest heute den Beitrag aus der Rolle und den Profilfeldern. Es müsste später angepasst werden. An CashBook ändert dieser Plan nichts.
-
 ### Eine Einstellungsseite
 
 Die Bereiche werden an einer Stelle ein- und ausgeschaltet. Einstellungen eines ausgeschalteten Bereichs sind nicht zu sehen. Ab Werk ist nur der Kern an, damit neue Nutzer nicht mit allem auf einmal anfangen.
@@ -294,7 +292,7 @@ Das ist nur aussagekräftig, wenn der Stand in Mitgliedsbeitrag frisch berechnet
 4. Ab dem Stichtag schreibt nur noch Finanzen. **Beide Plugins dürfen nie gleichzeitig einziehen**, sonst wird doppelt abgebucht.
 5. Alte Rollen werden beendet, nicht gelöscht. Vorher prüfen, ob Rechte, E-Mail-Verteiler oder Termine daran hängen.
 
-**Vorsicht beim Entfernen von Mitgliedsbeitrag:** Es löscht dann seine Profilfelder mit IBAN und Mandaten. Ausgenommen ist das nur, wenn ein Plugin auf seiner Liste installiert ist. Dort steht bisher nur CashBook (`src/Service/Installation.php`, `DEPENDENT_PLUGINS`). Vor dem ersten Umstieg muss Finanzen auf diese Liste. Bis dahin darf Mitgliedsbeitrag nur deaktiviert, nicht entfernt werden.
+**Vorsicht beim Entfernen von Mitgliedsbeitrag:** Es löscht dann seine Profilfelder mit IBAN und Mandaten. Ausgenommen ist das nur, wenn ein Plugin auf seiner Liste installiert ist (`src/Service/Installation.php`, `DEPENDENT_PLUGINS`). Vor dem ersten Umstieg muss Finanzen auf diese Liste. Bis dahin darf Mitgliedsbeitrag nur deaktiviert, nicht entfernt werden.
 
 ## 8. Risiken
 
@@ -384,7 +382,7 @@ Admidio bringt dafür schon das Passende mit, die sogenannten Hooks (`Admidio\Ho
 | beide | Die Nummer entsteht beim Aufnehmen und kann in der Aufnahme-Mail stehen. |
 | nur das Beitrags-Plugin | Nummern über „Fehlende Nummern vergeben“. |
 | nur der Mitgliedsantrag | Aufnahme wie heute. Es werden keine Nummern vergeben. Ein vorhandenes Feld bleibt ein normales Profilfeld und lässt sich von Hand pflegen. |
-| Beitrags-Plugin wird entfernt | **Feld und Nummern bleiben erhalten.** Mitgliedsbeitrag löscht das Feld heute, außer CashBook ist installiert. Das muss vor dem ersten Umstieg geändert sein. |
+| Beitrags-Plugin wird entfernt | **Feld und Nummern bleiben erhalten.** Mitgliedsbeitrag löscht das Feld heute. Das muss vor dem ersten Umstieg geändert sein. |
 | Mitgliedsantrag wird entfernt | Keine Auswirkung auf Nummern und Zahler. |
 
 ### Reihenfolge
