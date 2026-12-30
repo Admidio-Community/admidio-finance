@@ -1,4 +1,4 @@
-![Admidio plugin for membership fees and cash book: logo and title on the left, sample fee list and sample cash book on the right](docs/images/banner-dark.webp)
+![Admidio Finance – membership fees and cashbook, with an illustrative fee list and cashbook without personal data](docs/images/banner.webp)
 
 # Finance – plugin for Admidio
 
@@ -8,10 +8,14 @@
 [![PHP 8.2 or newer](https://img.shields.io/badge/PHP-8.2%2B-61659A?style=flat-square&labelColor=555555)](#requirements)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-20753A?style=flat-square&labelColor=555555)](LICENSE)
 
+[![PHP syntax check](https://github.com/Admidio-Community/admidio-finance/actions/workflows/php-check.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/php-check.yml)
+[![Security scan](https://github.com/Admidio-Community/admidio-finance/actions/workflows/security-scan.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/security-scan.yml)
+[![Plugin tests](https://github.com/Admidio-Community/admidio-finance/actions/workflows/plugin-tests.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/plugin-tests.yml)
+
 Membership fees and cash book for clubs and associations that use [Admidio](https://www.admidio.org/): calculate fees from a tariff list, record payments, collect SEPA direct debits and keep the club's accounts.
 
 > **Under development:** not approved for production use. Please try it in a test installation only.
-> This is not an official project of the Admidio team.
+> Part of the independent [Admidio Community](https://github.com/Admidio-Community). This is not an official project of the Admidio team.
 
 ## Project status
 
@@ -22,6 +26,13 @@ Membership fees and cash book for clubs and associations that use [Admidio](http
 | Name in the menu | Finance |
 | Interface languages | English, German (informal and formal) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) |
+| CI | [Workflow runs](https://github.com/Admidio-Community/admidio-finance/actions) |
+
+The native CI badges describe the corresponding workflows on `main`; they do not certify production readiness or guarantee security.
+
+## Contents
+
+[Features](#features) · [Limitations](#limitations) · [Requirements](#requirements) · [Installation](#installation) · [Documentation](#documentation) · [Security](#security) · [For developers](#for-developers) · [Contributing](#contributing) · [License](#license)
 
 ## Features
 
@@ -38,7 +49,7 @@ Always included are tariffs, fees, fee analysis, new members and membership numb
 | Cash book | Accounts, bookings with receipts, bank statements (CAMT.053 and CSV), month-end and year-end closing, cash audit, reports. Optional: open items, donations, VAT and DATEV export |
 | Lists | Fees, payments and collections as Excel or CSV |
 
-### Limitations
+## Limitations
 
 - The cash book is still being built. The pictures in the banner show sample data.
 - There is no connection to a bank. The club submits the SEPA file itself.
@@ -67,12 +78,13 @@ Only in a test installation, and with a backup.
 
 ## Documentation
 
-The detailed documentation is currently available in German only:
+The following documentation is available; detailed historical planning documents and manual test steps remain in German until their translations are reviewed:
 
-- [Guide](docs/ANLEITUNG.md): calculation rules, modules and all pages
-- [Moving from the plugin Mitgliedsbeitrag](docs/UMSTIEG-MITGLIEDSBEITRAG.md)
-- [Test guide](docs/PRUEFUNG.md)
-- [Open questions and decisions](docs/OFFENE-FRAGEN.md)
+- [English user guide](docs/GUIDE.md) · [Detailed German guide](docs/ANLEITUNG.md)
+- [Migration overview](docs/MIGRATION.md) · [Detailed German migration guide](docs/UMSTIEG-MITGLIEDSBEITRAG.md)
+- [English testing guide](docs/TESTING.md) · [Detailed German manual test guide](docs/PRUEFUNG.md)
+- [Open questions and decisions](docs/OFFENE-FRAGEN.md) (German historical record)
+- [Documentation index and translation status](docs/INDEX.md)
 
 ## Security
 
@@ -99,7 +111,7 @@ vendor/bin/phpunit plugins/finance/tests/Integration
 
 The integration tests need their own test database, see `.env.test.example` of Admidio. **They delete all tables in this database.** All test data is invented.
 
-Version numbers, automatic checks and packaging are described in [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) (German).
+Versioning, automated checks and packaging are described in the [development guide](docs/DEVELOPMENT.md). For the automated test scope, database isolation and release gates, see [Quality and release assurance](docs/QUALITY.md).
 
 ## Contributing
 

@@ -1,0 +1,21 @@
+# EN: Central language parity and static analysis against a reproducible Admidio core revision.
+# DE: Zentraler Sprachabgleich und statische Analyse gegen einen reproduzierbaren Admidio-Core-Stand.
+name: Code-Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code-check:
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-code-check.yml@v1.3.0
+    with:
+      admidio-ref: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
+      required-languages: 'de de-DE'
+      phpstan-level: '2'
