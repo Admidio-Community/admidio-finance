@@ -2,13 +2,13 @@
     "id": "finance",
     "name": "PLG_FINANCE_NAME",
     "description": "PLG_FINANCE_DESCRIPTION",
-    "version": "0.4.65-dev.1",
+    "version": "0.4.66-dev.1",
     "author": "Fritze1974",
     "url": "https://github.com/Admidio-Community/admidio-finance",
     "icon": "bi-cash-coin",
     "menuParent": "modules",
     "requires": {
-        "admidio": ">=6.1 <7",
+        "admidio": ">=6.0 <7",
         "php": ">=8.2"
     },
     "autoload": {

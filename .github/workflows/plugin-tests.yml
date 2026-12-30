@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ADMIDIO_REF: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
   TEST_FILES_PATH: ./tests/adm_my_files
   TEST_MAIL_HOST: 127.0.0.1
   TEST_MAIL_PORT: '1025'
@@ -36,9 +35,18 @@ jobs:
       - run: python3 tools/check-documentation.py
 
   unit:
-    name: Unit tests / Unit-Tests (PHP 8.2)
+    name: Unit tests / Unit-Tests (PHP 8.2, Admidio ${{ matrix.admidio }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        admidio: ['6.0.0-beta.3', '6.1-dev']
+        include:
+          - admidio: '6.0.0-beta.3'
+            admidio-ref: '741cf9d1e1b8523f55a2cec2f725bff7ba67a556'
+          - admidio: '6.1-dev'
+            admidio-ref: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
     env:
       TEST_DATABASE_ENGINE: mariadb
       TEST_DB_MARIADB_NAME: admidio_test
@@ -46,7 +54,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Admidio/admidio
-          ref: ${{ env.ADMIDIO_REF }}
+          ref: ${{ matrix.admidio-ref }}
           path: core
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,13 +77,19 @@ jobs:
         run: bash tests/Http/check-json-headers.sh
 
   integration:
-    name: Integration / Integration (${{ matrix.database }})
+    name: Integration / Integration (${{ matrix.database }}, Admidio ${{ matrix.admidio }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         database: [mariadb, postgres]
+        admidio: ['6.0.0-beta.3', '6.1-dev']
+        include:
+          - admidio: '6.0.0-beta.3'
+            admidio-ref: '741cf9d1e1b8523f55a2cec2f725bff7ba67a556'
+          - admidio: '6.1-dev'
+            admidio-ref: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
     env:
       TEST_DATABASE_ENGINE: ${{ matrix.database }}
       TEST_DB_MARIADB_HOST: 127.0.0.1
@@ -121,7 +135,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Admidio/admidio
-          ref: ${{ env.ADMIDIO_REF }}
+          ref: ${{ matrix.admidio-ref }}
           path: core
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

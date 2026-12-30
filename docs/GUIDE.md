@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](ANLEITUNG.md)
 
-This guide covers Finance for Admidio 6.1. See the [README](../README.md) for requirements and installation and [testing](TESTING.md) for validation. The plugin is still in development; use only a test installation with fictional people and bank data.
+This guide covers Finance for Admidio 6.0 and 6.1. See the [README](../README.md) for requirements and installation and [testing](TESTING.md) for validation. The plugin is still in development; use only a test installation with fictional people and bank data.
 
 ## Features and limitations
 

@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.66-dev.1 (30.12.2026)
+
+- Finanzen lässt sich jetzt auch in Admidio 6.0 aktivieren, geprüft mit 6.0.0 Beta 3. Bisher war 6.1 nötig
+
 ## 0.4.65-dev.1 (29.12.2026)
 
 - Menü neu gegliedert: „Beiträge“, „Kassenbuch“ und „Auswertung“ mit höchstens sieben Einträgen, die Lastschrift steht jetzt unter „Beiträge“

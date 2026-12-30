@@ -4,7 +4,7 @@
 
 [English](README.md) · **Deutsch**
 
-[![Admidio 6.1](https://img.shields.io/badge/Admidio-6.1-237887?style=flat-square&labelColor=555555)](https://www.admidio.org/)
+[![Admidio 6.0+](https://img.shields.io/badge/Admidio-6.0%2B-237887?style=flat-square&labelColor=555555)](https://www.admidio.org/)
 [![PHP 8.2 oder neuer](https://img.shields.io/badge/PHP-8.2%2B-61659A?style=flat-square&labelColor=555555)](#voraussetzungen)
 [![Lizenz GPL-2.0](https://img.shields.io/badge/Lizenz-GPL--2.0-20753A?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -21,7 +21,7 @@ Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidi
 
 | Punkt | Angabe |
 | --- | --- |
-| Version | Version 0.4.65-dev.1 |
+| Version | Version 0.4.66-dev.1 |
 | Plugin-ID und Ordner | `finance` |
 | Name im Menü | Finanzen |
 | Sprachen der Oberfläche | Englisch, Deutsch (Du und Sie) |
@@ -59,7 +59,7 @@ Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitglie
 
 ## Voraussetzungen
 
-- Admidio 6.1. Ältere Versionen werden nicht unterstützt.
+- Admidio 6.0 (geprüft mit 6.0.0 Beta 3) oder 6.1. Ältere Versionen werden nicht unterstützt.
 - PHP 8.2 oder neuer
 - PostgreSQL oder MariaDB
 

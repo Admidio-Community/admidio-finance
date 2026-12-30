@@ -4,7 +4,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-[![Admidio 6.1](https://img.shields.io/badge/Admidio-6.1-237887?style=flat-square&labelColor=555555)](https://www.admidio.org/)
+[![Admidio 6.0+](https://img.shields.io/badge/Admidio-6.0%2B-237887?style=flat-square&labelColor=555555)](https://www.admidio.org/)
 [![PHP 8.2 or newer](https://img.shields.io/badge/PHP-8.2%2B-61659A?style=flat-square&labelColor=555555)](#requirements)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-20753A?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -21,7 +21,7 @@ Membership fees and cash book for clubs and associations that use [Admidio](http
 
 | Item | Details |
 | --- | --- |
-| Version | Version 0.4.65-dev.1 |
+| Version | Version 0.4.66-dev.1 |
 | Plugin ID and folder | `finance` |
 | Name in the menu | Finance |
 | Interface languages | English, German (informal and formal) |
@@ -59,7 +59,7 @@ Always included are tariffs, fees, fee analysis, new members and membership numb
 
 ## Requirements
 
-- Admidio 6.1. Earlier versions are not supported.
+- Admidio 6.0 (tested with 6.0.0 Beta 3) or 6.1. Earlier versions are not supported.
 - PHP 8.2 or newer
 - PostgreSQL or MariaDB
 

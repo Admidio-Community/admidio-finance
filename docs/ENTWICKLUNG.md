@@ -25,7 +25,7 @@ Die Version in `plugin.json`, beiden READMEs und beiden Changelogs gleich halten
 | `plugin-tests.yml` | PR auf main, Push auf main, manuell | Metadaten, Unit-Tests und parallele MariaDB-/PostgreSQL-Integrationstests |
 | `release.yml` | Versionstag | Changelog-Abgleich, Release-Metadaten, ZIP-Validierung und Veröffentlichung |
 
-Alle vier wiederverwendbaren Aufrufe verwenden die versionsgebundene zentrale Workflow-Version `v1.3.0`. Core-Tests und statische Analyse verwenden derzeit den Admidio-Commit `ac0a608ec649d50b4ab75b6f9df2426a50e6b62d`. Änderungen dieses Stands erneut prüfen. Den lokalen Code-Check regulär und die zentrale Diagnose zur Prüfung der Workflow-Kompatibilität verwenden. Siehe [Qualität und Freigabe](QUALITAET.md).
+Alle vier wiederverwendbaren Aufrufe verwenden die versionsgebundene zentrale Workflow-Version `v1.3.0`. Core-Tests und statische Analyse laufen gegen zwei Stände von Admidio: 6.0.0 Beta 3 (`741cf9d1e1b8523f55a2cec2f725bff7ba67a556`) als niedrigste unterstützte Version und den Entwicklungsstand von 6.1 (`ac0a608ec649d50b4ab75b6f9df2426a50e6b62d`). Keine Core-Funktionen verwenden, die in 6.0 fehlen. Änderungen dieser Stände erneut prüfen. Den lokalen Code-Check regulär und die zentrale Diagnose zur Prüfung der Workflow-Kompatibilität verwenden. Siehe [Qualität und Freigabe](QUALITAET.md).
 
 ## Lokale Tests
 

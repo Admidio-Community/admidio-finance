@@ -12,7 +12,6 @@
 namespace AdmidioPlugin\Finance\Tests\Integration;
 
 use Admidio\Infrastructure\Exception;
-use Admidio\Tests\Support\AdmidioTestFixture;
 use Admidio\Tests\Support\AdministratorTestCase;
 use AdmidioPlugin\Finance\CashBook\CashAccount;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
@@ -25,6 +24,7 @@ use AdmidioPlugin\Finance\Service\CashReceiptService;
 use AdmidioPlugin\Finance\Service\CashSettlementService;
 
 require_once dirname(__DIR__) . '/autoload.php';
+require_once __DIR__ . '/ChildOrganizations.php';
 require_once __DIR__ . '/PluginTables.php';
 
 /**
@@ -32,6 +32,7 @@ require_once __DIR__ . '/PluginTables.php';
  */
 final class CashSettlementServiceTest extends AdministratorTestCase
 {
+    use ChildOrganizations;
     use PluginTables;
 
     /** @var array<string,array{accounts:CashAccountService,labels:CashLabelService,entries:CashEntryService,settlements:CashSettlementService}> */
@@ -43,7 +44,7 @@ final class CashSettlementServiceTest extends AdministratorTestCase
     {
         parent::setUp();
         $this->year = (int)substr(DATE_NOW, 0, 4) - 1;
-        $this->youthId = (int)(new AdmidioTestFixture($this->getDatabase()))->createAndSaveOrganization('Youth', 'YOUTH', (int)$GLOBALS['gCurrentOrgId'])['org_id'];
+        $this->youthId = $this->createChildOrganization('Youth', 'YOUTH', (int)$GLOBALS['gCurrentOrgId']);
         foreach (array('club' => (int)$GLOBALS['gCurrentOrgId'], 'youth' => $this->youthId) as $side => $orgId) {
             $accounts = new CashAccountService($this->getDatabase(), $orgId);
             $accounts->save('', array('name' => 'Youth box', 'kind' => CashAccount::CASH, 'opening' => '50', 'opening_date' => $this->year . '-01-01'), array());

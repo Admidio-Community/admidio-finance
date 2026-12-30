@@ -12,9 +12,6 @@ on:
 permissions:
   contents: read
 
-env:
-  ADMIDIO_REF: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
-
 jobs:
   language-check:
     name: Language parity / Sprachabgleich
@@ -30,14 +27,23 @@ jobs:
           "$RUNNER_TEMP/language-check/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r tools/requirements-language-check.txt
           "$RUNNER_TEMP/language-check/bin/python" tools/check-languages.py
   phpstan:
-    name: PHPStan (level 2 / Stufe 2)
+    name: PHPStan (level 2 / Stufe 2, Admidio ${{ matrix.admidio }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        admidio: ['6.0.0-beta.3', '6.1-dev']
+        include:
+          - admidio: '6.0.0-beta.3'
+            admidio-ref: '741cf9d1e1b8523f55a2cec2f725bff7ba67a556'
+          - admidio: '6.1-dev'
+            admidio-ref: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Admidio/admidio
-          ref: ${{ env.ADMIDIO_REF }}
+          ref: ${{ matrix.admidio-ref }}
           path: core
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

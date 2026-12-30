@@ -2,6 +2,10 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.66-dev.1 (2026-12-30)
+
+- Finance can now also be enabled in Admidio 6.0, tested with 6.0.0 Beta 3. Before, 6.1 was required
+
 ## 0.4.65-dev.1 (2026-12-29)
 
 - Menu rearranged: “Fees”, “Cash book” and “Reports” with at most seven entries each, direct debit is now under “Fees”

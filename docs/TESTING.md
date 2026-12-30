@@ -8,7 +8,7 @@ Use a disposable Admidio source checkout and an isolated database whose name con
 
 ## Automated tests
 
-Check out the pinned core revision from the [development guide](DEVELOPMENT.md), install its Composer development dependencies and copy the plugin to `plugins/finance`. Configure the core's `.env.test.example` for dedicated MariaDB or PostgreSQL services and Mailpit. The core checks its test environment before running destructive work:
+Check out one of the two pinned core revisions from the [development guide](DEVELOPMENT.md), install its Composer development dependencies and copy the plugin to `plugins/finance`. Configure the core's `.env.test.example` for dedicated MariaDB or PostgreSQL services and Mailpit. The core checks its test environment before running destructive work:
 
 ```bash
 composer install --prefer-dist --no-progress --no-interaction
