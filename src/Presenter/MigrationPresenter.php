@@ -19,9 +19,7 @@ use Admidio\Roles\Entity\Role;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\Finance\Calculation\Decimal;
 use AdmidioPlugin\Finance\Calculation\Tariff;
-use AdmidioPlugin\Finance\Migration\MembershipFee;
 use AdmidioPlugin\Finance\Migration\Suggestion;
-use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\Service\MigrationService;
 use AdmidioPlugin\Finance\Service\SuggestedTariffService;
 
@@ -79,12 +77,11 @@ final class MigrationPresenter
     {
         global $gL10n, $gCurrentSession;
 
-        $page = PagePresenter::withHtmlIDAndHeadline('adm_finance_migration', $gL10n->get('PLG_FINANCE_MIGRATION'));
+        $page = PagePresenter::withHtmlIDAndHeadline('adm_finance_migration', $gL10n->get('PLG_FINANCE_WIZARD_SUGGESTIONS'));
         $page->addTemplateFolder($this->plugin->getDirectory(Plugin::DIR_TEMPLATES));
         $source = $this->service->getMembershipFee();
         $page->assignSmartyVariable('found', $source !== null);
         $page->assignSmartyVariable('prefixMissing', $source !== null && !$source->hasValidPrefixes());
-        $page->assignSmartyVariable('settings', $source === null ? array() : $this->getSettings($source));
         $states = $tariffs?->getStates() ?? array();
         $page->assignSmartyVariable('suggestions', $source === null ? array() : array_map(fn (Suggestion $suggestion): array => $this->describe($suggestion, $states[SuggestedTariffService::getKey($suggestion)] ?? SuggestedTariffService::INCOMPLETE), $this->service->getSuggestions($source)));
         $page->assignSmartyVariable('canCreate', in_array(SuggestedTariffService::READY, $states, true));
@@ -92,36 +89,9 @@ final class MigrationPresenter
         $page->assignSmartyVariable('csrfToken', $gCurrentSession->getCsrfToken());
         $page->assignSmartyVariable('urlCreate', SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'migration_save')));
         $page->assignSmartyVariable('urlTariffs', SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'tariffs')));
-        $page->assignSmartyVariable('urlFamilies', SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'families')));
-        $page->assignSmartyVariable('urlCompare', SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'compare')));
-        $page->assignSmartyVariable('urlPaid', !Module::apply($this->plugin->getSettingValues())[Module::Payments->value] ? '' : SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'paid')));
         $page->addTemplateFile('finance.migration.tpl');
 
         return $page;
-    }
-
-    /**
-     * Describe the preferences that lead to the same result. All texts are plain and are escaped in the template.
-     * @param MembershipFee $source The preferences of Mitgliedsbeitrag.
-     * @return array<int,array{label:string,value:string}> Returns the preferences.
-     * @throws Exception
-     */
-    private function getSettings(MembershipFee $source): array
-    {
-        global $gL10n;
-
-        $offset = $source->getKeyDateOffset();
-        $minimum = $source->getMinimum();
-        $unclear = $gL10n->get('PLG_FINANCE_MIGRATION_UNCLEAR');
-        $field = $source->beginsWithRole() ? '' : $this->service->getEntryFieldName();
-
-        return array(
-            array('label' => $gL10n->get('PLG_FINANCE_SETTING_KEY_DATE'), 'value' => $offset === null ? $unclear : $gL10n->get('PLG_FINANCE_KEY_DATE_YEAR_END')),
-            array('label' => $gL10n->get('PLG_FINANCE_SETTING_KEY_DATE_OFFSET'), 'value' => $offset === null ? $unclear : (string)$offset),
-            array('label' => $gL10n->get('PLG_FINANCE_SETTING_MINIMUM'), 'value' => $minimum === null ? $unclear : Money::format($minimum, 2)),
-            array('label' => $gL10n->get('PLG_FINANCE_SETTING_ROUND_DOWN'), 'value' => $gL10n->get($source->isRoundedDown() ? 'SYS_YES' : 'SYS_NO')),
-            array('label' => $gL10n->get('PLG_FINANCE_SOURCE_ENTRY'), 'value' => $field === '' ? $gL10n->get('PLG_FINANCE_MIGRATION_BEGIN_ROLE') : $field)
-        );
     }
 
     /**
@@ -152,6 +122,7 @@ final class MigrationPresenter
             'isReady' => $state === SuggestedTariffService::READY,
             'isWaiting' => $state === SuggestedTariffService::WAITING,
             'exists' => $state === SuggestedTariffService::EXISTS,
+            'urlRole' => $state === SuggestedTariffService::COMMON_ROLE ? SecurityUtils::encodeUrl($this->plugin->getUrl('index.php'), array('mode' => 'migration_role', 'key' => SuggestedTariffService::getKey($suggestion))) : '',
             'state' => isset(self::STATES[$state]) ? $gL10n->get(self::STATES[$state]) : '',
             'source' => $gL10n->get(self::SOURCES[$suggestion->source]),
             'name' => Language::translateIfTranslationStrId($suggestion->name),

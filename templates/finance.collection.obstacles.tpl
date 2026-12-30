@@ -10,9 +10,9 @@
         </div>
     </div>
 {/if}
-{if $hasMembershipFee}
+{if $isLocked}
     <div class="alert alert-warning d-flex gap-2" role="note">
         <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
-        <div>{$l10n->get('PLG_FINANCE_COLLECTION_DOUBLE')}</div>
+        <div>{$l10n->get('PLG_FINANCE_WIZARD_LOCKED')}</div>
     </div>
 {/if}

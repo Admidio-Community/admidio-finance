@@ -27,6 +27,19 @@ Keep the version in `plugin.json`, both READMEs and both changelogs aligned. The
 
 All four reusable calls use the version-specific central workflow release `v1.3.0`. Core-based tests and static analysis run against two Admidio revisions: 6.0.0 Beta 3 (`741cf9d1e1b8523f55a2cec2f725bff7ba67a556`), the lowest supported version, and the 6.1 development state (`ac0a608ec649d50b4ab75b6f9df2426a50e6b62d`). Do not use core functions that are missing in 6.0. Updating a revision requires checking the results again. Use the local code check for the regular gate and the central diagnostic to assess upstream workflow compatibility. See [quality and release assurance](QUALITY.md).
 
+## Removing the migration code
+
+The change from Mitgliedsbeitrag belongs to the releases 1.x. It can be removed in 2.0:
+
+1. Delete `src/Migration/`, the services `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, the presenters `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, the templates `finance.migration*.tpl`, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` and their tests.
+2. `modules/index.php`: the modes `migration*`, `families*`, `compare*`, `paid*`, the lock with `ProgressService` and `$isLocked`, `urlMigration` on the start page.
+3. `src/Extension.php`: the notes in `addRemovalWarning()` and the lock in `createAcceptanceService()`.
+4. `$isLocked` in `CollectionPresenter` and the three templates `finance.collection*.tpl`, `$withMembershipFee` in `AdmissionPresenter` and `MemberNumberPresenter`, the entry `migration` in `Menu`, the hint in `finance.overview.tpl`.
+5. Texts: `PLG_FINANCE_WIZARD_*`, `PLG_FINANCE_MIGRATION*` and everything that `ManifestTest` reports as unused afterwards.
+6. Delete the tables `finance_family_links` and `finance_comparison_notes` and the preferences `finance_migration_*` with an update step and adjust `db_scripts/uninstall.sql`. Check first whether undoing payments that were taken over is still needed.
+
+**A small detection has to stay:** if `plugin_preferences` still contains names with `PMB__` and `finance_migration_finish` is not set, Finance shows “Install Finance 1.x first and complete the change” and locks collecting as long as `finance_migration_switch` is missing. Therefore keep these two preferences in step 6.
+
 ## Local tests
 
 Place the plugin in `plugins/finance` in the matching Admidio source tree, install Composer development dependencies and use Admidio's dedicated test environment. See [testing](TESTING.md). Do not run destructive integration tests close to production data.

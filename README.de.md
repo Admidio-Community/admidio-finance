@@ -21,7 +21,7 @@ Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidi
 
 | Punkt | Angabe |
 | --- | --- |
-| Version | Version 0.4.66-dev.1 |
+| Version | Version 0.4.67-dev.1 |
 | Plugin-ID und Ordner | `finance` |
 | Name im Menü | Finanzen |
 | Sprachen der Oberfläche | Englisch, Deutsch (Du und Sie) |

@@ -18,11 +18,12 @@ use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\UI\Presenter\PluginSettingsPresenter;
 use Admidio\UI\Presenter\PreferencesPresenter;
 use AdmidioPlugin\Finance\Calculation\Options;
+use AdmidioPlugin\Finance\Migration\OldPlugin;
+use AdmidioPlugin\Finance\Migration\ProgressService;
 use AdmidioPlugin\Finance\Service\AcceptanceService;
 use AdmidioPlugin\Finance\Service\ApplicationOfferService;
 use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashDeputyService;
-use AdmidioPlugin\Finance\Service\MigrationService;
 use Throwable;
 
 /**
@@ -33,8 +34,6 @@ final class Extension
 {
     /** ID of the plugin, which is also the name of its directory. */
     public const PLUGIN_ID = 'finance';
-    /** ID of the plugin Mitgliedsbeitrag. */
-    private const MEMBERSHIP_FEE_ID = 'membershipfee';
 
     /**
      * Check whether the current user may manage the tariffs of the current organization.
@@ -196,12 +195,23 @@ final class Extension
      */
     public static function addRemovalWarning(array $warnings, Plugin $plugin): array
     {
-        global $gL10n;
+        global $gCurrentOrgId, $gDb, $gL10n;
 
         if ($plugin->id === self::PLUGIN_ID) {
             $warnings[] = $gL10n->get('PLG_FINANCE_REMOVAL_WARNING');
-        } elseif ($plugin->id === self::MEMBERSHIP_FEE_ID) {
-            $warnings[] = $gL10n->get('PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE');
+            $unfinished = (new ProgressService($gDb, (int)$gCurrentOrgId))->getUnfinished();
+            if ($unfinished !== array()) {
+                $warnings[] = $gL10n->get('PLG_FINANCE_WIZARD_REMOVAL', array(implode(', ', $unfinished)));
+            }
+        } elseif ($plugin->id === OldPlugin::ID) {
+            // newer versions know Finance and keep the profile fields
+            if (!(new OldPlugin($gDb))->keepsFields()) {
+                $warnings[] = $gL10n->get('PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE');
+            }
+            $unswitched = (new ProgressService($gDb, (int)$gCurrentOrgId))->getUnswitched();
+            if ($unswitched !== array()) {
+                $warnings[] = $gL10n->get('PLG_FINANCE_WIZARD_REMOVAL_OLD', array(implode(', ', $unswitched)));
+            }
         }
 
         return $warnings;
@@ -323,6 +333,6 @@ final class Extension
         }
 
         // two plugins must not assign member numbers side by side
-        return new AcceptanceService($gDb, $organizationId, Module::apply($plugin->getSettingValues()), (new MigrationService($gDb, $organizationId))->getMembershipFee() === null);
+        return new AcceptanceService($gDb, $organizationId, Module::apply($plugin->getSettingValues()), !(new ProgressService($gDb, $organizationId))->isLocked());
     }
 }

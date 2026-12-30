@@ -38,9 +38,9 @@ final class CollectionPresenter
      * @param BillingService $billing The stored fees, for the years.
      * @param MemberService $members For the names and the links to the accounts.
      * @param PrenotificationService $prenotifications Informs the payers.
-     * @param bool $hasMembershipFee True if Mitgliedsbeitrag is installed, which could collect the same fees.
+     * @param bool $isLocked True if Mitgliedsbeitrag still collects the fees, see Migration\ProgressService.
      */
-    public function __construct(private readonly Plugin $plugin, private readonly CollectionService $collections, private readonly BillingService $billing, private readonly MemberService $members, private readonly PrenotificationService $prenotifications, private readonly bool $hasMembershipFee)
+    public function __construct(private readonly Plugin $plugin, private readonly CollectionService $collections, private readonly BillingService $billing, private readonly MemberService $members, private readonly PrenotificationService $prenotifications, private readonly bool $isLocked)
     {
     }
 
@@ -150,7 +150,7 @@ final class CollectionPresenter
         $page->assignSmartyVariable('creditor', array('name' => $collection->creditor->name, 'iban' => Iban::mask($collection->creditor->iban), 'id' => $collection->creditor->id));
         $page->assignSmartyVariable('isCompleted', $collection->isCompleted());
         $page->assignSmartyVariable('isDue', $collection->dueDate <= DATE_NOW);
-        $page->assignSmartyVariable('hasMembershipFee', $this->hasMembershipFee);
+        $page->assignSmartyVariable('isLocked', $this->isLocked);
         $items = $this->collections->getItems($collection);
         $this->assignNotification($page, $collection, $items);
         $page->assignSmartyVariable('items', BillingPresenter::sort(array_map(static fn (CollectionItem $item): array => array(
@@ -239,6 +239,6 @@ final class CollectionPresenter
 
         $page->assignSmartyVariable('obstacles', array_map(static fn (string $key): string => $gL10n->get($key), $this->collections->getObstacles()));
         $page->assignSmartyVariable('urlPreferences', $gCurrentUser->isAdministrator() ? ADMIDIO_URL . FOLDER_MODULES . '/preferences.php?panel=' . $this->plugin->id : '');
-        $page->assignSmartyVariable('hasMembershipFee', $this->hasMembershipFee);
+        $page->assignSmartyVariable('isLocked', $this->isLocked);
     }
 }

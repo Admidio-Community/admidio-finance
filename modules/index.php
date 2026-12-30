@@ -93,8 +93,11 @@
  *        sources - Show the form that defines where families and the date of accession come from
  *        save_sources - Save the data of this form
  *        entries, entries_save - Suggest and enter the date of accession of everybody who has none
- *        migration - Suggest tariffs for clubs that use the plugin Mitgliedsbeitrag
- *        migration_save - Create the selected ones of these tariffs
+ *        migration - Guide through the change from the plugin Mitgliedsbeitrag
+ *        migration_step_save, migration_settings_save - Confirm a step, take over the settings
+ *        migration_tariffs, migration_save - Suggest tariffs, create the selected ones
+ *        migration_role, migration_role_save - Show and create the common role of several families
+ *        migration_finish, migration_finish_save - List and delete what Mitgliedsbeitrag has left behind
  *        families - Suggest who pays for the family roles of Mitgliedsbeitrag
  *        families_save - Connect the members of the selected families with their payers
  *        families_undo - Remove the connections of one run
@@ -103,6 +106,7 @@
  *        paid - Show which fees are already paid in Mitgliedsbeitrag
  *        paid_save, paid_undo - Record these payments, delete the payments of one run
  * uuid : UUID of the tariff, the fee, the person or the collection
+ * key : Suggestion for which a common role is created
  * association : UUID of the association of a new level
  * person : UUID of the person whose membership is edited
  * level : UUID of the level to show
@@ -127,6 +131,9 @@ use AdmidioPlugin\Finance\CashBook\Settlement;
 use AdmidioPlugin\Finance\Export\Table;
 use AdmidioPlugin\Finance\Http\JsonResponseHeaders;
 use AdmidioPlugin\Finance\Mail\MailKind;
+use AdmidioPlugin\Finance\Migration\Assistant;
+use AdmidioPlugin\Finance\Migration\AssistantController;
+use AdmidioPlugin\Finance\Migration\ProgressService;
 use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\OrganizationContext;
 use AdmidioPlugin\Finance\OrganizationUse;
@@ -156,7 +163,6 @@ use AdmidioPlugin\Finance\Presenter\ExportPresenter;
 use AdmidioPlugin\Finance\Presenter\FamilyPresenter;
 use AdmidioPlugin\Finance\Presenter\MailPresenter;
 use AdmidioPlugin\Finance\Presenter\MemberNumberPresenter;
-use AdmidioPlugin\Finance\Presenter\MigrationPresenter;
 use AdmidioPlugin\Finance\Presenter\ModulePresenter;
 use AdmidioPlugin\Finance\Presenter\PaidFeePresenter;
 use AdmidioPlugin\Finance\Presenter\OrganizationPresenter;
@@ -210,7 +216,6 @@ use AdmidioPlugin\Finance\Service\PrenotificationService;
 use AdmidioPlugin\Finance\Service\RetentionService;
 use AdmidioPlugin\Finance\Service\RoleCheckService;
 use AdmidioPlugin\Finance\Service\SourceService;
-use AdmidioPlugin\Finance\Service\SuggestedTariffService;
 use AdmidioPlugin\Finance\Service\TariffService;
 use AdmidioPlugin\Finance\Service\YearService;
 
@@ -219,7 +224,7 @@ $getMode = 'list';
 try {
     require_once(__DIR__ . '/../../../system/common.php');
 
-    $getMode = admFuncVariableIsValid($_GET, 'mode', 'string', array('defaultValue' => 'list', 'validValues' => array('list', 'settings', 'tariffs', 'organizations', 'organizations_save', 'modules', 'modules_save', 'edit', 'save', 'delete', 'preview', 'run', 'run_save', 'fees', 'analysis', 'analysis_export', 'fee_edit', 'fee_save', 'fee_reset', 'fee_delete', 'payment', 'payment_save', 'payment_delete', 'payments', 'payments_save', 'year_close', 'year_open', 'retention', 'retention_delete', 'accounts', 'account_edit', 'account_save', 'account_assign', 'account_fields', 'collections', 'collection_new', 'collection_save', 'collection', 'collection_file', 'collection_complete', 'collection_discard', 'collection_notify', 'collection_text', 'collection_text_save', 'collection_export', 'collection_letters', 'fees_export', 'payments_export', 'received_export', 'requests', 'requests_send', 'request_text', 'request_text_save', 'request_letters', 'newcomers', 'newcomer', 'newcomer_save', 'numbers', 'number_assign', 'number_field', 'roles', 'associations', 'association_edit', 'association_save', 'association_delete', 'level_edit', 'level_save', 'level_delete', 'association_members', 'association_member', 'association_member_save', 'association_member_delete', 'association_adopt', 'association_adopt_save', 'association_report', 'association_export', 'association_reported', 'cash_accounts', 'cash_account_edit', 'cash_account_save', 'cash_account_delete', 'cash_labels', 'cash_label_edit', 'cash_label_save', 'cash_label_delete', 'cash_numbers', 'cash_numbers_save', 'cash_fees', 'cash_fees_save', 'cash_fees_setup', 'cash_fees_setup_save', 'cash_entries', 'cash_entry', 'cash_entry_edit', 'cash_entry_save', 'cash_entry_book', 'cash_entry_discard', 'cash_entry_cancel', 'cash_entry_cancel_save', 'cash_entry_attach', 'cash_entry_detach', 'cash_entry_receipt', 'cash_entry_transfer', 'cash_entry_transfer_save', 'cash_entry_count', 'cash_entry_count_save', 'cash_entries_export', 'cash_entries_deputy', 'cash_handover', 'cash_report', 'cash_settlements', 'cash_settlement', 'cash_settlement_submit', 'cash_settlement_save', 'cash_settlement_return', 'cash_settlement_receipt', 'cash_items', 'cash_item', 'cash_item_edit', 'cash_item_save', 'cash_item_pay_save', 'cash_item_assign', 'cash_item_release', 'cash_item_close', 'cash_item_approve', 'cash_item_decline', 'cash_expenses', 'cash_expense_edit', 'cash_expense_save', 'cash_tax', 'cash_datev', 'cash_datev_edit', 'cash_datev_save', 'cash_datev_export', 'cash_donations', 'cash_donation', 'cash_donation_edit', 'cash_donation_save', 'cash_donation_revoke', 'cash_donation_notice', 'cash_donation_notice_save', 'cash_recurring', 'cash_recurring_edit', 'cash_recurring_save', 'cash_recurring_delete', 'cash_recurring_run', 'cash_months', 'cash_months_close', 'cash_months_year', 'cash_months_package', 'cash_audit', 'cash_audit_save', 'cash_audit_state', 'cash_audit_report', 'cash_statements', 'cash_statement', 'cash_statement_import', 'cash_statement_book', 'cash_statement_book_save', 'cash_statement_decide', 'cash_statement_fee', 'cash_statement_fee_save', 'cash_statement_rules', 'cash_statement_rule_edit', 'cash_statement_rule_save', 'cash_statement_rule_delete', 'cash_statement_clean', 'cash_statement_delete', 'sources', 'save_sources', 'entries', 'entries_save', 'migration', 'migration_save', 'families', 'families_save', 'families_undo', 'compare', 'compare_save', 'paid', 'paid_save', 'paid_undo')));
+    $getMode = admFuncVariableIsValid($_GET, 'mode', 'string', array('defaultValue' => 'list', 'validValues' => array('list', 'settings', 'tariffs', 'organizations', 'organizations_save', 'modules', 'modules_save', 'edit', 'save', 'delete', 'preview', 'run', 'run_save', 'fees', 'analysis', 'analysis_export', 'fee_edit', 'fee_save', 'fee_reset', 'fee_delete', 'payment', 'payment_save', 'payment_delete', 'payments', 'payments_save', 'year_close', 'year_open', 'retention', 'retention_delete', 'accounts', 'account_edit', 'account_save', 'account_assign', 'account_fields', 'collections', 'collection_new', 'collection_save', 'collection', 'collection_file', 'collection_complete', 'collection_discard', 'collection_notify', 'collection_text', 'collection_text_save', 'collection_export', 'collection_letters', 'fees_export', 'payments_export', 'received_export', 'requests', 'requests_send', 'request_text', 'request_text_save', 'request_letters', 'newcomers', 'newcomer', 'newcomer_save', 'numbers', 'number_assign', 'number_field', 'roles', 'associations', 'association_edit', 'association_save', 'association_delete', 'level_edit', 'level_save', 'level_delete', 'association_members', 'association_member', 'association_member_save', 'association_member_delete', 'association_adopt', 'association_adopt_save', 'association_report', 'association_export', 'association_reported', 'cash_accounts', 'cash_account_edit', 'cash_account_save', 'cash_account_delete', 'cash_labels', 'cash_label_edit', 'cash_label_save', 'cash_label_delete', 'cash_numbers', 'cash_numbers_save', 'cash_fees', 'cash_fees_save', 'cash_fees_setup', 'cash_fees_setup_save', 'cash_entries', 'cash_entry', 'cash_entry_edit', 'cash_entry_save', 'cash_entry_book', 'cash_entry_discard', 'cash_entry_cancel', 'cash_entry_cancel_save', 'cash_entry_attach', 'cash_entry_detach', 'cash_entry_receipt', 'cash_entry_transfer', 'cash_entry_transfer_save', 'cash_entry_count', 'cash_entry_count_save', 'cash_entries_export', 'cash_entries_deputy', 'cash_handover', 'cash_report', 'cash_settlements', 'cash_settlement', 'cash_settlement_submit', 'cash_settlement_save', 'cash_settlement_return', 'cash_settlement_receipt', 'cash_items', 'cash_item', 'cash_item_edit', 'cash_item_save', 'cash_item_pay_save', 'cash_item_assign', 'cash_item_release', 'cash_item_close', 'cash_item_approve', 'cash_item_decline', 'cash_expenses', 'cash_expense_edit', 'cash_expense_save', 'cash_tax', 'cash_datev', 'cash_datev_edit', 'cash_datev_save', 'cash_datev_export', 'cash_donations', 'cash_donation', 'cash_donation_edit', 'cash_donation_save', 'cash_donation_revoke', 'cash_donation_notice', 'cash_donation_notice_save', 'cash_recurring', 'cash_recurring_edit', 'cash_recurring_save', 'cash_recurring_delete', 'cash_recurring_run', 'cash_months', 'cash_months_close', 'cash_months_year', 'cash_months_package', 'cash_audit', 'cash_audit_save', 'cash_audit_state', 'cash_audit_report', 'cash_statements', 'cash_statement', 'cash_statement_import', 'cash_statement_book', 'cash_statement_book_save', 'cash_statement_decide', 'cash_statement_fee', 'cash_statement_fee_save', 'cash_statement_rules', 'cash_statement_rule_edit', 'cash_statement_rule_save', 'cash_statement_rule_delete', 'cash_statement_clean', 'cash_statement_delete', 'sources', 'save_sources', 'entries', 'entries_save', 'migration', 'migration_step_save', 'migration_settings_save', 'migration_tariffs', 'migration_save', 'migration_role', 'migration_role_save', 'migration_finish', 'migration_finish_save', 'families', 'families_save', 'families_undo', 'compare', 'compare_save', 'paid', 'paid_save', 'paid_undo')));
     JsonResponseHeaders::applyForMode($getMode);
     $getUuid = admFuncVariableIsValid($_GET, 'uuid', 'uuid');
     $getYear = max(1901, min(9998, admFuncVariableIsValid($_GET, 'year', 'int', array('defaultValue' => (int)date('Y')))));
@@ -255,7 +260,7 @@ try {
     }
     // the sources may create a relationship type and the accounts profile fields, which Admidio reserves for administrators,
     // the migration shows the preferences of another plugin, opening a year and deleting old fees need special care
-    if (in_array($getMode, array('modules', 'modules_save', 'organizations', 'organizations_save', 'account_fields', 'number_field', 'year_open', 'retention', 'retention_delete', 'cash_statement_clean', 'sources', 'save_sources', 'entries', 'entries_save', 'migration', 'migration_save', 'families', 'families_save', 'families_undo', 'compare', 'compare_save', 'paid', 'paid_save', 'paid_undo'), true) && !$gCurrentUser->isAdministrator()) {
+    if ((str_starts_with($getMode, 'migration') || in_array($getMode, array('modules', 'modules_save', 'organizations', 'organizations_save', 'account_fields', 'number_field', 'year_open', 'retention', 'retention_delete', 'cash_statement_clean', 'sources', 'save_sources', 'entries', 'entries_save', 'families', 'families_save', 'families_undo', 'compare', 'compare_save', 'paid', 'paid_save', 'paid_undo'), true)) && !$gCurrentUser->isAdministrator()) {
         throw new Exception('SYS_NO_RIGHTS');
     }
 
@@ -265,6 +270,12 @@ try {
     $members = new MemberService($gDb, $gCurrentOrgId);
     $sources = new SourceService($gDb, $gCurrentOrgId);
     $migration = new MigrationService($gDb, $gCurrentOrgId);
+    // both plugins must not collect or assign numbers side by side
+    $progress = new ProgressService($gDb, $gCurrentOrgId);
+    $isLocked = $progress->isLocked();
+    if ($isLocked && in_array($getMode, ProgressService::LOCKED_MODES, true)) {
+        throw new Exception('PLG_FINANCE_WIZARD_LOCKED');
+    }
     $settings = Extension::getSettings();
     $module = Module::ofMode($getMode);
     if ($module !== null && !$settings[$module->value]) {
@@ -291,7 +302,7 @@ try {
     $mails = new MailService($gDb, $gCurrentOrgId, $members, (string)$gCurrentOrganization->getValue('org_longname', 'database'));
     $prenotifications = new PrenotificationService($gDb, $collections, $members, $mails);
     $requests = new PaymentRequestService($gDb, $billing, $members, $mails, $settings[Module::DirectDebit->value] ? $accounts : null, $creditor);
-    $collectionPages = new CollectionPresenter($plugin, $collections, $billing, $members, $prenotifications, $migration->getMembershipFee() !== null);
+    $collectionPages = new CollectionPresenter($plugin, $collections, $billing, $members, $prenotifications, $isLocked);
     $families = new FamilyService($gDb, $gCurrentOrgId, (string)$settings['finance_payer_relation_type']);
     $paid = new PaidFeeService($gDb, $gCurrentOrgId, new ComparisonService($gDb, $gCurrentOrgId), $billing, $payments, $members, (string)$settings['finance_payer_relation_type']);
     $comparison = new ComparisonPresenter($plugin, new ComparisonService($gDb, $gCurrentOrgId), $fees, $members);
@@ -339,12 +350,13 @@ try {
                 array('PLG_FINANCE_OVERVIEW_EXPENSES', $cashItems?->countSubmitted() ?? 0, 'cash_items'),
                 array('PLG_FINANCE_OVERVIEW_RECURRING', $cashRecurring?->countDue() ?? 0, 'cash_recurring')
             ));
+            $page->assignSmartyVariable('urlMigration', !$isCashOnly && $gCurrentUser->isAdministrator() && $progress->isActive() ? $url(array('mode' => 'migration')) : '');
             $gNavigation->addStartUrl(CURRENT_URL, $page->getHeadline(), $plugin->icon);
             $page->show();
             break;
 
         case 'settings':
-            $page = (new SettingsPresenter($plugin, $settings))->create($migration->getMembershipFee() !== null);
+            $page = (new SettingsPresenter($plugin, $settings))->create($progress->isActive());
             $gNavigation->addUrl(CURRENT_URL, $page->getHeadline());
             $page->show();
             break;
@@ -595,7 +607,7 @@ try {
                     break;
                 }
                 $getMonths = admFuncVariableIsValid($_GET, 'months', 'int', array('defaultValue' => AdmissionPresenter::MONTHS[0], 'validValues' => AdmissionPresenter::MONTHS));
-                $admissionPages = new AdmissionPresenter($plugin, $admissions, $numbers, $members, $migration->getMembershipFee() !== null);
+                $admissionPages = new AdmissionPresenter($plugin, $admissions, $numbers, $members, $isLocked);
                 $page = $getMode === 'newcomer' ? $admissionPages->createForm($getUuid) : $admissionPages->createList($getMonths, $getStatus === 'saved');
                 $gNavigation->addUrl($url($getMode === 'newcomer' ? array('mode' => 'newcomer', 'uuid' => $getUuid) : array('mode' => 'newcomers', 'months' => $getMonths)), $page->getHeadline());
                 $page->show();
@@ -616,7 +628,7 @@ try {
                 // => EXIT
             }
             $names = array_column(array_intersect_key($roleNames, array_flip($numberRoles)), 1);
-            $page = (new MemberNumberPresenter($plugin, $numbers, $names, (string)$settings['finance_member_number_format'], $migration->getMembershipFee() !== null))->create($getStatus, admFuncVariableIsValid($_GET, 'assigned', 'int'));
+            $page = (new MemberNumberPresenter($plugin, $numbers, $names, (string)$settings['finance_member_number_format'], $isLocked))->create($getStatus, admFuncVariableIsValid($_GET, 'assigned', 'int'));
             $gNavigation->addUrl($url(array('mode' => 'numbers')), $page->getHeadline());
             $page->show();
             break;
@@ -1471,20 +1483,23 @@ try {
             break;
 
         case 'migration':
+        case 'migration_step_save':
+        case 'migration_settings_save':
+        case 'migration_tariffs':
         case 'migration_save':
-            $source = $migration->getMembershipFee();
-            $suggested = $source === null ? null : new SuggestedTariffService($gDb, $service, $migration->getSuggestions($source));
-            if ($getMode === 'migration_save') {
-                SecurityUtils::validateCsrfToken($_POST['adm_csrf_token'] ?? '');
-                if ($suggested === null) {
-                    throw new Exception('PLG_FINANCE_MIGRATION_NOT_FOUND');
-                }
-
-                admRedirect($url(array('mode' => 'migration', 'added' => $suggested->create(is_array($_POST['tariff'] ?? null) ? $_POST['tariff'] : array()))));
+        case 'migration_role':
+        case 'migration_role_save':
+        case 'migration_finish':
+        case 'migration_finish_save':
+            $assistant = new Assistant($gDb, $gCurrentOrgId, $settings, $migration, $service, $families, $comparison, $billing, $paid);
+            $controller = new AssistantController($gDb, $gCurrentOrgId, $plugin, $settings, $assistant, $migration, $service, $families, $members);
+            if (str_ends_with($getMode, '_save')) {
+                admRedirect($url($controller->save($getMode, $getYear, $_POST)));
                 // => EXIT
             }
-            $page = (new MigrationPresenter($plugin, $migration))->create($suggested, admFuncVariableIsValid($_GET, 'added', 'int'));
-            $gNavigation->addUrl($url(array('mode' => 'migration')), $page->getHeadline());
+            $getKey = admFuncVariableIsValid($_GET, 'key', 'string');
+            $page = $controller->createPage($getMode, $getYear, $getKey, admFuncVariableIsValid($_GET, 'added', 'int'));
+            $gNavigation->addUrl($url(array('mode' => $getMode) + ($getKey === '' ? array() : array('key' => $getKey))), $page->getHeadline());
             $page->show();
             break;
 

@@ -4,6 +4,12 @@
         <div>{$l10n->get('PLG_FINANCE_MODULES_HINT')} <a class="alert-link" href="{$urlModules}">{$l10n->get('PLG_FINANCE_MODULES')}</a></div>
     </div>
 {/if}
+{if $urlMigration !== ''}
+    <div class="alert alert-info d-flex gap-2" role="note">
+        <i class="bi bi-arrow-left-right flex-shrink-0" aria-hidden="true"></i>
+        <div>{$l10n->get('PLG_FINANCE_WIZARD_HINT')} <a class="alert-link" href="{$urlMigration}">{$l10n->get('PLG_FINANCE_WIZARD_CONTINUE')}</a></div>
+    </div>
+{/if}
 <div class="d-flex justify-content-end mb-2">
     <a class="btn btn-secondary px-3 py-2" id="adm_finance_settings" href="{$urlSettings}" title="{$l10n->get('SYS_SETTINGS')}" aria-label="{$l10n->get('SYS_SETTINGS')}"><i class="bi bi-gear-fill me-0" aria-hidden="true"></i></a>
 </div>

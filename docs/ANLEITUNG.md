@@ -42,7 +42,7 @@ Ausführliche Anleitung zum Plugin `finance` für Admidio 6.0 und 6.1. Überblic
 - Beitrittsdatum für alle vorhandenen Mitglieder gesammelt nachtragen
 - Zahlungen, Lastschrift, Zahlungsaufforderungen und Verbände einzeln als Module ein- und ausschalten
 - Aufbewahrungsfrist je Verein einstellen (Einstellungen, Erweiterungen, Finanzen). Gelöscht wird nur nach Bestätigung. Die Frist gilt nur für Beiträge und Zahlungen in Finanzen, nicht für Profile in Admidio
-- Hilfe beim Umstieg von Mitgliedsbeitrag: Vorschläge für Tarife, Familienrollen in Beitragszahler umwandeln, Beiträge alt gegen neu vergleichen, bezahlte Beiträge übernehmen, siehe [docs/UMSTIEG-MITGLIEDSBEITRAG.md](UMSTIEG-MITGLIEDSBEITRAG.md)
+- Assistent für den Umstieg von Mitgliedsbeitrag: Einstellungen übernehmen, Vorschläge für Tarife, Familienrollen in Beitragszahler umwandeln, Beiträge alt gegen neu vergleichen, bezahlte Beiträge übernehmen, alte Daten aufräumen, siehe [docs/UMSTIEG-MITGLIEDSBEITRAG.md](UMSTIEG-MITGLIEDSBEITRAG.md)
 - Regeln für alle Tarife: Stichtag oder Geburtstag, Mindestbetrag, Höchstbetrag, Abrunden
 - Rechenkern mit automatisierten Tests
 - Deutsch (Du und Sie) und Englisch
@@ -106,7 +106,7 @@ Die Seite erscheint mit dem Modul „Lastschrift“. Die Angaben stehen in den P
 
 ### Lastschrift einziehen
 
-Zuerst werden in den Einstellungen Gläubiger-ID und IBAN des Vereins eingetragen. Die Seite dürfen nur Personen öffnen, die Kontodaten verwalten, weil die Datei alle IBANs vollständig enthält.
+Zuerst werden in den Einstellungen Gläubiger-ID und IBAN des Vereins eingetragen. Die Seite dürfen nur Personen öffnen, die Kontodaten verwalten, weil die Datei alle IBANs vollständig enthält. Gibt es noch Daten von Mitgliedsbeitrag, ist der Einzug bis zum Schritt „Umschalten“ im [Umstieg](UMSTIEG-MITGLIEDSBEITRAG.md) gesperrt.
 
 1. **Vorbereiten:** Jahr und Fälligkeit wählen. Fällt der Tag auf ein Wochenende oder einen Bankfeiertag, gilt der nächste Banktag. Eingezogen wird, was beim gespeicherten Beitrag noch offen ist. Mit der Einstellung „Namen im Verwendungszweck“ stehen dort auch die Personen, für die der Beitrag gilt.
 2. **Zahler informieren:** Finanzen schickt jedem Zahler eine E-Mail mit Betrag, Tag, Mandatsreferenz und Gläubiger-ID, mit den E-Mail-Einstellungen von Admidio. Normalerweise muss das mindestens 14 Tage vorher geschehen. Der Text lässt sich ändern. Die Platzhalter heißen wie in Mitgliedsbeitrag, `#iban#` wird aber immer gekürzt. Personen ohne gültige E-Mail-Adresse zeigt eine Liste. „Informiert“ heißt, dass der Mailserver die E-Mail angenommen hat, nicht, dass sie gelesen wurde.

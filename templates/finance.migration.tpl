@@ -12,29 +12,12 @@
 {if !$found}
     <p>{$l10n->get('PLG_FINANCE_MIGRATION_NOT_FOUND')}</p>
 {else}
-    <div class="d-flex flex-wrap gap-2 mb-3">
-        <a class="btn btn-secondary" href="{$urlFamilies}"><i class="bi bi-people-fill" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_FAMILIES')}</a>
-        <a class="btn btn-secondary" href="{$urlCompare}"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_COMPARE')}</a>
-        {if $urlPaid !== ''}<a class="btn btn-secondary" href="{$urlPaid}"><i class="bi bi-cash-coin" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_PAID_FEES')}</a>{/if}
-    </div>
     {if $prefixMissing}
         <div class="alert alert-warning d-flex gap-2" role="alert">
             <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
             <div>{$l10n->get('PLG_FINANCE_MIGRATION_PREFIX_MISSING')}</div>
         </div>
     {/if}
-
-    <section class="card admidio-card mb-4" style="min-height: 0" aria-labelledby="adm_finance_migration_settings">
-        <div class="card-body">
-            <h2 class="card-title h5" id="adm_finance_migration_settings">{$l10n->get('PLG_FINANCE_RULES')}</h2>
-            <dl class="row mb-0">
-                {foreach $settings as $setting}
-                    <dt class="col-sm-5 col-lg-4 text-body-secondary fw-normal">{$setting.label|escape}</dt>
-                    <dd class="col-sm-7 col-lg-8 text-break">{$setting.value|escape}</dd>
-                {/foreach}
-            </dl>
-        </div>
-    </section>
 
     {if count($suggestions) === 0}
         <p>{$l10n->get('PLG_FINANCE_MIGRATION_NO_ROLES')}</p>
@@ -73,6 +56,7 @@
                             </div>
                         {else}
                             <p class="small fw-semibold mb-0 mt-3"><i class="bi {if $suggestion.exists}bi-check-circle-fill text-success{else}bi-hand-index{/if}" aria-hidden="true"></i> {$suggestion.state}</p>
+                            {if $suggestion.urlRole !== ''}<a class="btn btn-primary mt-3" href="{$suggestion.urlRole}"><i class="bi bi-people-fill" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_WIZARD_ROLE')}</a>{/if}
                         {/if}
                         {foreach $suggestion.notes as $note}
                             <p class="small mb-0 mt-2"><i class="bi bi-info-circle" aria-hidden="true"></i> {$note|escape}</p>

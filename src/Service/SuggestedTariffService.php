@@ -63,10 +63,10 @@ final class SuggestedTariffService
         foreach ($this->suggestions as $suggestion) {
             $states[self::getKey($suggestion)] = match (true) {
                 $suggestion->amount === null, $suggestion->name === '', $suggestion->roleIds === array(), $suggestion->type === Tariff::TYPE_FIELD && !isset($fields[$suggestion->fieldId]) => self::INCOMPLETE,
-                count($suggestion->roleIds) > 1 => self::COMMON_ROLE,
+                count($suggestion->roleIds) > 1 => $this->findCommon($suggestion) !== null ? self::EXISTS : self::COMMON_ROLE,
                 !isset($roles[$suggestion->roleIds[0]]) => self::INCOMPLETE,
                 $this->find($suggestion) !== null => self::EXISTS,
-                $suggestion->type === Tariff::TYPE_PERCENT && $this->getPercentTargets() === null => self::WAITING,
+                $this->isWaiting($suggestion) => self::WAITING,
                 default => self::READY
             };
         }
@@ -105,18 +105,7 @@ final class SuggestedTariffService
                 if ($this->getStates()[self::getKey($suggestion)] !== self::READY) {
                     throw new Exception('PLG_FINANCE_MIGRATION_CHANGED');
                 }
-                $this->tariffs->save('', array(
-                    'ftr_name' => mb_substr($suggestion->name, 0, 100),
-                    'ftr_rol_id' => $suggestion->roleIds[0],
-                    'ftr_type' => $suggestion->type,
-                    'ftr_amount' => number_format((float)$suggestion->amount, $suggestion->type === Tariff::TYPE_FIXED ? 2 : 4, ',', ''),
-                    'ftr_per' => $suggestion->per,
-                    'ftr_period' => (string)$suggestion->period,
-                    'ftr_usf_id' => $suggestion->fieldId,
-                    'ftr_percent_of' => $suggestion->type === Tariff::TYPE_PERCENT ? $this->getPercentTargets() ?? array() : array(),
-                    // Mitgliedsbeitrag adds everything but the roles for ages, so all others need a group of their own
-                    'ftr_group' => $suggestion->source === Suggestion::FROM_AGE ? '' : mb_substr($suggestion->name, 0, TariffInput::GROUP_LENGTH)
-                ));
+                $this->save($suggestion, $suggestion->roleIds[0]);
             }
         } catch (Exception $exception) {
             $this->db->rollback();
@@ -128,6 +117,82 @@ final class SuggestedTariffService
     }
 
     /**
+     * Create the tariff for a suggestion with several roles.
+     * @param Suggestion $suggestion A suggestion that is not limited to one role.
+     * @param int $roleId ID of the common role.
+     * @return void
+     * @throws Exception if other tariffs are missing or a value is wrong
+     */
+    public function createForRole(Suggestion $suggestion, int $roleId): void
+    {
+        if ($this->isWaiting($suggestion)) {
+            throw new Exception('PLG_FINANCE_MIGRATION_CHANGED');
+        }
+        $this->save($suggestion, $roleId);
+    }
+
+    /**
+     * @param Suggestion $suggestion A suggestion.
+     * @return bool Returns true if it is a percentage and a tariff that it applies to does not exist yet.
+     * @throws Exception
+     */
+    public function isWaiting(Suggestion $suggestion): bool
+    {
+        return $suggestion->type === Tariff::TYPE_PERCENT && $this->getPercentTargets() === null;
+    }
+
+    /**
+     * @param Suggestion $suggestion A suggestion.
+     * @param int $roleId ID of the role of the tariff.
+     * @return void
+     * @throws Exception if a value is wrong
+     */
+    private function save(Suggestion $suggestion, int $roleId): void
+    {
+        $this->tariffs->save('', array(
+            'ftr_name' => mb_substr($suggestion->name, 0, 100),
+            'ftr_rol_id' => $roleId,
+            'ftr_type' => $suggestion->type,
+            'ftr_amount' => number_format((float)$suggestion->amount, $suggestion->type === Tariff::TYPE_FIXED ? 2 : 4, ',', ''),
+            'ftr_per' => $suggestion->per,
+            'ftr_period' => (string)$suggestion->period,
+            'ftr_usf_id' => $suggestion->fieldId,
+            'ftr_percent_of' => $suggestion->type === Tariff::TYPE_PERCENT ? $this->getPercentTargets() ?? array() : array(),
+            // Mitgliedsbeitrag adds everything but the roles for ages, so all others need a group of their own
+            'ftr_group' => $suggestion->source === Suggestion::FROM_AGE ? '' : mb_substr($suggestion->name, 0, TariffInput::GROUP_LENGTH)
+        ));
+    }
+
+    /**
+     * Two suggestions can have the same amount, so only a tariff with the name of the suggestion is certain.
+     * @param Suggestion $suggestion A suggestion with several roles.
+     * @return int|null Returns the ID of the tariff for its common role, null if there is none.
+     * @throws Exception
+     */
+    private function findCommon(Suggestion $suggestion): ?int
+    {
+        foreach ($this->tariffs->getTariffs() as $id => $tariff) {
+            if (mb_strtolower($tariff->name) === mb_strtolower(mb_substr($suggestion->name, 0, 100)) && self::hasSameAmount($suggestion, $tariff)) {
+                return $id;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param Suggestion $suggestion A suggestion.
+     * @param Tariff $tariff A tariff.
+     * @return bool Returns true if both lead to the same amount for the same people of a role.
+     */
+    private static function hasSameAmount(Suggestion $suggestion, Tariff $tariff): bool
+    {
+        return $tariff->type === $suggestion->type && $tariff->per === $suggestion->per && abs($tariff->amount - (float)$suggestion->amount) < 0.00005
+            && ($suggestion->type !== Tariff::TYPE_FIXED || $tariff->period === $suggestion->period)
+            && ($suggestion->type !== Tariff::TYPE_FIELD || $tariff->fieldId === $suggestion->fieldId);
+    }
+
+    /**
      * Find the tariff that belongs to a suggestion. If there is a common role for several families, the role is not compared.
      * @param Suggestion $suggestion A suggestion.
      * @return int|null Returns the ID of the tariff, null if there is none.
@@ -135,11 +200,15 @@ final class SuggestedTariffService
      */
     private function find(Suggestion $suggestion): ?int
     {
+        $isCommon = count($suggestion->roleIds) > 1;
+        $certain = $isCommon ? $this->findCommon($suggestion) : null;
+        if ($certain !== null) {
+            return $certain;
+        }
+        // the tariff of another suggestion must not be mistaken for this one
+        $others = $isCommon ? array_map(static fn (Suggestion $other): string => mb_strtolower(mb_substr($other->name, 0, 100)), array_filter($this->suggestions, static fn (Suggestion $other): bool => $other->name !== $suggestion->name)) : array();
         foreach ($this->tariffs->getTariffs() as $id => $tariff) {
-            if ($tariff->type === $suggestion->type && $tariff->per === $suggestion->per && abs($tariff->amount - (float)$suggestion->amount) < 0.00005
-                && ($suggestion->type !== Tariff::TYPE_FIXED || $tariff->period === $suggestion->period)
-                && ($suggestion->type !== Tariff::TYPE_FIELD || $tariff->fieldId === $suggestion->fieldId)
-                && (count($suggestion->roleIds) > 1 || in_array($tariff->roleId, $suggestion->roleIds, true))) {
+            if (self::hasSameAmount($suggestion, $tariff) && ($isCommon ? !in_array(mb_strtolower($tariff->name), $others, true) : in_array($tariff->roleId, $suggestion->roleIds, true))) {
                 return $id;
             }
         }
