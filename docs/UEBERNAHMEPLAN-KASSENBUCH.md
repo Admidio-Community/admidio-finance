@@ -20,10 +20,10 @@ Mit **(F)** markierte Punkte wurden am 28. oder 29.12.2026 festgelegt. Alles and
 
 ## 1. Das Wichtigste
 
-- Das Kassenbuch wird ein **zuschaltbarer Bereich von Finanzen** und kein eigenes Plugin mehr. (F)
+- Das Kassenbuch wird ein **zuschaltbarer Bereich von Finanzen** und kein eigenes Plugin. (F)
 - **Zuerst kommt die Seite „Module“.** Jeder Verein schaltet dort nur ein, was er braucht. (F)
 - **Geld wird nur einmal erfasst.** Zahlungen und Buchungen hängen zusammen, statt nebeneinander zu stehen. (F)
-- Es sind **zwölf Etappen**. Jede endet mit einer lauffähigen Version, Tests und einem Testpaket. Nach Etappe 5 ist das Kassenbuch zum ersten Mal im Kleinen benutzbar, nach Etappe 8 ersetzt es das bisherige.
+- Es sind **zwölf Etappen**. Jede endet mit einer lauffähigen Version, Tests und einem Testpaket. Nach Etappe 5 ist das Kassenbuch zum ersten Mal im Kleinen benutzbar.
 
 ## 2. Leitplanken
 
@@ -47,29 +47,29 @@ Ein Beitrag für 2027, der am 28.12.2026 eingeht, erfüllt das Beitragsjahr 2027
 
 Seit 0.4.41-dev.1 gibt es dafür eine einzige Klasse `FinancialYear`, die alle Listen und Berichte benutzen. Ein abweichendes Haushaltsjahr heißt „2026-2027“. Solange es keine Buchungen gibt, lässt sich der erste Monat frei ändern. Ab Etappe 4 ist die Umstellung nur zu Beginn eines noch nicht begonnenen Haushaltsjahres möglich, damit keine Lücke und keine Überschneidung entsteht. Ob ein abweichendes Jahr steuerlich zulässig ist, klärt der Verein.
 
-## 4. Was übernommen und was neu gebaut wird
+## 4. Was gebaut wird und was es schon gibt
 
 ### Kassenbuch
 
 | Funktion | Entscheidung | Bemerkung |
 | --- | --- | --- |
-| Konten, Barkassen, Kassensturz, Höchstbestand, keine negative Kasse | Regeln übernehmen | Die Grenze von 10 Barkassen entfällt. (F: beliebig viele Konten) |
-| Umbuchungen zwischen Konten, „unterwegs“, „Erhalt bestätigen“ | Regeln übernehmen | beide Seiten einer Umbuchung werden verknüpft |
-| Splitbuchungen, Belegnummern nach eigenem Muster, „Kein Beleg nötig, weil“ | Regeln übernehmen | Nummern vergibt nur noch der Server |
-| Kostenstellen mit steuerlichem Bereich | Regeln übernehmen | dazu Kategorien, siehe Etappe 4 |
-| Import CSV und camt.053, Dublettenprüfung, gelernte Zuordnung | Regeln übernehmen, auf dem Server neu | bisher liest der Browser die Dateien |
-| Belege hochladen, Fotos vom Handy | Prüfcode weitgehend übernehmen | zufällige Dateinamen, Typprüfung und SHA-256 gibt es schon |
-| Kontoauszüge mit Lückenprüfung | übernehmen | |
-| Kassenprüfung mit Haken, Rückfragen, Stichprobe | übernehmen | |
-| Jahresabschluss und Vortrag | übernehmen | |
-| Berichte, Prüfer-Paket, Berichtsvorlage mit Logo | übernehmen | PDF über die Bibliothek von Admidio, soweit sie reicht |
-| Vertretung und Übergabe des Amtes | übernehmen | |
-| Beiträge mit Soll und Rückstand | **entfällt** | kann der Kern von Finanzen besser |
+| Konten, Barkassen, Kassensturz, Höchstbestand, keine negative Kasse | vorgesehen | beliebig viele Konten (F) |
+| Umbuchungen zwischen Konten, „unterwegs“, „Erhalt bestätigen“ | vorgesehen | beide Seiten einer Umbuchung werden verknüpft |
+| Splitbuchungen, Belegnummern nach eigenem Muster, „Kein Beleg nötig, weil“ | vorgesehen | Nummern vergibt nur der Server |
+| Kostenstellen mit steuerlichem Bereich | vorgesehen | dazu Kategorien, siehe Etappe 4 |
+| Import CSV und camt.053, Dublettenprüfung, gelernte Zuordnung | vorgesehen | läuft auf dem Server |
+| Belege hochladen, Fotos vom Handy | vorgesehen | zufällige Dateinamen, Typprüfung und SHA-256 |
+| Kontoauszüge mit Lückenprüfung | vorgesehen | |
+| Kassenprüfung mit Haken, Rückfragen, Stichprobe | vorgesehen | |
+| Jahresabschluss und Vortrag | vorgesehen | |
+| Berichte, Prüfer-Paket, Berichtsvorlage mit Logo | vorgesehen | PDF über die Bibliothek von Admidio, soweit sie reicht |
+| Vertretung und Übergabe des Amtes | vorgesehen | |
+| Beiträge mit Soll und Rückstand | **entfällt** | macht der Kern von Finanzen |
 | „Bezahlt“-Datum in Mitgliedsbeitrag eintragen | **entfällt** | nur bei getrennten Plugins nötig |
 | Aufteilen einer Sammellastschrift mit der SEPA-Datei | **entfällt** für eigene Einzüge | Finanzen kennt seine Einzüge selbst |
 | Festschreibung aufheben | **entfällt** | widerspricht der Revisionssicherheit |
 | Alles zurücksetzen, Sicherung einspielen | **entfällt** | würde festgeschriebene Buchungen ersetzen. Sicherung über die Datenbanksicherung, dazu ein Exportpaket |
-| Oberfläche (`app.js`, 235 KB) und Texttabelle (`texte.php`) | **entfällt** | neu mit Smarty-Vorlagen und Sprachdateien wie in Finanzen |
+| Oberfläche und Texte | vorgesehen | mit Smarty-Vorlagen und Sprachdateien wie in Finanzen |
 
 ### Was es in Finanzen und Admidio schon gibt
 
