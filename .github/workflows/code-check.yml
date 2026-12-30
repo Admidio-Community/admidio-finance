@@ -51,4 +51,4 @@ jobs:
         run: composer install --prefer-dist --no-progress --no-interaction
       - name: Analyse plugin / Plugin analysieren
         working-directory: core
-        run: phpstan analyse --configuration=plugins/finance/tools/phpstan.neon --memory-limit=2G --no-progress --error-format=github
+        run: phpstan analyse --configuration=plugins/finance/tools/phpstan.neon --memory-limit=2G --no-progress --error-format=table

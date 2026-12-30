@@ -20,3 +20,10 @@ parameters:
         - TABLE_PREFIX
         - ADMIDIO_URL
         - ADMIDIO_PATH
+    # EN: The included system/common.php initializes these exact globals at runtime.
+    # DE: Das eingebundene system/common.php initialisiert genau diese globalen Variablen zur Laufzeit.
+    # The exception is restricted to their entry point / Ausnahme auf den Einstiegspunkt begrenzt.
+    ignoreErrors:
+        -
+            message: '#^Variable \$(gNavigation|gDb|gCurrentOrgId|gCurrentSession|gCurrentUser|gL10n|gCurrentOrganization|gSettingsManager) might not be defined\.$#'
+            path: ../modules/index.php
