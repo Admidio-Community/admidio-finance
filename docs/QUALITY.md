@@ -30,6 +30,8 @@ Unit and integration tests use the fixed Admidio revision documented in [develop
 
 The regular local code check installs the core development dependencies and loads analysis-only equivalents of runtime constants. It also checks XML keys, duplicates and empty values using a hash-pinned, hardened XML parser that rejects DTDs. The central v1.3.0 workflow remains available as a manual diagnostic because it does not yet install these core dependencies. Only the eight verified runtime global names are exempted from undefined-variable warnings in modules/index.php, because the required core system/common.php initializes them. No other error category or file is exempted. Semgrep remains advisory until its findings are reviewed. Unit tests also validate the manifest and language placeholders.
 
+The JSON response header smoke test runs the real header helper over loopback HTTP for fee and payment success/error fixtures and an unaffected HTML fixture. It does not execute the authenticated Finance controller or verify production web server/proxy headers.
+
 ## Evidence and outstanding tests
 
 Use [Actions](https://github.com/Admidio-Community/admidio-finance/actions) and the [pull requests](https://github.com/Admidio-Community/admidio-finance/pulls) as the current evidence. Record the tested commit, actual results and outstanding findings on the PR. No test result or production approval is implied merely by adding a workflow.

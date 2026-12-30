@@ -64,6 +64,9 @@ jobs:
       - name: Run plugin unit tests / Plugin-Unit-Tests ausführen
         working-directory: core
         run: vendor/bin/phpunit plugins/finance/tests/Unit --fail-on-warning --fail-on-risky --fail-on-skipped
+      - name: JSON response header smoke test / JSON-Antwort-Header prüfen
+        working-directory: core/plugins/finance
+        run: bash tests/Http/check-json-headers.sh
 
   integration:
     name: Integration / Integration (${{ matrix.database }})

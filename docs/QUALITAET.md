@@ -30,6 +30,8 @@ Unit- und Integrationstests verwenden den festen Admidio-Stand gemäß [Entwickl
 
 Der reguläre lokale Code-Check installiert die Core-Entwicklungsabhängigkeiten und lädt die ausschließlich für die Analyse nachgebildeten Laufzeitkonstanten. Er prüft zusätzlich die XML-Sprachdateien mit einem per Hash fixierten, abgesicherten XML-Parser, der DTDs ablehnt, auf leere Werte, Duplikate und Schlüsselgleichheit. Der zentrale Workflow v1.3.0 bleibt als manuelle Diagnose verfügbar, da er diese Core-Abhängigkeiten noch nicht installiert. Nur die acht verifizierten Laufzeitvariablen sind in modules/index.php von Warnungen zu undefinierten Variablen ausgenommen, da das erforderliche Core-system/common.php sie initialisiert. Keine weitere Fehlerkategorie oder Datei ist ausgenommen. Semgrep bleibt bis zur Befundsichtung beratend. Die Unit-Tests prüfen zusätzlich Manifest und Sprachplatzhalter.
 
+Der HTTP-Kurztest der JSON-Antwort-Header prüft den tatsächlichen Header-Helfer lokal per HTTP mit Erfolgs- und Fehler-Testantworten für Beiträge und Zahlungen sowie einer unveränderten HTML-Testantwort. Er führt nicht den authentifizierten Finance-Controller aus und bestätigt keine Header eines produktiven Webservers oder Proxys.
+
 ## Nachweise und ausstehende Prüfungen
 
 [Actions](https://github.com/Admidio-Community/admidio-finance/actions) und [Pull Requests](https://github.com/Admidio-Community/admidio-finance/pulls) bilden den aktuellen Nachweis. Geprüften Commit, tatsächliche Ergebnisse und offene Befunde im PR festhalten. Die bloße Workflow-Einrichtung ist kein Testergebnis und keine Produktivfreigabe.
