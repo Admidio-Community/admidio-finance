@@ -24,7 +24,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 tools/check-languages.py
+      - name: Validate XML / XML prüfen
+        run: |
+          python3 -m venv "$RUNNER_TEMP/language-check"
+          "$RUNNER_TEMP/language-check/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r tools/requirements-language-check.txt
+          "$RUNNER_TEMP/language-check/bin/python" tools/check-languages.py
   phpstan:
     name: PHPStan (level 2 / Stufe 2)
     runs-on: ubuntu-latest

@@ -2,15 +2,16 @@
 
 from collections import Counter
 from pathlib import Path
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 
 ROOT = Path(__file__).resolve().parents[1] / "languages"
 keys = {}
 errors = []
 for path in sorted(ROOT.glob("*.xml")):
     try:
-        elements = list(ET.parse(path).getroot().iter("string"))
-    except (ET.ParseError, OSError) as exc:
+        elements = list(ET.parse(path, forbid_dtd=True).getroot().iter("string"))
+    except (ET.ParseError, DefusedXmlException, OSError) as exc:
         errors.append(f"{path.name}: {exc}")
         continue
     counts = Counter()
