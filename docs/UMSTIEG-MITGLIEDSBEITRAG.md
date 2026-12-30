@@ -8,25 +8,52 @@ Stand 28.12.2026, Finanzen 0.4.65-dev.1. Verglichen mit dem Quellcode von Mitgli
 
 Der Umstieg lässt sich aber schon vorbereiten: Tarife anlegen, Familien verknüpfen und vergleichen, ob beide Plugins auf dieselben Beiträge kommen. Mach das zuerst in einer Testumgebung.
 
+## Der Assistent
+
+Ab 0.4.67-dev.1 führt „Umstieg von Mitgliedsbeitrag“ in sechs Schritten durch alles. Er steht in Finanzen hinter dem Zahnrad, solange der Umstieg läuft auch als Hinweis auf der Startseite. Öffnen kann ihn nur ein Administrator. Schritte, in denen nichts zu tun ist, gelten als erledigt. Der Stand wird je Organisation gespeichert.
+
+| Schritt | Was passiert |
+| --- | --- |
+| 1. Vorbereiten | Sicherung und letzten Einzug bestätigen |
+| 2. Einstellungen | Stichtag, Mindestbetrag, Abrunden, Beitrittsdatum und Format der Mitgliedsnummern übernehmen. Unklare Werte trägst du selbst ein |
+| 3. Tarife und Familien | Zahler bestätigen, Tarife anlegen. Aus mehreren Familienrollen wird auf Wunsch eine gemeinsame Rolle mit dem bisherigen Beginn der Mitgliedschaft |
+| 4. Vergleichen | Nur Abweichungen brauchen eine Erklärung |
+| 5. Umschalten | Beiträge speichern, bezahlte übernehmen, Mitgliedsbeitrag deaktivieren |
+| 6. Umstieg abschließen | Mitgliedsbeitrag entfernen, danach die angezeigte Liste löschen |
+
+**Bis Schritt 5 ist der Einzug in Finanzen gesperrt**, auch für Administratoren. Gesperrt ist nur, wo es Daten von Mitgliedsbeitrag gibt. Nach Schritt 5 ist Finanzen normal nutzbar, auch wenn Mitgliedsbeitrag nur deaktiviert ist. Wird es wieder aktiviert, greift die Sperre erneut.
+
+Zum Entfernen in Schritt 6:
+
+- **Version 6** nur unter Administration → Erweiterungen entfernen, nie über ihre eigene Seite „Deinstallation“. Diese löscht Bankdaten und Mandate.
+- **Version 7** erst entfernen, wenn der Assistent es sagt. Er prüft, ob die installierte Version die Profilfelder für Finanzen behält. Sonst bleibt sie deaktiviert installiert.
+- Bei mehreren Organisationen müssen zuerst alle umgeschaltet haben, die Finanzen oder Mitgliedsbeitrag benutzen.
+
+Gelöscht werden in der aktuellen Organisation die Einstellungen von Mitgliedsbeitrag, seine E-Mail-Texte, seine Zugriffsrolle, sein Menüeintrag und die Profilfelder Beitrag, Beitragstext, Bezahlt und Fälligkeit. Was Finanzen noch benutzt, bleibt. **Immer erhalten bleiben** IBAN, BIC, Bank, Kontoinhaber mit Anschrift, alle Mandatsfelder, Mitgliedsnummer und Beitrittsdatum.
+
+Den Umstieg gibt es in der ganzen Reihe 1.x von Finanzen. Ab 2.0 fällt er weg: Dann zuerst 1.x installieren, den Umstieg abschließen und danach aktualisieren.
+
 ## Checkliste
+
+Die Checkliste beschreibt dieselben Schritte ausführlich.
 
 ### 1. Vorbereiten
 
 - [ ] Datensicherung von Admidio anlegen.
 - [ ] In Mitgliedsbeitrag unter Extras die „Prüfungen“ ausführen und Fehler beheben.
 - [ ] Finanzen installieren und als Administrator öffnen.
-- [ ] „Umstieg von Mitgliedsbeitrag“ öffnen. Die Seite zeigt Vorschläge für Tarife und Einstellungen. Tarife legt sie erst nach Bestätigung an, Einstellungen trägst du selbst ein.
+- [ ] „Umstieg von Mitgliedsbeitrag“ öffnen. Die Seite zeigt Vorschläge für Tarife und Einstellungen. Tarife und Einstellungen übernimmt sie erst nach Bestätigung.
 
 ### 2. Einstellungen übernehmen
 
-- [ ] Stichtag, Verschiebung, Mindestbetrag und Abrunden aus der Vorschlagsseite in die Einstellungen von Finanzen eintragen.
+- [ ] Stichtag, Verschiebung, Mindestbetrag und Abrunden im Assistenten prüfen und übernehmen.
 
 Mitgliedsbeitrag zählt das Alter am 31.12. des **vergangenen** Jahres. In Finanzen heißt das: Stichtag „31. Dezember“, verschoben um -12 Monate. Die Vorschlagsseite rechnet einen eingestellten Monatsversatz um.
 
 ### 3. Tarife anlegen
 
 - [ ] Auf der Vorschlagsseite die passenden Tarife auswählen und „Ausgewählte Tarife anlegen“. Altersrollen kommen in die gemeinsame Tarifgruppe, alle anderen bekommen eine eigene, weil Mitgliedsbeitrag sie dazurechnet.
-- [ ] Vorschläge für mehrere Familienrollen von Hand anlegen: zuerst die gemeinsame Rolle, dann den Tarif. Die Tabelle weiter unten erklärt die fünf Arten.
+- [ ] Für mehrere Familienrollen „Gemeinsame Rolle anlegen“ öffnen. Dafür müssen die Zahler verknüpft sein, siehe Punkt 4. Die Tabelle weiter unten erklärt die fünf Arten.
 - [ ] Beiträge und Zeiträume in den alten Rollen stehen lassen. Mitgliedsbeitrag braucht sie weiter.
 
 ### 4. Familien verknüpfen
@@ -104,7 +131,7 @@ Beide Plugins kommen hier auf dieselben Beträge.
 
 ## Grenzen der Vorschlagsseite
 
-- Sie legt Tarife nur nach Bestätigung an, ändert vorhandene nicht und legt keine Rollen an. Tarife, die eine gemeinsame Rolle brauchen, bleiben Handarbeit. Beziehungen entstehen nur auf „Familien übernehmen“ und nur nach Bestätigung.
+- Sie legt Tarife nur nach Bestätigung an, ändert vorhandene nicht. Eine gemeinsame Rolle entsteht nur auf einer eigenen Seite mit Vorschau. Beziehungen entstehen nur auf „Familien übernehmen“ und nur nach Bestätigung.
 - Beziehungen gelten für alle Organisationen einer Installation und haben kein Beginn- oder Enddatum.
 - Der Vergleich rechnet Mitgliedsbeitrag nicht nach. Er zeigt nur, was dort gespeichert ist.
 - Sie liest nur aktive Rollen mit Beitrag und Beitragszeitraum in der aktuellen Organisation.

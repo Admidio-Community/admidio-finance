@@ -94,18 +94,16 @@ final class MigrationServiceTest extends DatabaseTestCase
         $this->assertSame('Familie Muster', $service->getRoleNames()[$family]);
     }
 
-    public function testEntryFieldOfTheOrganization(): void
+    public function testNamesOfTheProfileFields(): void
     {
         $db = $this->getDatabase();
         $service = new MigrationService($db, $this->orgId);
-        $this->assertSame('', $service->getEntryFieldName());
 
         $category = $db->queryPrepared('SELECT MIN(cat_id) FROM ' . TBL_CATEGORIES . ' WHERE cat_type = ? AND cat_org_id IS NULL', array('USF'))->fetchColumn();
         $db->queryPrepared(
             'INSERT INTO ' . TBL_USER_FIELDS . ' (usf_cat_id, usf_uuid, usf_type, usf_name_intern, usf_name, usf_sequence) VALUES (?, ?, ?, ?, ?, ?)',
             array($category, '55555555-5555-4555-8555-555555555555', 'DATE', 'ACCESSION' . $this->orgId, 'Accession', 99)
         );
-        $this->assertSame('Accession', $service->getEntryFieldName());
         $this->assertContains('Accession', $service->getFieldNames());
     }
 }

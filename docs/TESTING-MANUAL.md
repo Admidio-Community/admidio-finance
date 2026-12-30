@@ -43,12 +43,12 @@ Finance does not assign a number on acceptance while the Mitgliedsbeitrag plugin
 
 The Mitgliedsbeitrag plugin must be configured in the test installation.
 
-- [ ] Open Finance → gear → Migration from Mitgliedsbeitrag, select a suggestion and create the selected tariffs.
+- [ ] Open Finance → gear → Change from Mitgliedsbeitrag, complete the first two steps, open the suggested tariffs, select a suggestion and create the selected tariffs.
 - [ ] The tariff is listed. Compare amount, period and age limits with Mitgliedsbeitrag.
-- [ ] Reopen the migration page. This tariff is marked as existing and is not created again.
+- [ ] Reopen the suggested tariffs. This tariff is marked as existing and is not created again.
 - [ ] Initiate removal of Mitgliedsbeitrag in the plugin manager, read the warning and **cancel**.
 
-Finance does not combine family roles into a common role automatically. This remains a manual task.
+Several family roles become one common role on a page of their own with a preview. The payers have to be confirmed first.
 
 ## 6. Mandate reference and payment purpose (0.4.28)
 

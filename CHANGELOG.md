@@ -2,6 +2,14 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.67-dev.1 (2026-12-30)
+
+- Assistant for the change from Mitgliedsbeitrag: six steps from the preparation to the cleanup, the progress is stored per organization
+- Settings and the format of the member numbers are taken over with one click, unclear values are only reported
+- Several family roles can become one common role with a tariff, the previous begin of the membership is kept
+- Collecting is locked as long as Mitgliedsbeitrag is responsible. The step “Switch over” unlocks it
+- Finally the assistant deletes after confirmation what Mitgliedsbeitrag has left behind. Bank accounts, mandates, member numbers and the date of accession are kept
+
 ## 0.4.66-dev.1 (2026-12-30)
 
 - Finance can now also be enabled in Admidio 6.0, tested with 6.0.0 Beta 3. Before, 6.1 was required

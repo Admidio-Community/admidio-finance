@@ -6,6 +6,7 @@
 {/if}
 {include 'finance.collection.obstacles.tpl'}
 
+{if !$isLocked}
 <section class="card admidio-card mb-4" style="min-height: 0" aria-labelledby="adm_finance_collection_new_title">
     <div class="card-body">
         <h2 class="card-title h5" id="adm_finance_collection_new_title">{$l10n->get('PLG_FINANCE_COLLECTION_NEW')}</h2>
@@ -24,6 +25,7 @@
         {/if}
     </div>
 </section>
+{/if}
 
 {foreach $groups as $status => $collections}
     <section class="card admidio-card mb-4" style="min-height: 0" aria-labelledby="adm_finance_{$status}_title">

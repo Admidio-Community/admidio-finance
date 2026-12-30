@@ -121,21 +121,6 @@ final class MigrationService
     }
 
     /**
-     * Find the profile field in which Mitgliedsbeitrag keeps the date of accession.
-     * @return string Returns the name of the field, empty if it does not exist.
-     * @throws Exception
-     */
-    public function getEntryFieldName(): string
-    {
-        $name = $this->db->queryPrepared(
-            'SELECT usf_name FROM ' . TBL_USER_FIELDS . ' WHERE usf_name_intern = ?',
-            array('ACCESSION' . $this->organizationId)
-        )->fetchColumn();
-
-        return $name === false ? '' : Language::translateIfTranslationStrId((string)$name);
-    }
-
-    /**
      * @param string $sql Statement with the columns id and name and the organization as parameter.
      * @return array<int,string> Returns the translated names by ID.
      * @throws Exception

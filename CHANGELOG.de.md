@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.67-dev.1 (30.12.2026)
+
+- Umstieg von Mitgliedsbeitrag als Assistent: sechs Schritte von der Vorbereitung bis zum Aufräumen, der Stand wird je Organisation gespeichert
+- Einstellungen und Format der Mitgliedsnummern werden mit einem Klick übernommen, unklare Werte nur gemeldet
+- Mehrere Familienrollen werden auf Wunsch zu einer gemeinsamen Rolle mit Tarif, der bisherige Beginn der Mitgliedschaft bleibt
+- Der Einzug ist gesperrt, solange Mitgliedsbeitrag zuständig ist. Er wird mit dem Schritt „Umschalten“ frei
+- Zum Schluss löscht der Assistent nach Bestätigung, was Mitgliedsbeitrag hinterlassen hat. Bankdaten, Mandate, Mitgliedsnummern und Beitrittsdatum bleiben
+
 ## 0.4.66-dev.1 (30.12.2026)
 
 - Finanzen lässt sich jetzt auch in Admidio 6.0 aktivieren, geprüft mit 6.0.0 Beta 3. Bisher war 6.1 nötig

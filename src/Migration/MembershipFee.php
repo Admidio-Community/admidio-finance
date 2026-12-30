@@ -124,6 +124,16 @@ final class MembershipFee
     }
 
     /**
+     * @return string Returns the format of new member numbers. Without a format Mitgliedsbeitrag simply counts.
+     */
+    public function getNumberFormat(): string
+    {
+        $format = $this->preferences['membernumber__format'] ?? '';
+
+        return $format === '' ? '#' : $format;
+    }
+
+    /**
      * Describe the family roles.
      * @param array<string,array<int,array{name:string,cost:float,period:int}>> $families Roles with the same conditions.
      * @param array<int,int> $multipliers IDs of the roles whose fee is a percentage.

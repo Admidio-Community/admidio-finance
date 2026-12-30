@@ -43,12 +43,12 @@ Solange das Plugin Mitgliedsbeitrag installiert ist, vergibt Finanzen beim Aufne
 
 Dafür muss Mitgliedsbeitrag in der Testinstallation eingerichtet sein.
 
-- [ ] Finanzen → Zahnrad → Umstieg von Mitgliedsbeitrag öffnen, einen Vorschlag auswählen und „Ausgewählte Tarife anlegen“ drücken.
+- [ ] Finanzen → Zahnrad → Umstieg von Mitgliedsbeitrag öffnen, die ersten zwei Schritte abschließen, die Vorschläge für Tarife öffnen, einen Vorschlag auswählen und „Ausgewählte Tarife anlegen“ drücken.
 - [ ] Der Tarif steht in der Tarifliste. Betrag, Zeitraum und Altersgrenzen mit Mitgliedsbeitrag vergleichen.
-- [ ] Die Umstiegsseite noch einmal öffnen. Dieser Tarif gilt als vorhanden und wird nicht doppelt angelegt.
+- [ ] Die Vorschläge für Tarife noch einmal öffnen. Dieser Tarif gilt als vorhanden und wird nicht doppelt angelegt.
 - [ ] In der Plugin-Verwaltung das Entfernen von Mitgliedsbeitrag anstoßen, die Warnung lesen und **abbrechen**.
 
-Familienrollen fasst Finanzen nicht selbst zu einer gemeinsamen Rolle zusammen. Das bleibt Handarbeit.
+Mehrere Familienrollen werden auf einer eigenen Seite mit Vorschau zu einer gemeinsamen Rolle. Vorher müssen die Zahler bestätigt sein.
 
 ## 6. Mandatsreferenz und Verwendungszweck (0.4.28)
 

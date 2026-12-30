@@ -1,5 +1,6 @@
 -- Finance: removes all data of all organizations when the plugin is removed. The relationships stay in Admidio.
 DELETE FROM %PREFIX%_texts WHERE txt_name IN ('FINANCE_PRENOTIFICATION', 'FINANCE_PAYMENT_REQUEST');
+DELETE FROM %PREFIX%_preferences WHERE prf_name IN ('finance_migration_prepare', 'finance_migration_settings', 'finance_migration_tariffs', 'finance_migration_compare', 'finance_migration_switch', 'finance_migration_finish');
 DROP TABLE IF EXISTS %PREFIX%_finance_cash_datev;
 DROP TABLE IF EXISTS %PREFIX%_finance_cash_donations;
 DROP TABLE IF EXISTS %PREFIX%_finance_cash_recurring;
