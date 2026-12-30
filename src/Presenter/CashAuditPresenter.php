@@ -72,7 +72,7 @@ final class CashAuditPresenter
             'unchecked' => !$audit->isChecked($entry->uuid),
             'questions' => $audit->getQuestion($entry->uuid) !== '',
             'receipts' => $entry->lacksReceipt(),
-            'cancelled' => $entry->status === CashEntry::VOID || $entry->cancels !== '' || $entry->cancelledBy !== '',
+            'cancelled' => $entry->status === CashEntry::VOIDED || $entry->cancels !== '' || $entry->cancelledBy !== '',
             'deputy' => str_ends_with($entry->bookedBy, CashDeputyService::MARK),
             default => true
         });

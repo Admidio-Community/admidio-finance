@@ -18,7 +18,7 @@ final class CashEntry
 {
     public const DRAFT = 'draft';
     public const BOOKED = 'booked';
-    public const VOID = 'void';
+    public const VOIDED = 'void';
 
     /** Which values the checksum contains. A later version of the plugin can add some without breaking the old ones. */
     private const HASH_VERSION = '1';
@@ -104,7 +104,7 @@ final class CashEntry
      */
     public function lacksReceipt(): bool
     {
-        return $this->receipts === array() && $this->noReceipt === '' && $this->transfer === '' && $this->status !== self::VOID && $this->cancels === '' && $this->cancelledBy === '';
+        return $this->receipts === array() && $this->noReceipt === '' && $this->transfer === '' && $this->status !== self::VOIDED && $this->cancels === '' && $this->cancelledBy === '';
     }
 
     /**

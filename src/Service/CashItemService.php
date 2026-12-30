@@ -245,7 +245,7 @@ final class CashItemService
         $taken = array_column($this->db->queryPrepared('SELECT fce_uuid FROM ' . CashEntryService::TABLE . ' WHERE fce_org_id = ? AND fce_fit_id IS NOT NULL', array($this->accounts->organizationId))->fetchAll(), 'fce_uuid');
 
         return array_values(array_filter($this->entries->getEntries((new \DateTimeImmutable(DATE_NOW))->modify('-12 months')->format('Y-m-d'), DATE_NOW), static fn (CashEntry $entry): bool => $entry->cents * $item->getSign() > 0
-            && $entry->status !== CashEntry::VOID && $entry->cancels === '' && $entry->cancelledBy === '' && !$entry->isConnected() && !in_array($entry->uuid, $taken, true)));
+            && $entry->status !== CashEntry::VOIDED && $entry->cancels === '' && $entry->cancelledBy === '' && !$entry->isConnected() && !in_array($entry->uuid, $taken, true)));
     }
 
     /**

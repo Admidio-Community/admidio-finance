@@ -212,7 +212,7 @@ final class CashEntryServiceTest extends AdministratorTestCase
         $log = $service->getLog($entry->uuid);
         $this->assertSame(array('booked', 'changed'), array_column($log, 'action'));
         $this->assertSame(array('25.00', '30.00'), $log[1]['changes']['PLG_FINANCE_EXPORT_AMOUNT']);
-        $this->assertSame(array(1, CashEntry::VOID), array($service->get($entry->uuid)->number, $service->get($void->uuid)->status));
+        $this->assertSame(array(1, CashEntry::VOIDED), array($service->get($entry->uuid)->number, $service->get($void->uuid)->status));
         $this->assertSame(13000, $service->getBalance($this->account('Bank')));
         $this->assertRefused('PLG_FINANCE_BOOKING_OTHER_YEAR', fn () => $this->draft(array('date' => ($this->year - 2) . '-05-10'), $entry->uuid, $service));
     }

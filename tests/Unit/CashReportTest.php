@@ -48,7 +48,7 @@ final class CashReportTest extends TestCase
             $this->entry(array(new CashLine(-70)), 1, CashEntry::BOOKED, 't'),
             $this->entry(array(new CashLine(70)), 2, CashEntry::BOOKED, 't'),
             $this->entry(array(new CashLine(9999, '', 'fees')), 1, CashEntry::DRAFT),
-            $this->entry(array(new CashLine(9999, '', 'fees')), 1, CashEntry::VOID)
+            $this->entry(array(new CashLine(9999, '', 'fees')), 1, CashEntry::VOIDED)
         ), array($this->entry(array(new CashLine(800, 'youth', 'fees'), new CashLine(500, '', 'share')))), $labels);
 
         $row = static fn (int $income, int $expense, int $before): array => array('income' => $income, 'expense' => $expense, 'before' => $before);

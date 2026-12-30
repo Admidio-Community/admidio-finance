@@ -523,7 +523,7 @@ final class CashEntryService
             $this->requireRight($side->accountId);
             $this->releaseMovement($side);
             if ($this->isEditable($side)) {
-                $this->db->queryPrepared('UPDATE ' . self::TABLE . ' SET fce_status = ?, fce_reason = ? WHERE fce_id = ?', array(CashEntry::VOID, $reason, $side->id));
+                $this->db->queryPrepared('UPDATE ' . self::TABLE . ' SET fce_status = ?, fce_reason = ? WHERE fce_id = ?', array(CashEntry::VOIDED, $reason, $side->id));
                 $this->log('voided', $side->uuid);
                 continue;
             }

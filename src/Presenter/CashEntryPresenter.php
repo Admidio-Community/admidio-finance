@@ -166,8 +166,8 @@ final class CashEntryPresenter
                 $rows[] = array(
                     $entry->number, $line->number, $entry->date, $accounts[$entry->accountId]->name, $entry->partner, $entry->purpose,
                     $entry->transfer === '' ? $labels[$line->category] ?? '' : $gL10n->get('PLG_FINANCE_TRANSFER'), $labels[$line->center] ?? '', $line->text,
-                    $entry->status === CashEntry::VOID ? '' : $line->cents / 100, count($entry->receipts), $entry->noReceipt, $this->describe($entry)['badge'], $entry->bookedBy,
-                    ...($withTax ? array((float)$line->tax === 0.0 ? '' : (float)$line->tax, (float)$line->tax === 0.0 || $entry->status === CashEntry::VOID ? '' : TaxReport::getTax($line->cents, (float)$line->tax) / 100) : array())
+                    $entry->status === CashEntry::VOIDED ? '' : $line->cents / 100, count($entry->receipts), $entry->noReceipt, $this->describe($entry)['badge'], $entry->bookedBy,
+                    ...($withTax ? array((float)$line->tax === 0.0 ? '' : (float)$line->tax, (float)$line->tax === 0.0 || $entry->status === CashEntry::VOIDED ? '' : TaxReport::getTax($line->cents, (float)$line->tax) / 100) : array())
                 );
             }
         }
@@ -556,7 +556,7 @@ final class CashEntryPresenter
 
         $badge = match (true) {
             $entry->status === CashEntry::DRAFT => 'PLG_FINANCE_BOOKING_DRAFT',
-            $entry->status === CashEntry::VOID => 'PLG_FINANCE_BOOKING_VOID',
+            $entry->status === CashEntry::VOIDED => 'PLG_FINANCE_BOOKING_VOID',
             $entry->cancelledBy !== '' => 'PLG_FINANCE_BOOKING_CANCELLED',
             $entry->cancels !== '' => 'PLG_FINANCE_BOOKING_CANCELLATION',
             !$entry->isFinal() => 'PLG_FINANCE_BOOKING_OPEN',
@@ -570,7 +570,7 @@ final class CashEntryPresenter
             'date' => PaymentPresenter::formatDate($entry->date),
             'amount' => self::money($entry->cents),
             'isNegative' => $entry->cents < 0,
-            'isInvalid' => $entry->status === CashEntry::VOID,
+            'isInvalid' => $entry->status === CashEntry::VOIDED,
             'name' => $entry->partner !== '' ? $entry->partner : $entry->purpose,
             'purpose' => $entry->partner !== '' ? $entry->purpose : '',
             'account' => $this->accounts->getAll()[$entry->accountId]->name,
