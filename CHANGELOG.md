@@ -1,436 +1,438 @@
-# Änderungen
+# Changelog
 
-## 0.4.65-dev.1 (29.12.2026)
+**English** · [Deutsch](CHANGELOG.de.md)
 
-- Menü neu gegliedert: „Beiträge“, „Kassenbuch“ und „Auswertung“ mit höchstens sieben Einträgen, die Lastschrift steht jetzt unter „Beiträge“
-- Neue Seite „Einstellungen“ hinter dem Zahnrad auf der Startseite mit allem, was man selten ändert. Jeder sieht dort nur, was er öffnen darf
-- In den Einstellungen von Admidio führt ein Verweis zu dieser Seite
+## 0.4.65-dev.1 (2026-12-29)
 
-## 0.4.64-dev.1 (29.12.2026)
+- Menu rearranged: “Fees”, “Cash book” and “Reports” with at most seven entries each, direct debit is now under “Fees”
+- New page “Settings” behind the gear icon on the start page with everything that is rarely changed. Everybody only sees what they may open
+- A link in the preferences of Admidio leads to this page
 
-- Umsatzsteuer: Steuersatz je Kategorie, Auswertung nach Monat, Quartal oder Jahr und Vergleich mit den Grenzen für Kleinunternehmer
-- DATEV-Export: Buchungen als Buchungsstapel für das Steuerbüro
-- Die Buchungsliste in Excel und CSV zeigt Steuersatz und enthaltene Steuer, wenn die Umsatzsteuer eingeschaltet ist
+## 0.4.64-dev.1 (2026-12-29)
 
-## 0.4.63-dev.1 (29.12.2026)
+- VAT: tax rate per category, report by month, quarter or year and comparison with the limits for small businesses
+- DATEV export: entries as a posting batch for the tax office of the club
+- The list of entries in Excel and CSV shows the tax rate and the included tax if VAT is switched on
 
-- Spenden: Kategorien kennzeichnen und Zuwendungsbestätigungen nach amtlichem Muster drucken, einzeln oder als Sammelbestätigung
+## 0.4.63-dev.1 (2026-12-29)
 
-## 0.4.62-dev.1 (29.12.2026)
+- Donations: mark categories and print donation receipts following the official German template, individually or as a collective receipt
 
-- Auslagen: Mitglieder gewählter Rollen reichen sie mit Beleg ein, eine andere Person gibt sie frei oder lehnt sie ab
+## 0.4.62-dev.1 (2026-12-29)
 
-## 0.4.61-dev.1 (29.12.2026)
+- Expenses: members of selected roles submit them with a receipt, another person approves or declines them
 
-- Offene Posten: festhalten, was der Verein noch bekommt oder bezahlen muss, und mit Buchungen verbinden
-- Wiederkehrende Buchungen: Entwürfe für Miete und Ähnliches mit einem Klick anlegen
+## 0.4.61-dev.1 (2026-12-29)
 
-## 0.4.60-dev.1 (29.12.2026)
+- Open items: record what the club still has to receive or pay and connect it with entries
+- Recurring entries: create drafts for rent and the like with one click
 
-- Unterorganisationen mit eigenen Barkassen: abrechnen, bestätigen und in der Hauptorganisation als Summen buchen
+## 0.4.60-dev.1 (2026-12-29)
 
-## 0.4.59-dev.1 (29.12.2026)
+- Sub-organizations with their own cash boxes: settle, confirm and book as totals in the main organization
 
-- Unterorganisationen: Die Hauptorganisation legt fest, ob sie Finanzen getrennt, gemeinsam oder gar nicht nutzen
+## 0.4.59-dev.1 (2026-12-29)
 
-## 0.4.58-dev.1 (29.12.2026)
+- Sub-organizations: the main organization decides whether they use Finance separately, together or not at all
 
-- Neue Startseite mit Beiträgen des Jahres, Kontoständen und offenen Aufgaben. Die Tarife haben einen eigenen Menüpunkt
+## 0.4.58-dev.1 (2026-12-29)
 
-## 0.4.57-dev.1 (29.12.2026)
+- New start page with the fees of the year, account balances and open tasks. The tariffs have their own menu item
 
-- Berichte: Briefkopf und Vereinslogo in der Druckansicht. Das Logo kommt aus den Design-Einstellungen von Admidio
+## 0.4.57-dev.1 (2026-12-29)
 
-## 0.4.56-dev.1 (29.12.2026)
+- Reports: letterhead and club logo in the print view. The logo comes from the design settings of Admidio
 
-- Kassenbuch: Prüfer-Paket als verschlüsselte ZIP-Datei mit Buchungsliste, Belegen und Prüfsummen
+## 0.4.56-dev.1 (2026-12-29)
 
-## 0.4.55-dev.1 (29.12.2026)
+- Cash book: package for the auditors as an encrypted ZIP file with the list of entries, receipts and checksums
 
-- Kassenprüfung: Bericht für die Mitgliederversammlung mit Umfang, Beständen, Rückfragen und Ergebnis, zum Drucken oder als PDF speichern
+## 0.4.55-dev.1 (2026-12-29)
 
-## 0.4.54-dev.1 (29.12.2026)
+- Cash audit: report for the general meeting with scope, balances, queries and result, to print or save as PDF
 
-- Kassenbuch: Kassenbericht mit Konten, steuerlichen Bereichen, Kostenstellen, Kategorien, durchlaufenden Beträgen und Vorjahr, auch bis zu einem Stichtag. Zum Drucken oder als PDF speichern
-- Das Protokoll für die Übergabe des Amtes wird ohne Menü gedruckt
+## 0.4.54-dev.1 (2026-12-29)
 
-## 0.4.53-dev.1 (29.12.2026)
+- Cash book: cash report with accounts, tax areas, cost centers, categories, transitory amounts and the previous year, also up to a key date. To print or save as PDF
+- The handover record is printed without the menu
 
-- Kassenbuch: Vertretung der Kassenführung. Eine eigene Rolle sieht alles und kann mit einem Grund für begrenzte Zeit buchen, jede Buchung ist mit „i. V.“ gekennzeichnet
-- Kassenbuch: Protokoll für die Übergabe des Amtes mit Beständen, offenen Punkten und Checkliste zum Ausdrucken
+## 0.4.53-dev.1 (2026-12-29)
 
-## 0.4.52-dev.1 (29.12.2026)
+- Cash book: deputy of the treasurer. A separate role sees everything and can book for a limited time after giving a reason, each entry is marked with “i. V.”
+- Cash book: record for the handover of the office with balances, open points and a checklist to print
 
-- Kassenbuch: Jahresabschluss mit oder ohne Kassenprüfung. Er hält die Bestände aller Konten fest, warnt bei offenen Durchlaufposten und meldet spätere Abweichungen
-- Kassenprüfung: E-Mails bei Freigabe, Rückfrage und Antwort, wenn die Einstellung an ist
+## 0.4.52-dev.1 (2026-12-29)
 
-## 0.4.51-dev.1 (29.12.2026)
+- Cash book: closing of the year with or without a cash audit. It records the balances of all accounts, warns about open transitory items and reports later deviations
+- Cash audit: e-mails for release, query and answer if the setting is on
 
-- Kassenbuch: Kassenprüfung am Bildschirm. Ein abgeschlossenes Haushaltsjahr wird freigegeben, eine eigene Rolle prüft Buchungen und Belege, setzt Haken, stellt Rückfragen und schließt die Prüfung ab, vollständig oder als Stichprobe
+## 0.4.51-dev.1 (2026-12-29)
 
-## 0.4.50-dev.1 (29.12.2026)
+- Cash book: cash audit on screen. A closed financial year is released, a separate role checks entries and receipts, ticks them off, asks questions and completes the audit, in full or as a sample
 
-- Kassenbuch: Eigene Regeln schlagen beim Buchen aus dem Kontoauszug Kategorie und Kostenstelle vor
-- Kassenbuch: Namen, IBANs und Verwendungszwecke aus erledigten Umsätzen lassen sich nach einer einstellbaren Frist entfernen. Die Buchungen bleiben
+## 0.4.50-dev.1 (2026-12-29)
 
-## 0.4.49-dev.1 (29.12.2026)
+- Cash book: own rules suggest category and cost center when booking from the bank statement
+- Cash book: names, IBANs and purposes of processed transactions can be removed after an adjustable period. The entries remain
 
-- Kassenbuch: Eine Gutschrift aus dem Kontoauszug lässt sich direkt einem offenen Beitrag zuordnen. Die Zahlung ist damit eingetragen und gebucht. Vorschläge kommen aus der IBAN, der Mandatsreferenz und dem Namen
-- Kassenbuch: Die Sammelgutschrift eines Einzugs lässt sich mit einem Tipp allen Zahlungen zuordnen, wenn der Betrag stimmt
-- Kassenbuch: Eine Rücklastschrift macht den Beitrag wieder offen. Die Gebühr der Bank wird als eigener Teil gebucht
+## 0.4.49-dev.1 (2026-12-29)
 
-## 0.4.48-dev.1 (29.12.2026)
+- Cash book: a credit from the bank statement can be assigned directly to an open fee. The payment is then recorded and booked. Suggestions come from the IBAN, the mandate reference and the name
+- Cash book: the collective credit of a collection can be assigned to all payments with one tap if the amount matches
+- Cash book: a returned direct debit reopens the fee. The bank charge is booked as a separate part
 
-- Kassenbuch: Kontoauszüge einlesen, als CAMT.053 (XML oder ZIP) oder CSV. Schon bekannte Umsätze werden übersprungen, auch wenn sich Dateien überschneiden
-- Kassenbuch: Jeden Umsatz neu buchen, einer vorhandenen Buchung zuordnen oder als „nicht buchen“ kennzeichnen. Eindeutige Treffer ordnet das Plugin selbst zu. Beim Buchen schlägt es die Kategorien der letzten Buchung für dieselbe Gegenseite vor
-- Kassenbuch: Vergleich mit dem Kontostand der Bank, mit fehlenden Kontoauszügen und Buchungen, die auf keinem Kontoauszug stehen
-- Wird eine Buchung storniert, ist ihr Umsatz wieder offen
-- Zwei neue Tabellen in der Datenbank
+## 0.4.48-dev.1 (2026-12-29)
 
-## 0.4.47-dev.1 (29.12.2026)
+- Cash book: import bank statements as CAMT.053 (XML or ZIP) or CSV. Known transactions are skipped, even if files overlap
+- Cash book: book each transaction as a new entry, assign it to an existing entry or mark it as not to be booked. The plugin assigns unambiguous matches itself. When booking, it suggests the categories of the last entry for the same counterparty
+- Cash book: comparison with the balance of the bank, with missing statements and entries that are on no statement
+- If an entry is reversed, its transaction is open again
+- Two new tables in the database
 
-- Kassenbuch: Belegnummern nach eigenem Muster, wie im bisherigen Kassenbuch. Das Muster kann das Kürzel der Kostenstelle, das Jahr und eine laufende Nummer enthalten, zum Beispiel `{KS}-{NNN}` für 100-001. Ohne Muster bleibt alles wie bisher
-- Kassenbuch: Kostenstellen haben ein freiwilliges Kürzel
-- Kassenbuch: Belegnummern stehen in der Buchung, in der Liste und im Export und sind Teil der Prüfsumme. Buchungen ohne Belegnummer behalten ihre bisherige Prüfsumme
-- Eine neue Tabelle und zwei neue Spalten in der Datenbank
+## 0.4.47-dev.1 (2026-12-29)
 
-## 0.4.46-dev.1 (29.12.2026)
+- Cash book: receipt numbers in your own format, as in the previous cash book. The format can contain the code of the cost center, the year and a running number, for example `{KS}-{NNN}` for 100-001. Without a format everything stays as before
+- Cash book: cost centers have an optional code
+- Cash book: receipt numbers are shown in the entry, the list and the export and are part of the checksum. Entries without a receipt number keep their previous checksum
+- One new table and two new columns in the database
 
-- Kassenbuch: Zahlungen für Beiträge kommen gleich beim Erfassen als Buchung ins Kassenbuch, wenn Zahlungen und Kassenbuch eingeschaltet sind
-- Kassenbuch: Neue Seite „Beiträge verbuchen“ mit allen Zahlungen, die dort noch fehlen. Eine Lastschrift lässt sich als eine Summe buchen, so wie die Bank sie gutschreibt
-- Kassenbuch: Der Anteil eines Dachverbands wird als eigener Teil gebucht. Bei einer Teilzahlung gilt er zuerst als bezahlt, bei einer Rückbuchung wird er zuletzt zurückgegeben
-- Kassenbuch: Die Buchungsliste zeigt je durchlaufender Kategorie, was eingegangen, abgegangen und noch übrig ist
-- Eine verbuchte Zahlung lässt sich erst löschen, wenn ihre Buchung storniert ist
-- Sicherheit: Gespeicherte Texte wie Namen von Konten und Kategorien, Zweck einer Buchung, Kontoinhaber oder Nummern bei Verbänden werden in allen Formularen maskiert. Vorher konnte jemand mit Zugriff auf diese Felder über ein Anführungszeichen eigenen Programmcode in ein Formular einschleusen
-- Fünf neue Spalten in der Datenbank
+## 0.4.46-dev.1 (2026-12-29)
 
-## 0.4.45-dev.1 (29.12.2026)
+- Cash book: payments for fees go into the cash book as an entry as soon as they are recorded if payments and cash book are switched on
+- Cash book: new page “Book fees” with all payments that are still missing there. A direct debit collection can be booked as one total, just as the bank credits it
+- Cash book: the share of an umbrella association is booked as a separate part. With a partial payment it counts as paid first, with a chargeback it is returned last
+- Cash book: the list of entries shows for each transitory category what came in, went out and is left
+- A booked payment can only be deleted once its entry has been reversed
+- Security: stored texts such as names of accounts and categories, purpose of an entry, account holder or numbers of associations are escaped in all forms. Before, somebody with access to these fields could inject their own code into a form with a quotation mark
+- Five new columns in the database
 
-- Kassenbuch: Umbuchungen zwischen zwei Konten. Beide Seiten werden zusammen gebucht und zusammen storniert und zählen nicht als Einnahme oder Ausgabe
-- Kassenbuch: Kassensturz mit Zählhilfe für Scheine und Münzen. Eine Differenz wird gleich gebucht
-- Kassenbuch: Feld „Kein Beleg nötig, weil“. Buchungen ohne Beleg und ohne Grund sind in der Liste gekennzeichnet
-- Kassenbuch: Buchungsliste als Excel und CSV herunterladen
-- Zwei neue Spalten in der Datenbank
+## 0.4.45-dev.1 (2026-12-29)
 
-## 0.4.44-dev.1 (29.12.2026)
+- Cash book: transfers between two accounts. Both sides are booked and reversed together and do not count as income or expense
+- Cash book: cash count with a counting aid for notes and coins. A difference is booked immediately
+- Cash book: field “No receipt necessary because”. Entries without a receipt and without a reason are marked in the list
+- Cash book: download the list of entries as Excel and CSV
+- Two new columns in the database
 
-- Kassenbuch: Belege als PDF oder Bild an eine Buchung hängen, mit dem Handy auch direkt als Foto. Große Bilder verkleinert der Browser vor dem Hochladen
-- Kassenbuch: Belege einer festen Buchung lassen sich nicht entfernen. Nachreichen ist möglich und wird gekennzeichnet. Die Prüfung meldet fehlende und veränderte Dateien
-- Eine neue Tabelle in der Datenbank. Die Dateien liegen unter `adm_my_files/finance/receipts`
+## 0.4.44-dev.1 (2026-12-29)
 
-## 0.4.43-dev.1 (29.12.2026)
+- Cash book: attach receipts to an entry as PDF or image, on a mobile phone also directly as a photo. The browser reduces large images before the upload
+- Cash book: receipts of a final entry cannot be removed. Adding them later is possible and is marked. The check reports missing and changed files
+- One new table in the database. The files are stored under `adm_my_files/finance/receipts`
 
-- Kassenbuch: Einnahmen und Ausgaben buchen, als Entwurf oder sofort. Jede Buchung bekommt eine lückenlose Nummer je Haushaltsjahr, auch wenn zwei Personen gleichzeitig buchen. Beträge lassen sich auf mehrere Kategorien aufteilen
-- Kassenbuch: Feste Buchungen lassen sich nur noch stornieren. In den Einstellungen wählt der Verein, ob das sofort beim Buchen oder erst beim Monatsabschluss gilt. Bis dahin wird jede Änderung mit altem und neuem Wert festgehalten
-- Kassenbuch: Kategorien und Kostenstellen anlegen, Monate abschließen, Buchungsnummern und Prüfsummen eines Jahres prüfen
-- Kassenbuch: Eine Barkasse kann an keinem Tag weniger als null enthalten. Konten mit Buchungen lassen sich nicht mehr löschen
-- Wer nur Rechte an einem Konto hat, sieht in Finanzen nur dessen Buchungen
-- Vier neue Tabellen in der Datenbank
+## 0.4.43-dev.1 (2026-12-29)
 
-## 0.4.42-dev.1 (29.12.2026)
+- Cash book: book income and expenses, as a draft or immediately. Each entry gets a number without gaps per financial year, even if two people book at the same time. Amounts can be split across several categories
+- Cash book: final entries can only be reversed. In the settings the club chooses whether this applies immediately when booking or only when the month is closed. Until then every change is recorded with the old and the new value
+- Cash book: create categories and cost centers, close months, check the entry numbers and checksums of a year
+- Cash book: a cash box can never contain less than zero on any day. Accounts with entries can no longer be deleted
+- Anyone who only has rights to one account only sees its entries in Finance
+- Four new tables in the database
 
-- Neues Modul „Kassenbuch“, ab Werk aus: Bankkonten, Barkassen, Rücklagen und sonstige Konten mit Anfangsbestand, Zweck und Höchstbestand anlegen
-- Je Konto lässt sich festlegen, welche Rollen buchen und welche nur ansehen dürfen. Die Rechte gelten, sobald es Buchungen gibt
-- Zwei neue Tabellen in der Datenbank
-- Fehler behoben: Bei den Verbänden ersetzte eine Fehlermeldung das ganze Formular. Jetzt steht sie wie überall im Formular, und die Eingaben bleiben erhalten
+## 0.4.42-dev.1 (2026-12-29)
 
-## 0.4.41-dev.1 (29.12.2026)
+- New module “Cash book”, off by default: create bank accounts, cash boxes, reserves and other accounts with opening balance, purpose and maximum balance
+- For each account you can define which roles may book and which may only view. The rights apply as soon as there are entries
+- Two new tables in the database
+- Bug fixed: with associations an error message replaced the whole form. Now it appears in the form as everywhere else and the input is kept
 
-- Haushaltsjahr: In den Einstellungen lässt sich der erste Monat wählen, ab Werk Januar. Die Liste „Zahlungen im Haushaltsjahr“ richtet sich danach und nennt den genauen Zeitraum. Das Beitragsjahr bleibt das Kalenderjahr, und der Stichtag für das Alter ist davon unabhängig
-- Keine Änderung an der Datenbank
+## 0.4.41-dev.1 (2026-12-29)
 
-## 0.4.40-dev.1 (29.12.2026)
+- Financial year: the first month can be chosen in the settings, January by default. The list “Payments in the financial year” follows it and states the exact period. The fee year remains the calendar year, and the key date for the age is independent of it
+- No change to the database
 
-- Neue Seite „Module“ unter „Einrichtung“: Administratoren schalten Zahlungen, Lastschrift, Zahlungsaufforderungen und Verbände einzeln ein und aus. Ausgeschaltete Bereiche verschwinden aus Menü, Seiten und Listen und lassen sich auch nicht direkt aufrufen, ihre Daten bleiben erhalten
-- Neue Installationen beginnen mit Tarifen, Beiträgen und Mitgliedsnummern, alles andere ist aus. Bei einem Update bleibt eingeschaltet, was schon benutzt wird
-- „Lastschrift nutzen“ und „Zahlungsaufforderungen nutzen“ sind aus den Einstellungen auf die Seite „Module“ umgezogen
-- Ohne Verbände berechnet Finanzen keine Verbandsbeiträge, und der Mitgliedsantrag bietet keine an
-- Keine neue Tabelle, nur zwei neue Einstellungen
+## 0.4.40-dev.1 (2026-12-29)
 
-## 0.4.39-dev.1 (29.12.2026)
+- New page “Modules” under “Setup”: administrators switch payments, direct debit, payment requests and associations on and off individually. Switched off areas disappear from menu, pages and lists and cannot be opened directly either, their data is kept
+- New installations start with tariffs, fees and member numbers, everything else is off. With an update, whatever is already in use stays on
+- The switches for direct debit and payment requests have moved from the settings to the page “Modules”
+- Without associations Finance does not calculate association fees, and the membership application does not offer any
+- No new table, only two new settings
 
-- Verbände: Die Meldeliste nennt je Person, ob es ein Eintritt, eine Änderung oder ein Austritt ist. Bei Änderungen steht dabei, welche Angaben sich geändert haben, bei Austritten der letzte Tag
-- Verbände: Austritte lassen sich schon vor dem letzten Tag melden. Wer nicht mehr im Verein ist, aber keinen letzten Tag im Verband hat, wird in der Liste genannt
-- Zwei neue Spalten in der Datenbank
+## 0.4.39-dev.1 (2026-12-29)
 
-## 0.4.38-dev.1 (29.12.2026)
+- Associations: the report list states for each person whether it is an entry, a change or an exit. For changes it shows which data has changed, for exits the last day
+- Associations: exits can be reported before the last day. Anyone who is no longer in the club but has no last day in the association is named in the list
+- Two new columns in the database
 
-- Mitgliedsantrag: Tarife für beide mit gleichem Betrag, zum Beispiel für Kinder und Jugendliche, stehen mit zwei Zeilen im Antrag: „ohne Familie im Verein“ und „Familie ist im Verein“. Nur bei der zweiten wird der Zahler abgefragt, dort ist er Pflicht
-- Keine Änderung an der Datenbank
+## 0.4.38-dev.1 (2026-12-29)
 
-## 0.4.37-dev.1 (29.12.2026)
+- Membership application: tariffs for both cases with the same amount, for example for children and young people, are shown with two lines in the application: “no family in the club” and “family is in the club”. Only the second one asks for the payer, who is mandatory there
+- No change to the database
 
-- Mitgliedsantrag: Tarife für beide mit gleichem Betrag, zum Beispiel für Kinder und Jugendliche, stehen nur noch einmal im Antrag. Ein Zahler aus dem Verein kann dort freiwillig genannt werden
-- Mitgliedsantrag: Bei einer Staffel heißen die beiden Zeilen jetzt „erste Person der Familie“ und „weitere Person der Familie“
-- Keine Änderung an der Datenbank
+## 0.4.37-dev.1 (2026-12-29)
 
-## 0.4.36-dev.1 (29.12.2026)
+- Membership application: tariffs for both cases with the same amount, for example for children and young people, are only shown once in the application. A payer from the club can be named there voluntarily
+- Membership application: with a graduated tariff the two lines are now called “first person of the family” and “further person of the family”
+- No change to the database
 
-- Tarife: Ein Familientarif lässt sich im Mitgliedsantrag für beide anbieten, für den Zahler und für weitere Familienmitglieder, jeweils mit dem passenden Betrag der Staffel
-- Keine Änderung an der Datenbank
+## 0.4.36-dev.1 (2026-12-29)
 
-## 0.4.35-dev.1 (29.12.2026)
+- Tariffs: a family tariff can be offered in the membership application for both, for the payer and for further family members, each with the matching amount of the graduated tariff
+- No change to the database
 
-- Mitgliedsantrag: Das Alter wird dort am selben Stichtag geprüft, mit dem auch der Beitrag berechnet wird
-- Keine Änderung an der Datenbank
+## 0.4.35-dev.1 (2026-12-29)
 
-## 0.4.34-dev.1 (29.12.2026)
+- Membership application: the age is checked there on the same key date that is used to calculate the fee
+- No change to the database
 
-- Mitgliedsantrag: Endet der eigene Text eines Verbands ohne Punkt, wird er ergänzt, damit er nicht mit dem nächsten Satz verschmilzt
-- Keine Änderung an der Datenbank
+## 0.4.34-dev.1 (2026-12-29)
 
-## 0.4.33-dev.1 (29.12.2026)
+- Membership application: if the custom text of an association does not end with a full stop, one is added so that it does not merge with the next sentence
+- No change to the database
 
-- Verbände: Je Verband einstellbar, ob bei Eintritt oder Austritt im Jahr der volle Beitrag gilt oder nur ein Anteil nach Monaten. Ohne Änderung bleibt es beim vollen Beitrag
-- Neue Spalte in der Datenbank
+## 0.4.33-dev.1 (2026-12-29)
 
-## 0.4.32-dev.1 (29.12.2026)
+- Associations: for each association you can set whether the full fee applies when somebody joins or leaves during the year or only a share by months. Without a change the full fee still applies
+- New column in the database
 
-- „Rollen prüfen“ steht nur noch im Menü, wenn in den Einstellungen Rollen dafür gewählt sind
-- Keine Änderung an der Datenbank
+## 0.4.32-dev.1 (2026-12-29)
 
-## 0.4.31-dev.1 (29.12.2026)
+- “Check roles” is only shown in the menu if roles for it are selected in the settings
+- No change to the database
 
-- Meldelisten je Verband als Excel und CSV: noch nicht gemeldete Neuzugänge, Neuzugänge seit einem Datum und Gesamtliste für den Jahresabgleich
-- Gemeldete Personen lassen sich markieren. Ändert sich die Stufe oder das Hauptmitglied, gilt die Person wieder als nicht gemeldet
-- Keine Änderung an der Datenbank
+## 0.4.31-dev.1 (2026-12-29)
 
-## 0.4.30-dev.1 (29.12.2026)
+- Report lists per association as Excel and CSV: new members not yet reported, new members since a date and a complete list for the annual comparison
+- Reported people can be marked. If the level or the main member changes, the person counts as not reported again
+- No change to the database
 
-- Tarife und Stufen der Verbände können im Mitgliedsantrag zur Auswahl stehen, mit Beträgen aus Finanzen
-- Aufnahme: Finanzen trägt erst nach der Bestätigung durch den Vorstand Tarif, Zahler und Verbandsstufe ein
-- Hinweis für den Vorstand, ob der im Antrag genannte Zahler im Verein bekannt ist
+## 0.4.30-dev.1 (2026-12-29)
 
-## 0.4.29-dev.1 (29.12.2026)
+- Tariffs and levels of associations can be offered in the membership application, with amounts from Finance
+- Admission: Finance only enters tariff, payer and association level after confirmation by the board
+- Note for the board whether the payer named in the application is known in the club
 
-- Neu: Verbände, in denen Mitglieder zusätzlich Mitglied sind oder an die der Verein sie meldet, mit beliebig vielen Stufen
-- Verbandsnummer, Hauptmitglied, Nachweis und Einwilligung je Person, Übernahme aller Mitglieder einer Rolle
-- Der Verein kann den Verbandsbeitrag mit einziehen. Höchstbetrag, Abrunden und Ermäßigungen ändern ihn nicht
-- Auswertung: Beträge für Verbände stehen getrennt von den Einnahmen des Vereins
-- Drei neue Tabellen in der Datenbank
+## 0.4.29-dev.1 (2026-12-29)
 
-## 0.4.28-dev.1 (28.12.2026)
+- New: associations in which members are additionally members or to which the club reports them, with any number of levels
+- Association number, main member, proof and consent per person, taking over all members of a role
+- The club can collect the association fee as well. Maximum amount, rounding down and discounts do not change it
+- Report: amounts for associations are shown separately from the income of the club
+- Three new tables in the database
 
-- Lastschrift: neue Mandatsreferenzen können die Mitgliedsnummer statt der internen Nummer enthalten (neue Einstellung, ab Werk wie bisher)
-- Lastschrift: Namen der Personen im Verwendungszweck (neue Einstellung, ab Werk aus)
-- Referenzen aus gespeicherten Einzügen werden nicht neu vergeben, auch wenn sie in keinem Profil mehr stehen
-- Keine Änderung an der Datenbank
+## 0.4.28-dev.1 (2026-12-28)
 
-## 0.4.27-dev.1 (28.12.2026)
+- Direct debit: new mandate references can contain the member number instead of the internal number (new setting, by default as before)
+- Direct debit: names of the people in the purpose (new setting, off by default)
+- References from stored collections are not assigned again, even if they are no longer in any profile
+- No change to the database
 
-- Umstieg von Mitgliedsbeitrag: vorgeschlagene Tarife lassen sich auswählen und gesammelt anlegen, vorhandene werden erkannt
-- Warnung in der Plugin-Verwaltung, bevor Mitgliedsbeitrag entfernt wird
-- Keine Änderung an der Datenbank
+## 0.4.27-dev.1 (2026-12-28)
 
-## 0.4.26-dev.1 (28.12.2026)
+- Change from Mitgliedsbeitrag: suggested tariffs can be selected and created together, existing ones are recognized
+- Warning in the plugin manager before Mitgliedsbeitrag is removed
+- No change to the database
 
-- Neue Seite „Rollen prüfen“: meldet Mitglieder ohne Rolle mit Tarif und Personen in mehreren Rollen, die sich ausschließen
-- Zwei neue Einstellungen dazu, beide ohne Auswahl ausgeschaltet
-- Keine Änderung an der Datenbank
+## 0.4.26-dev.1 (2026-12-28)
 
-## 0.4.25-dev.1 (28.12.2026)
+- New page “Check roles”: reports members without a role with a tariff and people in several roles that exclude each other
+- Two new settings for this, both switched off if nothing is selected
+- No change to the database
 
-- Neue Seite „Beitrittsdatum nachtragen“: schlägt für alle Mitglieder ohne Beitrittsdatum den Beginn der Mitgliedschaft vor und trägt ihn nach Bestätigung ein
-- Keine Änderung an der Datenbank
+## 0.4.25-dev.1 (2026-12-28)
 
-## 0.4.24-dev.1 (28.12.2026)
+- New page “Enter missing dates of accession”: suggests the beginning of the membership for all members without a date of accession and enters it after confirmation
+- No change to the database
 
-- Mitgliedsantrag: Die Aufnahme-Mail kann die Mitgliedsnummer enthalten, Platzhalter `#member_number#`
-- Zusammen mit der passenden Fassung des Mitgliedsantrags lässt sich im Antrag freiwillig ein Beitragszahler nennen
-- Keine Änderung an der Datenbank von Finanzen
+## 0.4.24-dev.1 (2026-12-28)
 
-## 0.4.23-dev.1 (28.12.2026)
+- Membership application: the admission e-mail can contain the member number, placeholder `#member_number#`
+- Together with the matching version of the membership application, a fee payer can be named voluntarily in the application
+- No change to the database of Finance
 
-- Verbindung mit dem Mitgliedsantrag (DeclarationOfMembership): Beim Aufnehmen trägt Finanzen Beitragszahler, Mitgliedsnummer und Beitrittsdatum ein. Dafür braucht es auch dort eine Fassung mit dieser Verbindung
-- Neue Einstellung: Als Eintritt gilt der Tag der Aufnahme oder das Datum des Vorstandsbeschlusses
-- Beide Plugins funktionieren weiterhin auch allein
-- Keine Änderung an der Datenbank
+## 0.4.23-dev.1 (2026-12-28)
 
-## 0.4.22-dev.1 (28.12.2026)
+- Connection with the membership application (DeclarationOfMembership): on admission Finance enters fee payer, member number and date of accession. This also requires a version with this connection there
+- New setting: the day of admission or the date of the board decision counts as the date of accession
+- Both plugins still work on their own
+- No change to the database
 
-- Konto und Mandat: Die Frage „Was ist passiert?“ erscheint nur noch, wenn es schon ein Mandat gibt und damit etwas auszuwählen ist
-- Keine Änderung an der Datenbank
+## 0.4.22-dev.1 (2026-12-28)
 
-## 0.4.21-dev.1 (28.12.2026)
+- Account and mandate: the question “What has happened?” only appears if there is already a mandate and therefore something to choose
+- No change to the database
 
-- „Neue Mitglieder“ prüft und ergänzt jetzt auch E-Mail, Adresse und die Zahl im Profilfeld, wenn ein Tarif damit rechnet
-- Nutzt der Verein Lastschrift, zeigt die Seite fehlende oder unvollständige Kontodaten und führt direkt zu Konto und Mandat
-- E-Mail, Adresse und Konto werden nur bei Personen geprüft, die selbst zahlen
-- Keine Änderung an der Datenbank
+## 0.4.21-dev.1 (2026-12-28)
 
-## 0.4.20-dev.1 (28.12.2026)
+- “New members” now also checks and completes e-mail, address and the number in the profile field if a tariff uses it
+- If the club uses direct debit, the page shows missing or incomplete bank details and leads directly to account and mandate
+- E-mail, address and account are only checked for people who pay themselves
+- No change to the database
 
-- „Neue Mitglieder“: Auch ein fehlendes Geburtsdatum lässt sich dort eintragen. Das Formular zeigt jetzt alles, was als fehlend gemeldet ist
-- Bei vollständigen Personen heißt der Knopf „Beitragszahler festlegen“ statt „Ergänzen“
-- Keine Änderung an der Datenbank
+## 0.4.20-dev.1 (2026-12-28)
 
-## 0.4.19-dev.1 (28.12.2026)
+- “New members”: a missing date of birth can be entered there too. The form now shows everything that is reported as missing
+- For complete people the button is called “Set payer” instead of “Complete”
+- No change to the database
 
-- „Familien und Beitritt“ legt das Profilfeld „Beitrittsdatum“ auf Wunsch selbst an
-- Mandatsdatum, Fälligkeitsdatum und Zahlungsdatum stehen dort nicht mehr zur Auswahl, außer eines davon ist schon gewählt
-- Keine Änderung an der Datenbank
+## 0.4.19-dev.1 (2026-12-28)
 
-## 0.4.18-dev.1 (28.12.2026)
+- “Families and accession” creates the profile field for the date of accession itself on request
+- Mandate date, due date and payment date are no longer offered there unless one of them is already selected
+- No change to the database
 
-- Neue Seite „Neue Mitglieder“ im Menü „Beiträge“: wer vor Kurzem in eine Rolle mit Tarif gekommen ist und was noch fehlt
-- Beitragszahler, Beitrittsdatum und Mitgliedsnummer lassen sich dort in einem Schritt ergänzen, ohne dass Vorhandenes überschrieben wird
-- Vergeben zwei Personen gleichzeitig Mitgliedsnummern, wartet die zweite, bis die erste fertig ist
-- Keine Änderung an der Datenbank
+## 0.4.18-dev.1 (2026-12-28)
 
-## 0.4.17-dev.1 (28.12.2026)
+- New page “New members” in the menu “Fees”: who has recently joined a role with a tariff and what is still missing
+- Fee payer, date of accession and member number can be completed there in one step without overwriting existing data
+- If two people assign member numbers at the same time, the second one waits until the first one is finished
+- No change to the database
 
-- Neue Seite „Beitragsanalyse“ im Menü „Beiträge“: wie viel jeder Tarif einbringt, wie viel davon bezahlt und wie viel offen ist, auch als Excel und CSV
-- Nutzt der Verein Lastschriften, stehen Zahler mit und ohne IBAN getrennt
-- Die Seite zeigt nur Summen und keine Namen
-- Keine Änderung an der Datenbank
+## 0.4.17-dev.1 (2026-12-28)
 
-## 0.4.16-dev.1 (28.12.2026)
+- New page “Fee analysis” in the menu “Fees”: how much each tariff brings in, how much of it is paid and how much is open, also as Excel and CSV
+- If the club uses direct debits, payers with and without an IBAN are shown separately
+- The page only shows totals and no names
+- No change to the database
 
-- Neue Seite „Bezahlte Beiträge übernehmen“ unter „Umstieg von Mitgliedsbeitrag“: Zahlungen aus Mitgliedsbeitrag werden nach Bestätigung bei den gespeicherten Beiträgen erfasst
-- Weicht der Betrag ab oder war die Zahlung in einem anderen Jahr, ist sie nicht vorausgewählt. Beiträge, zu denen es schon Zahlungen gibt, werden nicht noch einmal erfasst
-- Jede Übernahme lässt sich zurücknehmen, solange das Jahr offen ist und es keine Rückbuchung dazu gibt
-- Datenbank: eine neue Spalte bei den Zahlungen, die zusammengehörende Übernahmen kennzeichnet
+## 0.4.16-dev.1 (2026-12-28)
 
-## 0.4.15-dev.1 (28.12.2026)
+- New page “Take over paid fees” under “Change from Mitgliedsbeitrag”: payments from Mitgliedsbeitrag are recorded with the stored fees after confirmation
+- If the amount differs or the payment was made in another year, it is not preselected. Fees that already have payments are not recorded again
+- Each takeover can be undone as long as the year is open and there is no chargeback for it
+- Database: one new column for payments that marks takeovers belonging together
 
-- Zahlungsaufforderungen per E-Mail für Zahler, die ihren Beitrag überweisen: Auswahl der Personen, Tag „Bitte zahlen bis“, anpassbarer Text, Versand erst nach Bestätigung
-- Wer schon aufgefordert wurde oder per Lastschrift zahlt, ist nicht vorausgewählt, lässt sich aber auswählen
-- Liste für Serienbriefe an Zahler ohne gültige E-Mail-Adresse
-- Neue Einstellung „Zahlungsaufforderungen nutzen“, ab Werk aus
-- Die Einstellungen zu Name, IBAN und BIC des Vereins gelten jetzt für Lastschrift und Zahlungsaufforderungen und heißen deshalb nicht mehr „Lastschrift: …“
-- Datenbank: zwei neue Spalten bei den Beiträgen (letzte Aufforderung, letzter Fehler)
+## 0.4.15-dev.1 (2026-12-28)
 
-## 0.4.14-dev.1 (28.12.2026)
+- Payment requests by e-mail for payers who transfer their fee: selection of people, date “Please pay by”, customizable text, sent only after confirmation
+- Anyone who has already been asked or pays by direct debit is not preselected, but can be selected
+- List for form letters to payers without a valid e-mail address
+- New setting to use payment requests, off by default
+- The settings for name, IBAN and BIC of the club now apply to direct debit and payment requests, so their names no longer start with “Direct debit”
+- Database: two new columns for fees (last request, last error)
 
-- Das Menü der Startseite ist in die Gruppen „Beiträge“, „Lastschrift“ und „Einrichtung“ gegliedert
-- Keine Änderung an der Datenbank
+## 0.4.14-dev.1 (2026-12-28)
 
-## 0.4.13-dev.1 (28.12.2026)
+- The menu of the start page is divided into the groups “Fees”, “Direct debit” and “Setup”
+- No change to the database
 
-- Neue Seite „Mitgliedsnummern“: zeigt, wer noch keine Nummer hat, und vergibt die fehlenden nach Bestätigung
-- Das Profilfeld legt ein Administrator an, falls es fehlt. Es ist dasselbe wie in Mitgliedsbeitrag und bleibt beim Entfernen von Finanzen erhalten
-- Neue Einstellungen „Rollen mit Mitgliedsnummer“ und „Format der Mitgliedsnummer“
-- Doppelte Nummern werden gemeldet, aber nicht geändert
-- Keine Änderung an der Datenbank
+## 0.4.13-dev.1 (2026-12-28)
 
-## 0.4.12-dev.1 (28.12.2026)
+- New page “Member numbers”: shows who does not have a number yet and assigns the missing ones after confirmation
+- An administrator creates the profile field if it is missing. It is the same as in Mitgliedsbeitrag and is kept when Finance is removed
+- New settings “Roles with member number” and “Format of the member number”
+- Duplicate numbers are reported but not changed
+- No change to the database
 
-- Zahlungen gibt es jetzt als zwei Listen: „Zahlungen zum Beitragsjahr“ und „Zahlungen im Haushaltsjahr“ (1. Januar bis 31. Dezember)
-- Die Mitgliedsnummer des Zahlers steht in allen Listen, sobald es das Profilfeld gibt. Finanzen legt es noch nicht an und vergibt noch keine Nummern
-- Keine Änderung an der Datenbank
+## 0.4.12-dev.1 (2026-12-28)
 
-## 0.4.11-dev.1 (28.12.2026)
+- Payments are now available as two lists: “Payments for the fee year” and “Payments in the financial year” (1 January to 31 December)
+- The member number of the payer is in all lists as soon as the profile field exists. Finance does not create it yet and does not assign numbers yet
+- No change to the database
 
-- Listen als Excel und CSV herunterladen: Beiträge und Zahlungen eines Jahres, Kontrollliste zu einem Einzug und Liste für Serienbriefe an alle, die keine E-Mail bekommen konnten
-- Die Listen zu einem Einzug bekommen nur Personen, die Kontodaten verwalten dürfen. Die vollständige IBAN steht nur in der Kontrollliste, nach dem Abschluss des Einzugs auch dort gekürzt
-- Texte in den Listen können nie als Formel ausgeführt werden
-- Keine Änderung an der Datenbank
+## 0.4.11-dev.1 (2026-12-28)
 
-## 0.4.10-dev.1 (28.12.2026)
+- Download lists as Excel and CSV: fees and payments of a year, control list for a collection and a list for form letters to everybody who could not get an e-mail
+- Only people who may manage bank details get the lists for a collection. The full IBAN is only in the control list, and is shortened there too after the collection has been completed
+- Texts in the lists can never be executed as a formula
+- No change to the database
 
-- Neuer erster Schritt beim Einzug, „Zahler informieren“: schickt jedem Zahler nach Bestätigung eine E-Mail mit Betrag, Tag, Mandatsreferenz und Gläubiger-ID. Niemand bekommt sie zweimal, fehlgeschlagene lassen sich wiederholen
-- Wer keine gültige E-Mail-Adresse hat, steht in einer eigenen Liste
-- Betreff und Text kann jeder Verein ändern. Fehlt eine Pflichtangabe im Text, wird er nicht gespeichert. Die IBAN steht immer nur gekürzt in der E-Mail
-- Hinweis, wenn weniger als 14 Tage bis zur Abbuchung bleiben oder ein Einzug verworfen wird, über den schon informiert wurde
-- Zwei neue Spalten in der Tabelle der Lastschriften
+## 0.4.10-dev.1 (2026-12-28)
 
-## 0.4.9-dev.1 (28.12.2026)
+- New first step of the collection, “Inform the payers”: sends each payer an e-mail with amount, day, mandate reference and creditor ID after confirmation. Nobody gets it twice, failed ones can be repeated
+- Anyone without a valid e-mail address is in a separate list
+- Each club can change subject and text. If a mandatory detail is missing in the text, it is not saved. The IBAN is always shortened in the e-mail
+- Note if fewer than 14 days remain until the debit or if a collection is discarded that people have already been informed about
+- Two new columns in the table of direct debits
 
-- Neue Seite „Lastschrift einziehen“: Fälligkeit wählen, prüfen, wer eingezogen werden kann, und die SEPA-Datei für die Bank herunterladen (Format pain.008.001.08)
-- Fehlt bei jemandem etwas, bleibt nur diese Person aus der Datei. Ist ein Mandat seit mehr als 36 Monaten nicht benutzt, wird sie ausgelassen. Ist der letzte Einzug nicht bekannt, warnt Finanzen nur
-- Kontowechsel und geänderte Mandatsreferenzen stehen in der Datei und werden nach dem Abschluss aus dem Profil gelöscht
-- Einzug abschließen: trägt alle Beiträge als bezahlt ein. Danach bleiben beim Einzug nur die letzten vier Stellen der IBAN gespeichert
-- Während ein Einzug läuft, sind seine Beiträge gegen Änderungen und einen zweiten Einzug geschützt. Ein Einzug lässt sich verwerfen, solange er nicht abgeschlossen ist
-- Seite und Datei sind nur für Personen, die Kontodaten verwalten dürfen
-- Vier neue Einstellungen für Name, Gläubiger-ID, IBAN und BIC des Vereins, zwei neue Tabellen
-- Die Vorabinformation an die Zahler verschickt Finanzen noch nicht. Die Datei wurde weder gegen das offizielle Schema noch bei einer Bank geprüft
+## 0.4.9-dev.1 (2026-12-28)
 
-## 0.4.8-dev.1 (28.12.2026)
+- New page “Collect by direct debit”: choose the due date, check who can be collected from and download the SEPA file for the bank (format pain.008.001.08)
+- If something is missing for somebody, only this person is left out of the file. If a mandate has not been used for more than 36 months, the person is skipped. If the last collection is unknown, Finance only warns
+- Changes of account and changed mandate references are in the file and are deleted from the profile after completion
+- Complete a collection: records all fees as paid. After that, only the last four digits of the IBAN stay stored with the collection
+- While a collection is running, its fees are protected against changes and a second collection. A collection can be discarded as long as it is not completed
+- Page and file are only for people who may manage bank details
+- Four new settings for name, creditor ID, IBAN and BIC of the club, two new tables
+- Finance does not send the advance notice to the payers yet. The file has been checked neither against the official schema nor with a bank
 
-- Neue Einstellung „Rollen, die Kontodaten verwalten“: Diese Rollen sehen die ganze IBAN und können Konto und Mandat ändern, aber keine anderen Profildaten. Ab Werk ist keine Rolle gewählt
+## 0.4.8-dev.1 (2026-12-28)
 
-## 0.4.7-dev.1 (28.12.2026)
+- New setting “Roles that manage accounts”: these roles see the full IBAN and can change account and mandate, but no other profile data. No role is selected by default
 
-- Neue Seite „Kontodaten und Mandate“: zeigt je Zahler, ob eine Lastschrift möglich ist und was fehlt. Geprüft werden IBAN, BIC, Mandatsreferenz und Datum des Mandats
-- Konto und Mandat bearbeiten, getrennt nach „berichtigen“, „neues Konto, das Mandat gilt weiter“ und „neues Mandat“. Bei einem Kontowechsel merkt sich Finanzen die Angaben, die die Bank beim nächsten Einzug braucht
-- Fehlende Mandatsreferenzen gesammelt vergeben, vorhandene bleiben unverändert
-- Es werden dieselben Profilfelder wie in Mitgliedsbeitrag benutzt. Fehlen sie, legt ein Administrator sie auf Knopfdruck an
-- Zwei neue Einstellungen: „Lastschrift nutzen“, ab Werk aus, und „Anfang der Mandatsreferenz“
-- Keine neuen Tabellen. Eine Datei für die Bank erstellt Finanzen noch nicht
+## 0.4.7-dev.1 (2026-12-28)
 
-## 0.4.6-dev.1 (28.12.2026)
+- New page “Accounts and mandates”: shows for each payer whether a direct debit is possible and what is missing. IBAN, BIC, mandate reference and date of the mandate are checked
+- Edit account and mandate, separately for a correction, a new account with the mandate still valid and a new mandate. When the account changes, Finance remembers the details the bank needs for the next collection
+- Assign missing mandate references together, existing ones stay unchanged
+- The same profile fields as in Mitgliedsbeitrag are used. If they are missing, an administrator creates them at the push of a button
+- Two new settings: use direct debit, off by default, and “Beginning of the mandate reference”
+- No new tables. Finance does not create a file for the bank yet
 
-- Zahlungen je Beitrag erfassen: ganz, in Teilen und als Rückbuchung. „Beiträge“ zeigt, was offen, bezahlt oder zu viel bezahlt ist
-- Sammelerfassung für alle, die ihren offenen Betrag vollständig bezahlt haben
-- Beiträge mit Zahlungen ändert der Beitragslauf nicht mehr von selbst, er meldet sie. Löschen lassen sie sich nicht
-- Jahr abschließen: Beiträge sind danach gegen Änderungen gesperrt, Zahlungen lassen sich weiter erfassen. Nur Administratoren öffnen ein Jahr wieder, mit Begründung
-- Neue Einstellung „Beiträge aufbewahren (Jahre)“, Vorgabe 10. Abgelaufene Beiträge zeigt Finanzen an und löscht sie erst nach Bestätigung durch einen Administrator
-- Zwei neue Tabellen, das Update legt sie an
+## 0.4.6-dev.1 (2026-12-28)
 
-## 0.4.5-dev.1 (28.12.2026)
+- Record payments per fee: in full, in parts and as a chargeback. “Fees” shows what is open, paid or overpaid
+- Collective recording for everybody who has paid their open amount in full
+- The fee run no longer changes fees with payments by itself, it reports them. They cannot be deleted
+- Close a year: fees are then locked against changes, payments can still be recorded. Only administrators reopen a year, with a reason
+- New setting “Keep fees (years)”, default 10. Finance shows expired fees and only deletes them after confirmation by an administrator
+- Two new tables, the update creates them
 
-- Neuer Beitragslauf: zeigt vor dem Speichern, welche Beiträge neu, geändert, unklar, von Hand geändert oder nicht mehr berechnet sind
-- Der Beitragslauf lässt sich beliebig oft wiederholen. Je Zahler und Jahr gibt es nur einen Beitrag, von Hand geänderte bleiben erhalten, gelöscht wird nichts
-- Unklare Beiträge werden nicht gespeichert. Ist ein Tarif oder die Beziehung zum Zahler unvollständig, wird gar nichts gespeichert
-- Neue Seite „Beiträge“ mit den gespeicherten Beiträgen je Jahr. Betrag und Beitragstext lassen sich mit einem Grund von Hand ändern und wieder zurücksetzen
-- Der Beitragstext entsteht aus den Texten der Tarife und dem Jahr
-- Eine neue Tabelle, das Update legt sie an. Beim Entfernen des Plugins werden die gespeicherten Beiträge gelöscht
+## 0.4.5-dev.1 (2026-12-28)
 
-## 0.4.4-dev.1 (28.12.2026)
+- New fee run: shows before saving which fees are new, changed, unclear, changed by hand or no longer calculated
+- The fee run can be repeated as often as you like. There is only one fee per payer and year, fees changed by hand are kept, nothing is deleted
+- Unclear fees are not saved. If a tariff or the relationship to the payer is incomplete, nothing is saved at all
+- New page “Fees” with the stored fees per year. Amount and fee text can be changed by hand with a reason and reset again
+- The fee text is made up of the texts of the tariffs and the year
+- One new table, the update creates it. When the plugin is removed, the stored fees are deleted
 
-- Neue Seite „Familien übernehmen“ für Vereine mit Mitgliedsbeitrag: schlägt je Familienrolle den Beitragszahler vor, verknüpft eindeutige Familien gesammelt und lässt jede Übernahme wieder zurücknehmen
-- Unklare Familien werden nie geraten: mehrere Leiter, niemand mit IBAN, zwei Familienrollen oder schon ein anderer Zahler
-- Neue Seite „Vergleich mit Mitgliedsbeitrag“: gespeicherter Beitrag neben der Vorschau, je Zahler gleich, erklärt oder offen
-- Beide Seiten sind unter „Umstieg von Mitgliedsbeitrag“ zu finden und nur für Administratoren
-- Zwei neue Tabellen, das Update legt sie an. Tarife und Beiträge ändern sich nicht
+## 0.4.4-dev.1 (2026-12-28)
 
-## 0.4.3-dev.1 (28.12.2026)
+- New page “Take over families” for clubs with Mitgliedsbeitrag: suggests the fee payer for each family role, connects unambiguous families together and lets you undo each takeover
+- Unclear families are never guessed: several leaders, nobody with an IBAN, two family roles or already another payer
+- New page “Comparison with Mitgliedsbeitrag”: stored fee next to the preview, per payer the same, explained or open
+- Both pages are found under “Change from Mitgliedsbeitrag” and only for administrators
+- Two new tables, the update creates them. Tariffs and fees do not change
 
-- „Familien und Beitritt“ erklärt, welche Profilfelder für das Beitrittsdatum zur Wahl stehen, und führt zu den Profilfeldern. Der leere Eintrag heißt jetzt „Beginn der Rolle“
-- Hilfetext und Doku empfehlen ein eigenes Profilfeld für das Eintrittsdatum, weil der Beginn der Rolle nach einem Rollenwechsel abweichen kann
+## 0.4.3-dev.1 (2026-12-28)
 
-## 0.4.2-dev.1 (28.12.2026)
+- “Families and accession” explains which profile fields are available for the date of accession and leads to the profile fields. The empty entry is now called “Begin of the role”
+- Help text and documentation recommend a separate profile field for the date of accession because the beginning of the role can differ after a change of role
 
-- Neues Feld „Tarifgruppe“, zum Beispiel Verein und Verband. Innerhalb einer Gruppe soll je Person nur ein Tarif gelten, zwischen Gruppen wird addiert. Bestehende Tarife gehören nach dem Update zur Gruppe „Verein“, die Beträge ändern sich nicht
-- Die Tarifseite warnt, wenn sich Altersgrenzen in einer Gruppe überschneiden oder Lücken lassen
-- Die Vorschau meldet, wenn für eine Person mehrere Tarife einer Gruppe gelten
-- Fehlendes Geburtsdatum: eine Zeile je Person mit der betroffenen Gruppe, eigener Text bei unsicherem Platz in der Staffel. Der Platz wird nur gemeldet, wenn er den Betrag ändern kann
-- Unklare Summen sind als „vorläufig“ gekennzeichnet
+## 0.4.2-dev.1 (2026-12-28)
 
-## 0.4.1-dev.1 (28.12.2026)
+- New field “Tariff group”, for example club and association. Within a group only one tariff should apply per person, between groups the amounts are added. After the update existing tariffs belong to the group “Verein” (club), the amounts do not change
+- The tariff page warns if age limits in a group overlap or leave gaps
+- The preview reports if several tariffs of a group apply to one person
+- Missing date of birth: one line per person with the group concerned, a separate text if the place in the graduated tariff is uncertain. The place is only reported if it can change the amount
+- Unclear totals are marked as “provisional”
 
-- Karten sind nur noch so hoch wie ihr Inhalt, auch in Themes, die dem Inhaltsbereich eine feste Höhe geben
-- Gleichmäßiger Abstand zwischen den Tarifkarten und den Regeln für alle Tarife
+## 0.4.1-dev.1 (2026-12-28)
 
-## 0.4.0-dev.1 (28.12.2026)
+- Cards are only as high as their content, even in themes that give the content area a fixed height
+- Even spacing between the tariff cards and the rules for all tariffs
 
-- Neue Einstellung am Familientarif: „Gilt erst ab 2 Personen“. Einzelne zahlen dann ihre übrigen Tarife, zum Beispiel den Mitgliedsbeitrag, auch ohne Geburtsdatum
-- Bei bestehenden Tarifen ist die Einstellung nach dem Update aus, es ändert sich also nichts
+## 0.4.0-dev.1 (2026-12-28)
 
-## 0.3.1-dev.1 (28.12.2026)
+- New setting for the family tariff: “Applies from 2 people”. Single people then pay their other tariffs, for example the membership fee, even without a date of birth
+- For existing tariffs the setting is off after the update, so nothing changes
 
-- Hinweise zu unklaren Zahlern nennen je Person die eingetragenen Zahler und die Lösung
-- Eigener Hinweis, wenn sich zwei Personen gegenseitig als Zahler eintragen
-- Bei zwei möglichen Zahlern wird keiner von beiden berechnet, bis klar ist, wer zahlt
-- Hinweis, wenn der gewählte Beziehungstyp gelöscht wurde
-- „Neu anlegen: Beitragszahler“ bleibt wählbar, wenn schon ein anderer Beziehungstyp ausgewählt ist
+## 0.3.1-dev.1 (2026-12-28)
 
-## 0.3.0-dev.1 (28.12.2026)
+- Notes on unclear payers name the recorded payers for each person and the solution
+- Separate note if two people have entered each other as payer
+- With two possible payers neither of them is calculated until it is clear who pays
+- Note if the selected relationship type has been deleted
+- The option to create the relationship type for fee payers stays available if another relationship type is already selected
 
-- Anleitung und Checkliste für den Umstieg von Mitgliedsbeitrag
-- Seite mit Vorschlägen für Tarife und Einstellungen aus den Rollen von Mitgliedsbeitrag, nur lesend
-- Die Karte eines Familientarifs zeigt immer, welche Tarife er ersetzt, auch wenn es keiner ist
-- Hilfetexte sprechen vom Beitragszahler statt vom Hauptmitglied
+## 0.3.0-dev.1 (2026-12-28)
 
-## 0.2.0-dev.1 (28.12.2026)
+- Guide and checklist for the change from Mitgliedsbeitrag
+- Page with suggestions for tariffs and settings from the roles of Mitgliedsbeitrag, read only
+- The card of a family tariff always shows which tariffs it replaces, even if there are none
+- Help texts speak of the fee payer instead of the main member
 
-- Beitragsvorschau für echte Mitglieder, ohne etwas zu speichern
-- Familien über den Beziehungstyp „Beitragszahler“, Beitrittsdatum aus einem Profilfeld
-- Tatsächlicher Geburtstag als Stichtag, Berechnung nach Monaten
-- Austritt und Ende einer Rolle anteilig, einmalige Beiträge nur im Eintrittsjahr
-- Familientarife können andere Tarife ersetzen
-- Die Einstellung „Beginn des Beitrags“ entfällt
+## 0.2.0-dev.1 (2026-12-28)
 
-## 0.1.0-dev.1 (28.12.2026)
+- Fee preview for real members without saving anything
+- Families through the relationship type for fee payers, date of accession from a profile field
+- Actual birthday as key date, calculation by months
+- Exit and end of a role pro rata, one-time fees only in the year of accession
+- Family tariffs can replace other tariffs
+- The setting for the beginning of the fee is dropped
 
-Erstes Gerüst: Menü, Einstellungen, Tarifliste, Rechenkern, Tests, Deutsch und Englisch.
+## 0.1.0-dev.1 (2026-12-28)
+
+First framework: menu, settings, tariff list, calculation core, tests, German and English.

@@ -20,9 +20,10 @@ Diese Stellen nennen dieselbe Version und werden zusammen geändert:
 
 - `plugin.json`: `"version"`
 - `README.md` und `README.de.md`: `Version X.Y.Z`
-- `CHANGELOG.md`: neuer Abschnitt ganz oben, `## X.Y.Z (Datum)`
+- `CHANGELOG.md` (Englisch, Hauptfassung für den Release-Text): neuer Abschnitt ganz oben, `## X.Y.Z (JJJJ-MM-TT)`
+- `CHANGELOG.de.md`: derselbe Abschnitt auf Deutsch, `## X.Y.Z (TT.MM.JJJJ)`
 
-Der Release-Workflow bricht ab, wenn eine davon nicht zum Tag passt.
+Der Release-Workflow bricht ab, wenn eine davon nicht zum Tag passt. `CHANGELOG.de.md` prüft er nicht.
 
 ## Automatische Prüfungen
 
