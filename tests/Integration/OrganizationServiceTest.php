@@ -19,6 +19,7 @@ use AdmidioPlugin\Finance\OrganizationUse;
 use AdmidioPlugin\Finance\Service\OrganizationService;
 
 require_once dirname(__DIR__) . '/autoload.php';
+require_once __DIR__ . '/ChildOrganizations.php';
 require_once __DIR__ . '/PluginTables.php';
 
 /**
@@ -26,6 +27,7 @@ require_once __DIR__ . '/PluginTables.php';
  */
 final class OrganizationServiceTest extends AdministratorTestCase
 {
+    use ChildOrganizations;
     use PluginTables;
 
     private OrganizationService $organizations;
@@ -40,8 +42,8 @@ final class OrganizationServiceTest extends AdministratorTestCase
         $this->fixture = new AdmidioTestFixture($this->getDatabase());
         $this->organizations = new OrganizationService($this->getDatabase());
         $this->parentId = (int)$GLOBALS['gCurrentOrgId'];
-        $this->youthId = (int)$this->fixture->createAndSaveOrganization('Youth', 'YOUTH', $this->parentId)['org_id'];
-        $this->sailId = (int)$this->fixture->createAndSaveOrganization('Sailing', 'SAIL', $this->parentId)['org_id'];
+        $this->youthId = $this->createChildOrganization('Youth', 'YOUTH', $this->parentId);
+        $this->sailId = $this->createChildOrganization('Sailing', 'SAIL', $this->parentId);
     }
 
     public function testUse(): void

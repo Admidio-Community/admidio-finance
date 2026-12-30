@@ -1,6 +1,6 @@
 # Anleitung zu Finanzen
 
-Ausführliche Anleitung zum Plugin `finance` für Admidio 6.1. Überblick, Voraussetzungen und Installation stehen in der [README](../README.de.md), Schritte zum Testen in der [Prüfanleitung](PRUEFUNG.md).
+Ausführliche Anleitung zum Plugin `finance` für Admidio 6.0 und 6.1. Überblick, Voraussetzungen und Installation stehen in der [README](../README.de.md), Schritte zum Testen in der [Prüfanleitung](PRUEFUNG.md).
 
 **Inhalt**
 
