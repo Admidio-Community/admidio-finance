@@ -1,20 +1,31 @@
-# Build a release as soon as a tag like v1.0.0 is pushed.
-# The actual steps are maintained centrally in Admidio-Community/admidio-plugin-workflows.
+# EN: Validate a version tag and publish the plugin ZIP.
+# DE: Versionstag prüfen und Plugin-ZIP veröffentlichen.
 name: Release
 
 on:
   push:
-    tags:
-      - 'v*.*.*'
+    tags: [ 'v*.*.*' ]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  changelog:
+    name: Changelog parity / Changelog-Abgleich
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check both changelogs / Beide Changelogs prüfen
+        run: python3 tools/check-documentation.py
   release:
-    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-release.yml@v1
+    needs: changelog
+    permissions:
+      contents: write
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-release.yml@v1.3.0
     with:
       plugin-name: finance
-      release-title: 'Finance for Admidio (finance)'
-      install-note-de: 'Vor einem Update eine Datensicherung anlegen.'
-      install-note-en: 'Create a backup before updating.'
+      release-title: 'Finance / Finanzen for Admidio (finance)'
+      install-note-de: 'Vor einem Update eine Datensicherung anlegen. Entwicklungsversionen nur in einer Testinstallation verwenden.'
+      install-note-en: 'Create a backup before updating. Use development versions in a test installation only.'

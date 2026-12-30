@@ -1,16 +1,17 @@
-# PHP check on every push, with the oldest and the newest supported PHP version.
-# The actual steps are maintained centrally in Admidio-Community/admidio-plugin-workflows.
+# EN: Check the lowest and highest supported PHP versions on every push.
+# DE: Niedrigste und höchste unterstützte PHP-Version bei jedem Push prüfen.
 name: PHP-Check
 
 on:
   push:
     branches: [ '**' ]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   php-check:
-    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-php-check.yml@v1
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-php-check.yml@v1.3.0
     with:
       php-versions: '["8.2", "8.6"]'

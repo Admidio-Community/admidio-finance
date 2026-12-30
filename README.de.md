@@ -1,4 +1,4 @@
-![Banner des Admidio-Plugins für Mitgliedsbeiträge und Kassenbuch: links Logo und Titel, rechts Beispiele für eine Beitragsliste und ein Kassenbuch](docs/images/banner-dark.webp)
+![Admidio Finance – Mitgliedsbeiträge und Kassenbuch, mit beispielhafter Beitragsliste und Kassenbuch ohne personenbezogene Daten](docs/images/banner.webp)
 
 # Finanzen – Plugin für Admidio
 
@@ -8,10 +8,14 @@
 [![PHP 8.2 oder neuer](https://img.shields.io/badge/PHP-8.2%2B-61659A?style=flat-square&labelColor=555555)](#voraussetzungen)
 [![Lizenz GPL-2.0](https://img.shields.io/badge/Lizenz-GPL--2.0-20753A?style=flat-square&labelColor=555555)](LICENSE)
 
+[![PHP-Syntaxprüfung](https://github.com/Admidio-Community/admidio-finance/actions/workflows/php-check.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/php-check.yml)
+[![Sicherheitsprüfung](https://github.com/Admidio-Community/admidio-finance/actions/workflows/security-scan.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/security-scan.yml)
+[![Plugin-Tests](https://github.com/Admidio-Community/admidio-finance/actions/workflows/plugin-tests.yml/badge.svg?branch=main)](https://github.com/Admidio-Community/admidio-finance/actions/workflows/plugin-tests.yml)
+
 Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidio.org/) nutzen: Beiträge aus einer Tarifliste berechnen, Zahlungen erfassen, SEPA-Lastschriften einziehen und die Vereinskasse führen.
 
 > **In Entwicklung:** nicht für den Produktivbetrieb freigegeben. Bitte nur in einer Testinstallation ausprobieren.
-> Dies ist kein offizielles Projekt des Admidio-Teams.
+> Teil der unabhängigen [Admidio-Community](https://github.com/Admidio-Community). Dies ist kein offizielles Projekt des Admidio-Teams.
 
 ## Projektstatus
 
@@ -22,6 +26,13 @@ Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidi
 | Name im Menü | Finanzen |
 | Sprachen der Oberfläche | Englisch, Deutsch (Du und Sie) |
 | Änderungen | [CHANGELOG.de.md](CHANGELOG.de.md) |
+| CI | [Workflow-Läufe](https://github.com/Admidio-Community/admidio-finance/actions) |
+
+Die nativen CI-Badges zeigen den Status des jeweiligen Workflows auf `main`; sie sind keine Produktivfreigabe und keine Sicherheitsgarantie.
+
+## Inhalt
+
+[Funktionen](#funktionen) · [Grenzen](#grenzen) · [Voraussetzungen](#voraussetzungen) · [Installation](#installation) · [Dokumentation](#dokumentation) · [Sicherheit](#sicherheit) · [Für Entwickler](#für-entwickler) · [Mitmachen](#mitmachen) · [Lizenz](#lizenz)
 
 ## Funktionen
 
@@ -38,7 +49,7 @@ Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitglie
 | Kassenbuch | Konten, Buchungen mit Belegen, Kontoauszüge (CAMT.053 und CSV), Monats- und Jahresabschluss, Kassenprüfung, Berichte. Auf Wunsch: offene Posten, Spenden, Umsatzsteuer und DATEV-Export |
 | Listen | Beiträge, Zahlungen und Einzüge als Excel oder CSV |
 
-### Grenzen
+## Grenzen
 
 - Das Kassenbuch ist noch im Aufbau. Das Banner zeigt Beispieldaten.
 - Eine Verbindung zur Bank gibt es nicht. Die SEPA-Datei reicht der Verein selbst ein.
@@ -67,10 +78,11 @@ Beim **Deaktivieren** bleiben alle Daten erhalten. Beim **Entfernen** löscht da
 
 ## Dokumentation
 
-- [Anleitung](docs/ANLEITUNG.md): Rechenregeln, Module und alle Seiten
-- [Umstieg von Mitgliedsbeitrag](docs/UMSTIEG-MITGLIEDSBEITRAG.md)
-- [Prüfanleitung](docs/PRUEFUNG.md)
+- [Anleitung](docs/ANLEITUNG.md): Rechenregeln, Module und alle Seiten · [Englische Übersicht](docs/GUIDE.md)
+- [Umstieg von Mitgliedsbeitrag](docs/UMSTIEG-MITGLIEDSBEITRAG.md) · [Englische Übersicht](docs/MIGRATION.md)
+- Prüfanleitung [Deutsch](docs/PRUEFUNG.md) / [English](docs/TESTING-MANUAL.md) · [Automatisierte Tests](docs/TESTING.md)
 - [Offene Fragen und Entscheidungen](docs/OFFENE-FRAGEN.md)
+- [Dokumentationsverzeichnis und Übersetzungsstatus](docs/INDEX.md)
 
 ## Sicherheit
 
@@ -97,7 +109,7 @@ vendor/bin/phpunit plugins/finance/tests/Integration
 
 Die Integrationstests brauchen eine eigene Testdatenbank, siehe `.env.test.example` von Admidio. **Sie löschen alle Tabellen dieser Datenbank.** Alle Testdaten sind erfunden.
 
-Versionsnummern, automatische Prüfungen und das Paket beschreibt [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md).
+Versionsnummern, automatische Prüfungen und das Paket beschreibt die [Entwicklungsanleitung](docs/ENTWICKLUNG.md). Prüfumfang, Datenbankisolation und Freigabekriterien sind in [Qualität und Freigabe](docs/QUALITAET.md) festgelegt.
 
 ## Mitmachen
 

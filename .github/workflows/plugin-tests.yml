@@ -1,0 +1,158 @@
+# EN: Test the actual plugin against two isolated databases using Admidio's test harness.
+# DE: Plugin mit der Admidio-Testumgebung gegen zwei isolierte Datenbanken prüfen.
+name: Plugin tests / Plugin-Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finance-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ADMIDIO_REF: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
+  TEST_FILES_PATH: ./tests/adm_my_files
+  TEST_MAIL_HOST: 127.0.0.1
+  TEST_MAIL_PORT: '1025'
+  TEST_MAILPIT_API_HOST: 127.0.0.1
+  TEST_MAILPIT_API_PORT: '8025'
+
+jobs:
+  documentation:
+    name: Documentation / Dokumentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/check-documentation.py
+
+  unit:
+    name: Unit tests / Unit-Tests (PHP 8.2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_DATABASE_ENGINE: mariadb
+      TEST_DB_MARIADB_NAME: admidio_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Admidio/admidio
+          ref: ${{ env.ADMIDIO_REF }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: core/plugins/finance
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          extensions: curl, gd, iconv, json, pdo, pdo_mysql, pdo_pgsql, posix, simplexml, zip, mbstring
+          coverage: none
+      - name: Install core dependencies / Core-Abhängigkeiten installieren
+        working-directory: core
+        run: composer install --prefer-dist --no-progress --no-interaction
+      - name: Run plugin unit tests / Plugin-Unit-Tests ausführen
+        working-directory: core
+        run: vendor/bin/phpunit plugins/finance/tests/Unit --fail-on-warning --fail-on-risky --fail-on-skipped
+      - name: JSON response header smoke test / JSON-Antwort-Header prüfen
+        working-directory: core/plugins/finance
+        run: bash tests/Http/check-json-headers.sh
+
+  integration:
+    name: Integration / Integration (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [mariadb, postgres]
+    env:
+      TEST_DATABASE_ENGINE: ${{ matrix.database }}
+      TEST_DB_MARIADB_HOST: 127.0.0.1
+      TEST_DB_MARIADB_PORT: '3306'
+      TEST_DB_MARIADB_NAME: admidio_test
+      TEST_DB_MARIADB_USER: admidio
+      TEST_DB_MARIADB_PASS: finance_test_${{ github.run_id }}
+      TEST_DB_POSTGRES_HOST: 127.0.0.1
+      TEST_DB_POSTGRES_PORT: '5432'
+      TEST_DB_POSTGRES_NAME: admidio_test
+      TEST_DB_POSTGRES_USER: admidio
+      TEST_DB_POSTGRES_PASS: finance_test_${{ github.run_id }}
+    services:
+      mariadb:
+        image: ${{ matrix.database == 'mariadb' && 'mariadb:10.11' || '' }}
+        env:
+          MARIADB_DATABASE: admidio_test
+          MARIADB_USER: admidio
+          MARIADB_PASSWORD: finance_test_${{ github.run_id }}
+          MARIADB_ROOT_PASSWORD: root_test_${{ github.run_id }}
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10 --health-start-period=30s
+        ports:
+          - 3306:3306
+      postgres:
+        image: ${{ matrix.database == 'postgres' && 'postgres:15' || '' }}
+        env:
+          POSTGRES_DB: admidio_test
+          POSTGRES_USER: admidio
+          POSTGRES_PASSWORD: finance_test_${{ github.run_id }}
+        options: >-
+          --health-cmd="pg_isready -U admidio -d admidio_test"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+        ports:
+          - 5432:5432
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - 1025:1025
+          - 8025:8025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Admidio/admidio
+          ref: ${{ env.ADMIDIO_REF }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: core/plugins/finance
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          extensions: curl, gd, iconv, json, pdo, pdo_mysql, pdo_pgsql, posix, simplexml, zip, mbstring
+          coverage: none
+      - name: Install core dependencies / Core-Abhängigkeiten installieren
+        working-directory: core
+        run: composer install --prefer-dist --no-progress --no-interaction
+      - name: Wait for test mail / Auf Test-Mailserver warten
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail 'http://127.0.0.1:8025/api/v1/messages?limit=1' > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Prepare disposable environment / Temporäre Testumgebung vorbereiten
+        working-directory: core
+        run: |
+          [[ "$TEST_DATABASE_ENGINE" == "mariadb" || "$TEST_DATABASE_ENGINE" == "postgres" ]]
+          [[ "$TEST_DB_MARIADB_NAME" == "admidio_test" && "$TEST_DB_POSTGRES_NAME" == "admidio_test" ]]
+          [[ "$TEST_DB_MARIADB_HOST" == "127.0.0.1" && "$TEST_DB_POSTGRES_HOST" == "127.0.0.1" ]]
+          [[ "$TEST_FILES_PATH" == "./tests/adm_my_files" && "$TEST_MAIL_HOST" == "127.0.0.1" ]]
+          php tests/bin/setup-test-env.php
+      - name: Run plugin integration tests / Plugin-Integrationstests ausführen
+        working-directory: core
+        run: vendor/bin/phpunit plugins/finance/tests/Integration --fail-on-warning --fail-on-risky --fail-on-skipped

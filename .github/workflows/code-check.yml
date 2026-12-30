@@ -1,0 +1,58 @@
+# EN: Language parity and static analysis with installed Admidio dependencies.
+# DE: Sprachabgleich und statische Analyse mit installierten Admidio-Abhängigkeiten.
+name: Code check / Code-Prüfung
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ADMIDIO_REF: 'ac0a608ec649d50b4ab75b6f9df2426a50e6b62d'
+
+jobs:
+  language-check:
+    name: Language parity / Sprachabgleich
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate XML / XML prüfen
+        run: |
+          python3 -m venv "$RUNNER_TEMP/language-check"
+          "$RUNNER_TEMP/language-check/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r tools/requirements-language-check.txt
+          "$RUNNER_TEMP/language-check/bin/python" tools/check-languages.py
+  phpstan:
+    name: PHPStan (level 2 / Stufe 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Admidio/admidio
+          ref: ${{ env.ADMIDIO_REF }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: core/plugins/finance
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          extensions: curl, gd, iconv, json, pdo, pdo_mysql, pdo_pgsql, posix, simplexml, zip, mbstring
+          tools: phpstan:2.4.1
+          coverage: none
+      - name: Install core dependencies / Core-Abhängigkeiten installieren
+        working-directory: core
+        run: composer install --prefer-dist --no-progress --no-interaction
+      - name: Analyse plugin / Plugin analysieren
+        working-directory: core
+        run: phpstan analyse --configuration=plugins/finance/tools/phpstan.neon --memory-limit=2G --no-progress --error-format=table
