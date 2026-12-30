@@ -13,7 +13,6 @@ Grundlage, alles nur gelesen und nicht im Betrieb geprüft:
 | Was | Stand |
 | --- | --- |
 | Finanzen | 0.4.39-dev.1, `3851351` |
-| Bisheriges Kassenbuch | 1.0.0, unveröffentlicht, mit Handbuch |
 | Veranstaltungsplanung | 1.0.0 |
 | Admidio | 6.1.0 Beta 1, `07a4259` |
 
@@ -22,7 +21,6 @@ Mit **(F)** markierte Punkte wurden am 28. oder 29.12.2026 festgelegt. Alles and
 ## 1. Das Wichtigste
 
 - Das Kassenbuch wird ein **zuschaltbarer Bereich von Finanzen** und kein eigenes Plugin mehr. (F)
-- Übernommen werden die **Regeln und Abläufe** des bisherigen Kassenbuchs, aber nicht sein technischer Aufbau. Dort liegt jede Buchung als änderbarer Textblock in der Datenbank, und der größte Teil der Logik läuft im Browser. Revisionssicherheit lässt sich darauf nicht aufsetzen.
 - **Zuerst kommt die Seite „Module“.** Jeder Verein schaltet dort nur ein, was er braucht. (F)
 - **Geld wird nur einmal erfasst.** Zahlungen und Buchungen hängen zusammen, statt nebeneinander zu stehen. (F)
 - Es sind **zwölf Etappen**. Jede endet mit einer lauffähigen Version, Tests und einem Testpaket. Nach Etappe 5 ist das Kassenbuch zum ersten Mal im Kleinen benutzbar, nach Etappe 8 ersetzt es das bisherige.
@@ -35,7 +33,7 @@ Mit **(F)** markierte Punkte wurden am 28. oder 29.12.2026 festgelegt. Alles and
 4. **Festgeschriebenes wird nie geändert.** (F) Korrigiert wird durch Storno und neue Buchung. Einstellbar ist nur, wann festgeschrieben wird.
 5. **Sicherheit gehört zu jeder Etappe** und wird nicht nachgerüstet. (F)
 6. PostgreSQL und MariaDB, hell und dunkel, Handy zuerst, Deutsch (Du und Sie) und Englisch.
-7. Mitgliedsbeitrag und das bisherige Kassenbuch bleiben unverändert.
+7. Mitgliedsbeitrag bleibt unverändert.
 
 ## 3. Drei Zeiträume sauber trennen
 
@@ -51,7 +49,7 @@ Seit 0.4.41-dev.1 gibt es dafür eine einzige Klasse `FinancialYear`, die alle L
 
 ## 4. Was übernommen und was neu gebaut wird
 
-### Aus dem bisherigen Kassenbuch
+### Kassenbuch
 
 | Funktion | Entscheidung | Bemerkung |
 | --- | --- | --- |
@@ -72,8 +70,6 @@ Seit 0.4.41-dev.1 gibt es dafür eine einzige Klasse `FinancialYear`, die alle L
 | Festschreibung aufheben | **entfällt** | widerspricht der Revisionssicherheit |
 | Alles zurücksetzen, Sicherung einspielen | **entfällt** | würde festgeschriebene Buchungen ersetzen. Sicherung über die Datenbanksicherung, dazu ein Exportpaket |
 | Oberfläche (`app.js`, 235 KB) und Texttabelle (`texte.php`) | **entfällt** | neu mit Smarty-Vorlagen und Sprachdateien wie in Finanzen |
-
-Bekannte Schwächen des bisherigen Kassenbuchs (zum Beispiel gelernte Zuordnungen mit Klarnamen ohne Löschfrist, zu viele Daten für Leserollen) werden dadurch nicht mitgeschleppt. Jede Etappe prüft die Punkte, die zu ihr gehören.
 
 ### Was es in Finanzen und Admidio schon gibt
 
@@ -303,10 +299,8 @@ Gezeigt wird nur, was eingeschaltet und erlaubt ist. Wer nur eine Barkasse betre
 
 ## 16. Umstieg
 
-- **Bisheriges Kassenbuch:** Es gibt keine echten Installationen. (F) Eine Übernahme von Testdaten wird nicht gebaut.
 - **Vereine mit Mitgliedsbeitrag:** Sie haben kein Kassenbuch, aus dem etwas zu übernehmen wäre. Übernommene Bezahlt-Daten werden Zahlungen ohne Buchung. Das Kassenbuch beginnt mit einem Startdatum und dem Anfangsbestand laut Kontoauszug.
 - **Große Vereine:** Listen und Einzüge werden mit 1.000 erfundenen Mitgliedern und 5.000 Buchungen im Jahr geprüft.
-- Das bisherige Kassenbuch bleibt als Nachschlagewerk stehen. Was später damit geschieht, entscheidet die Projektleitung.
 
 ## 17. Tests
 
@@ -379,7 +373,6 @@ Was noch offen ist, steht gesammelt in [Entscheidungen und offene Fragen](OFFENE
 
 ## 20. Grenzen dieses Plans
 
-- Alles ist aus Code und Dokumenten gelesen. Kein Teil des bisherigen Kassenbuchs wurde für den Plan ausgeführt.
-- Der Browserteil des bisherigen Kassenbuchs wurde nur in Auszügen gelesen. Seine Einzelheiten folgen jeweils zu Beginn der Etappe.
+- Alles ist aus Code und Dokumenten gelesen.
 - Größen sind Schätzungen.
 - Teilfreigaben sind keine Freigabe für den Produktivbetrieb. Gebaut wird eine Etappe erst nach Freigabe durch die Projektleitung.
