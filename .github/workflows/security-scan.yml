@@ -16,4 +16,4 @@ permissions:
 
 jobs:
   security-scan:
-    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-security-scan.yml@v1
+    uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/plugin-security-scan.yml@v1.3.0
