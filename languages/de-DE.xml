@@ -949,6 +949,7 @@
   <string name="PLG_FINANCE_OVERVIEW_ITEMS">Überfällige offene Posten: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_NO_ACCOUNTS">Es gibt noch kein Konto und keine Kasse.</string>
   <string name="PLG_FINANCE_OVERVIEW_NO_FEES">Für dieses Jahr sind noch keine Beiträge gespeichert.</string>
+  <string name="PLG_FINANCE_OVERVIEW_NUMBERS">Mitglieder ohne Mitgliedsnummer: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_OPEN">Offen</string>
   <string name="PLG_FINANCE_OVERVIEW_QUESTIONS">Offene Rückfragen der Kassenprüfung: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_RECURRING">Fällige wiederkehrende Buchungen: #VAR1#</string>
@@ -1093,6 +1094,10 @@
   <string name="PLG_FINANCE_RECURRING_QUARTER">Alle drei Monate</string>
   <string name="PLG_FINANCE_RECURRING_RUN">Fällige Entwürfe anlegen: #VAR1#</string>
   <string name="PLG_FINANCE_RECURRING_YEAR">Jedes Jahr</string>
+  <string name="PLG_FINANCE_REGISTRATION_LOCKED">Zurzeit bekommen angenommene Registrierungen keine Nummer, weil der Umstieg von Mitgliedsbeitrag noch nicht abgeschlossen ist.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NOT_READY">Zurzeit lassen sich keine Nummern vergeben. Legen Sie zuerst das Profilfeld an und prüfen Sie das Format unter Finanzen → Zahnrad → Mitgliedsnummern.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NO_NUMBER">Neue Registrierungen bekommen in Admidio diese Rollen: #VAR1#. Keine davon ist eine Rolle mit Mitgliedsnummer, deshalb wird beim Annehmen nichts vergeben. Eine Mitgliedsnummer bekommen: #VAR2#. Sobald die Person eine solche Rolle hat, erscheint sie unter „Mitgliedsnummern“. Wählen Sie unter „Rollen mit Mitgliedsnummer“ etwas aus, zählen nur noch diese Rollen. Wählen Sie dann auch die Rollen der Tarifliste mit aus.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NUMBER">Neue Registrierungen bekommen in Admidio diese Rollen: #VAR1#. Eine Mitgliedsnummer bekommen: #VAR2#. Ist die automatische Vergabe eingeschaltet, kommt die Nummer beim Annehmen.</string>
   <string name="PLG_FINANCE_RELATIONS_DISABLED">Beziehungen sind in den Kontakte-Einstellungen von Admidio abgeschaltet. Sie lassen sich zurzeit nicht in den Profilen pflegen.</string>
   <string name="PLG_FINANCE_RELATION_CREATE">Neu anlegen: #VAR1#</string>
   <string name="PLG_FINANCE_RELATION_EXISTS">Den Beziehungstyp #VAR1_BOLD# oder seine Gegenrichtung gibt es schon. Bitte wählen Sie ihn in der Liste aus.</string>
@@ -1258,6 +1263,8 @@
   <string name="PLG_FINANCE_SETTING_MINIMUM_DESC">Liegt die Summe eines Zahlers nicht über diesem Betrag, wird kein Beitrag erhoben. 0 heißt kein Mindestbetrag.</string>
   <string name="PLG_FINANCE_SETTING_NUMBER_FORMAT">Format der Mitgliedsnummer</string>
   <string name="PLG_FINANCE_SETTING_NUMBER_FORMAT_DESC"># steht für die laufende Nummer, mehrere # für führende Nullen. Aus M-#### wird M-0001. Ändert sich der Text davor oder dahinter, beginnt die Zählung neu. Gilt nur für neue Nummern.</string>
+  <string name="PLG_FINANCE_SETTING_NUMBER_REGISTRATION">Mitgliedsnummer bei angenommener Registrierung automatisch vergeben</string>
+  <string name="PLG_FINANCE_SETTING_NUMBER_REGISTRATION_DESC">Wer beim Annehmen der Registrierung schon eine Rolle mit Mitgliedsnummer hat, bekommt automatisch die nächste Nummer. Rollen, die erst im Dialog nach dem Annehmen gewählt werden, lösen keine Nummer aus. Schaltet Admidio Registrierungen ohne Prüfung frei, verbrauchen auch Spam-Anmeldungen Nummern. Für Anträge aus dem Plugin Mitgliedsantrag gilt diese Einstellung nicht.</string>
   <string name="PLG_FINANCE_SETTING_PURPOSE_NAMES">Namen im Verwendungszweck</string>
   <string name="PLG_FINANCE_SETTING_PURPOSE_NAMES_DESC">Bei Lastschriften stehen nach dem Text des Beitrags die Namen der Personen, für die er gilt. Reicht der Platz nicht, stehen dort nur die Vornamen. Gilt für neu vorbereitete Einzüge.</string>
   <string name="PLG_FINANCE_SETTING_REPORT_HEAD">Briefkopf der Berichte</string>

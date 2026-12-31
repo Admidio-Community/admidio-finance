@@ -33,7 +33,7 @@ Der Umstieg von Mitgliedsbeitrag gehört zur Reihe 1.x. In 2.0 kann er weg:
 
 1. Löschen: `src/Migration/`, `src/Service/` mit `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, `src/Presenter/` mit `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, die Templates `finance.migration*.tpl`, `finance.wizard*.tpl` samt ihren Includes, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` und die zugehörigen Tests.
 2. `modules/index.php`: die Modi `migration*`, `families*`, `compare*`, `paid*`, die Sperre mit `ProgressService` und `$isLocked`, `$wizard` und `urlMigration` auf der Startseite.
-3. `src/Extension.php`: Hinweise in `addRemovalWarning()` und die Sperre in `createAcceptanceService()`.
+3. `src/Extension.php`: Hinweise in `addRemovalWarning()` und die Sperre in `createAcceptanceService()`. `src/Service/RegistrationHintService.php`: dieselbe Sperre.
 4. `$isLocked` in `CollectionPresenter` und den drei Templates `finance.collection*.tpl`, `$withMembershipFee` in `AdmissionPresenter` und `MemberNumberPresenter`, Eintrag `migration` in `Menu`, Hinweis in `finance.overview.tpl`.
 5. Texte: `PLG_FINANCE_WIZARD_*`, `PLG_FINANCE_MIGRATION*` und alles, was `ManifestTest` danach als unbenutzt meldet.
 6. Tabellen `finance_family_links` und `finance_comparison_notes` sowie die Einstellungen `finance_migration_*` mit einem Update-Schritt löschen. Die Zeilen in `db_scripts/uninstall.sql` anpassen. Vorher prüfen, ob die Rücknahme übernommener Zahlungen noch gebraucht wird.

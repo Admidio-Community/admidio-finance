@@ -159,6 +159,9 @@ Die Seite „Mitgliedsnummern“ zeigt, wer noch keine hat und welche als Nächs
 - Das Format ist einstellbar: `#` ergibt 1, 2, 3, `M-####` ergibt M-0001. Ändert sich der Text davor oder dahinter, beginnt die Zählung neu.
 - Vorhandene Nummern bleiben unverändert. Lücken werden nicht aufgefüllt, und die zuletzt vergebene Nummer wird auch dann nicht wieder benutzt, wenn die Person gelöscht wurde. In Mitgliedsbeitrag ließen sich Lücken auffüllen.
 - Die Nummern stehen im selben Profilfeld wie bei Mitgliedsbeitrag. Neue Nummern sollte nur eines der beiden Plugins vergeben.
+- Auf Wunsch kommt die Nummer automatisch, wenn eine Registrierung in Admidio angenommen wird. Die Einstellung „Mitgliedsnummer bei angenommener Registrierung automatisch vergeben“ ist zunächst aus. Die Person muss beim Annehmen schon eine Rolle mit Mitgliedsnummer haben. Rollen, die erst danach im Dialog gewählt werden, lösen keine Nummer aus. Schaltet Admidio Registrierungen ohne Prüfung frei, verbrauchen auch Spam-Anmeldungen Nummern.
+- Über den Einstellungen steht, welche Rollen neue Registrierungen bekommen und ob es dafür eine Nummer gibt.
+- Fehlt aktuellen Mitgliedern eine Nummer, steht das auch auf der Startseite unter „Zu erledigen“. Das gilt auch, wenn die automatische Vergabe aus ist.
 
 ### Verbände
 

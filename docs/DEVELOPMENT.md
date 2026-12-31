@@ -33,7 +33,7 @@ The change from Mitgliedsbeitrag belongs to the releases 1.x. It can be removed 
 
 1. Delete `src/Migration/`, the services `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, the presenters `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, the templates `finance.migration*.tpl`, `finance.wizard*.tpl` with their includes, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` and their tests.
 2. `modules/index.php`: the modes `migration*`, `families*`, `compare*`, `paid*`, the lock with `ProgressService` and `$isLocked`, `$wizard` and `urlMigration` on the start page.
-3. `src/Extension.php`: the notes in `addRemovalWarning()` and the lock in `createAcceptanceService()`.
+3. `src/Extension.php`: the notes in `addRemovalWarning()` and the lock in `createAcceptanceService()`. `src/Service/RegistrationHintService.php`: the same lock.
 4. `$isLocked` in `CollectionPresenter` and the three templates `finance.collection*.tpl`, `$withMembershipFee` in `AdmissionPresenter` and `MemberNumberPresenter`, the entry `migration` in `Menu`, the hint in `finance.overview.tpl`.
 5. Texts: `PLG_FINANCE_WIZARD_*`, `PLG_FINANCE_MIGRATION*` and everything that `ManifestTest` reports as unused afterwards.
 6. Delete the tables `finance_family_links` and `finance_comparison_notes` and the preferences `finance_migration_*` with an update step and adjust `db_scripts/uninstall.sql`. Check first whether undoing payments that were taken over is still needed.

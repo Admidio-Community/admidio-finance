@@ -2,6 +2,12 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.73-dev.1 (2026-12-31)
+
+- New preference “Assign a member number to accepted registrations”, off by default. If it is on, whoever has a role with member number when the registration is accepted gets the next number. Roles that are only chosen in the dialog afterwards do not trigger a number
+- Above the preferences and on the page “Member numbers” Finance shows which roles new registrations get and whether they get a number
+- The start page now shows under “To do” how many members have no member number, also without the cash book
+
 ## 0.4.72-dev.1 (2026-12-31)
 
 - Membership application: whoever is accepted into a role without a tariff now gets a member number as well, also if only an association was chosen. Before, the number was only assigned with a tariff

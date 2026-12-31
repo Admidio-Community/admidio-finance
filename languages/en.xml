@@ -949,6 +949,7 @@
   <string name="PLG_FINANCE_OVERVIEW_ITEMS">Overdue open items: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_NO_ACCOUNTS">There is no account yet.</string>
   <string name="PLG_FINANCE_OVERVIEW_NO_FEES">No fees are stored for this year yet.</string>
+  <string name="PLG_FINANCE_OVERVIEW_NUMBERS">Members without a member number: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_OPEN">Open</string>
   <string name="PLG_FINANCE_OVERVIEW_QUESTIONS">Open questions of the auditors: #VAR1#</string>
   <string name="PLG_FINANCE_OVERVIEW_RECURRING">Recurring entries that are due: #VAR1#</string>
@@ -1093,6 +1094,10 @@
   <string name="PLG_FINANCE_RECURRING_QUARTER">Every three months</string>
   <string name="PLG_FINANCE_RECURRING_RUN">Prepare drafts that are due: #VAR1#</string>
   <string name="PLG_FINANCE_RECURRING_YEAR">Every year</string>
+  <string name="PLG_FINANCE_REGISTRATION_LOCKED">No number is assigned to accepted registrations at the moment, because the change from Mitgliedsbeitrag is not finished.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NOT_READY">No numbers can be assigned at the moment. Please create the profile field first and check the format under Finance → gear → Member numbers.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NO_NUMBER">New registrations get these roles in Admidio: #VAR1#. None of them is a role with member number, so nothing is assigned on acceptance. A member number is given to: #VAR2#. As soon as the person has such a role, the name appears under “Member numbers”. If you choose roles under “Roles with member number”, only these count. In that case also choose the roles of the tariff list.</string>
+  <string name="PLG_FINANCE_REGISTRATION_NUMBER">New registrations get these roles in Admidio: #VAR1#. A member number is given to: #VAR2#. With the automatic assignment turned on, the number is assigned on acceptance.</string>
   <string name="PLG_FINANCE_RELATIONS_DISABLED">Relationships are disabled in the contacts preferences of Admidio. They cannot be maintained in the profiles at the moment.</string>
   <string name="PLG_FINANCE_RELATION_CREATE">Create new: #VAR1#</string>
   <string name="PLG_FINANCE_RELATION_EXISTS">There is already a relationship type #VAR1_BOLD#, or its counterpart. Please select it from the list.</string>
@@ -1258,6 +1263,8 @@
   <string name="PLG_FINANCE_SETTING_MINIMUM_DESC">If the total of a payer is not higher than this amount, no fee is charged. 0 means no minimum.</string>
   <string name="PLG_FINANCE_SETTING_NUMBER_FORMAT">Format of the member number</string>
   <string name="PLG_FINANCE_SETTING_NUMBER_FORMAT_DESC"># stands for the running number, several # for leading zeros. M-#### becomes M-0001. If the text before or behind it changes, counting starts again. Only applies to new numbers.</string>
+  <string name="PLG_FINANCE_SETTING_NUMBER_REGISTRATION">Assign a member number to accepted registrations</string>
+  <string name="PLG_FINANCE_SETTING_NUMBER_REGISTRATION_DESC">Whoever has a role with member number when the registration is accepted gets the next number automatically. Roles that are only chosen in the dialog after the acceptance do not trigger a number. If Admidio activates registrations without a check, spam registrations use up numbers as well. Applications of the plugin DeclarationOfMembership do not depend on this preference.</string>
   <string name="PLG_FINANCE_SETTING_PURPOSE_NAMES">Names in the purpose</string>
   <string name="PLG_FINANCE_SETTING_PURPOSE_NAMES_DESC">For direct debits the text of the fee is followed by the names of the people it is for. If there is not enough space, only the first names are used. It applies to collections that are prepared from now on.</string>
   <string name="PLG_FINANCE_SETTING_REPORT_HEAD">Letterhead of the reports</string>

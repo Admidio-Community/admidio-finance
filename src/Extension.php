@@ -17,6 +17,7 @@ use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\UI\Presenter\PluginSettingsPresenter;
 use Admidio\UI\Presenter\PreferencesPresenter;
+use Admidio\Users\Entity\User;
 use AdmidioPlugin\Finance\Calculation\Options;
 use AdmidioPlugin\Finance\Migration\OldPlugin;
 use AdmidioPlugin\Finance\Migration\ProgressService;
@@ -24,11 +25,12 @@ use AdmidioPlugin\Finance\Service\AcceptanceService;
 use AdmidioPlugin\Finance\Service\ApplicationOfferService;
 use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashDeputyService;
+use AdmidioPlugin\Finance\Service\RegistrationHintService;
 use Throwable;
 
 /**
  * Visibility of the menu entry, the warning before the plugin is removed, the access check and the connection to
- * DeclarationOfMembership.
+ * DeclarationOfMembership and to accepted registrations.
  */
 final class Extension
 {
@@ -232,10 +234,30 @@ final class Extension
             'title' => $gL10n->get($plugin->name),
             'icon' => $plugin->icon,
             'create' => static fn (PreferencesPresenter $page): string => '<p><a class="btn btn-secondary" href="' . SecurityUtils::encodeUrl($plugin->getUrl('index.php'), array('mode' => 'settings')) . '"><i class="bi bi-gear-fill" aria-hidden="true"></i> '
-                . $gL10n->get('PLG_FINANCE_SETUP_LINK') . '</a></p>' . PluginSettingsPresenter::createForm($plugin, $plugin->id, $page)
+                . $gL10n->get('PLG_FINANCE_SETUP_LINK') . '</a></p>' . self::createRegistrationHint() . PluginSettingsPresenter::createForm($plugin, $plugin->id, $page)
         );
 
         return $panels;
+    }
+
+    /**
+     * Show above the preferences whether an accepted registration gets a member number.
+     * @return string Returns the HTML, empty for an organization without own fees.
+     * @throws Exception
+     */
+    private static function createRegistrationHint(): string
+    {
+        global $gDb, $gCurrentOrgId, $gL10n;
+
+        if (OrganizationContext::getUse() !== OrganizationUse::Separate) {
+            return '';
+        }
+        $settings = self::getSettings();
+        [$isEffective, $text] = (new RegistrationHintService($gDb, (int)$gCurrentOrgId, $settings))->describe();
+        $isWarning = !$isEffective && !empty($settings['finance_number_registration']);
+
+        return '<div class="alert alert-' . ($isWarning ? 'warning' : 'info') . ' d-flex gap-2" role="note" id="adm_finance_registration_hint"><i class="bi bi-' . ($isWarning ? 'exclamation-triangle-fill' : 'info-circle-fill') . ' flex-shrink-0" aria-hidden="true"></i><div class="text-break"><strong>'
+            . $gL10n->get('PLG_FINANCE_SETTING_NUMBER_REGISTRATION') . '</strong><br>' . SecurityUtils::encodeHTML($text) . '</div></div>';
     }
 
     /**
@@ -301,6 +323,18 @@ final class Extension
             (string)($acceptance['payer_uuid'] ?? ''),
             (array)($acceptance['choices'] ?? array())
         );
+    }
+
+    /**
+     * Give a member number to somebody whose registration was accepted, if the club has turned this on. Admidio calls
+     * this after the person got the default roles, and logs an error without taking back the acceptance.
+     * @param User $user The accepted person.
+     * @return void
+     * @throws Exception if the number can not be stored
+     */
+    public static function completeRegistration(User $user): void
+    {
+        self::createAcceptanceService((int)$GLOBALS['gCurrentOrgId'])?->completeRegistration((int)$user->getValue('usr_id'));
     }
 
     /**

@@ -316,6 +316,13 @@ Nur nötig, wenn eine Unterorganisation eigene Barkassen führen soll.
 
 - [ ] Die neuen Seiten auf dem Handy im eigenen Theme ansehen, hell und dunkel.
 
+## 36. Mitgliedsnummer bei Registrierungen (0.4.73)
+
+- [ ] In Admidio unter Einstellungen → Finanzen steht über dem Formular, welche Rollen neue Registrierungen bekommen und ob es dafür eine Nummer gibt.
+- [ ] Die automatische Vergabe ist zunächst aus. Eine Testregistrierung annehmen: Die Person hat keine Nummer, und die Startseite von Finanzen zeigt unter „Zu erledigen“ die Zahl der Mitglieder ohne Mitgliedsnummer.
+- [ ] Die Vergabe einschalten und noch eine Testregistrierung annehmen. Die Nummer steht sofort im Profil.
+- [ ] Eine Rolle mit Mitgliedsnummer erst im Dialog nach dem Annehmen vergeben. Es gibt keine Nummer, die Person steht aber unter „Mitgliedsnummern“.
+
 ## Was schon geprüft ist
 
 - Automatische Tests auf PostgreSQL 15 und MariaDB 10.11 mit erfundenen Daten.

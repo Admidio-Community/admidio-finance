@@ -36,12 +36,14 @@ final class MemberNumberPresenter
 
     /**
      * Create the page.
+     * @param array{bool,string} $registration The result of RegistrationHintService::describe().
+     * @param bool $withRegistration True if an accepted registration gets a number automatically.
      * @param string $status "created" after the profile field was created.
      * @param int $assigned How many numbers have just been assigned.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function create(string $status = '', int $assigned = 0): PagePresenter
+    public function create(array $registration, bool $withRegistration, string $status = '', int $assigned = 0): PagePresenter
     {
         global $gL10n, $gCurrentSession, $gCurrentUser;
 
@@ -57,6 +59,9 @@ final class MemberNumberPresenter
         $page->assignSmartyVariable('format', $this->format);
         $page->assignSmartyVariable('roles', implode(', ', array_map(Language::translateIfTranslationStrId(...), $this->roles)));
         $page->assignSmartyVariable('withMembershipFee', $this->withMembershipFee);
+        $page->assignSmartyVariable('withRegistration', $withRegistration);
+        $page->assignSmartyVariable('isRegistrationEffective', $registration[0]);
+        $page->assignSmartyVariable('registrationHint', $registration[1]);
         $page->assignSmartyVariable('suggestions', $suggestions);
         $page->assignSmartyVariable('fingerprint', MemberNumberService::getFingerprint($suggestions));
         $page->assignSmartyVariable('duplicates', $this->numbers->getDuplicates());

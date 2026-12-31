@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.73-dev.1 (31.12.2026)
+
+- Neue Einstellung „Mitgliedsnummer bei angenommener Registrierung automatisch vergeben“, standardmäßig aus. Ist sie an, bekommt die nächste Nummer, wer beim Annehmen schon eine Rolle mit Mitgliedsnummer hat. Rollen, die erst danach im Dialog gewählt werden, lösen keine Nummer aus
+- Über den Einstellungen und auf der Seite „Mitgliedsnummern“ zeigt Finanzen, welche Rollen neue Registrierungen bekommen und ob es dafür eine Nummer gibt
+- Die Startseite zeigt unter „Zu erledigen“ jetzt, wie viele Mitglieder keine Mitgliedsnummer haben, auch ohne Kassenbuch
+
 ## 0.4.72-dev.1 (31.12.2026)
 
 - Mitgliedsantrag: Wer in eine Rolle ohne Tarif aufgenommen wird, bekommt jetzt auch eine Mitgliedsnummer, auch wenn nur ein Verband gewählt wurde. Bisher gab es die Nummer nur mit Tarif

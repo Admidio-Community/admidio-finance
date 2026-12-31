@@ -86,6 +86,8 @@ With a compatible DeclarationOfMembership version, the admission officer can cho
 
 The page shows missing numbers and the next number. Eligible users with all-profile editing permission assign numbers only after confirmation to current members of the configured number roles or, by default, tariff roles. Formats include `#` (1, 2, 3) and `M-####` (M-0001). A new prefix or suffix starts a new sequence. Existing numbers do not change; gaps are not filled and deleted members' last numbers are not reused. The profile field is shared with Mitgliedsbeitrag, so assign new numbers in only one plugin.
 
+If “Assign a member number to accepted registrations” is on (off by default), whoever has a role with member number when a registration is accepted in Admidio gets the next number. Roles chosen only in the dialog after the acceptance do not trigger a number. If Admidio activates registrations without a check, spam registrations use up numbers too. Above the preferences Finance shows which roles new registrations get and whether they get a number. Independently of this preference, the start page shows under “To do” how many members have no number.
+
 ## Umbrella organizations
 
 Enable the module and configure each organization under Finance → gear → Umbrella organizations; then use the Fees menu. Define membership levels, contribution, age limit, required proof or main member. A person has one level per umbrella organization.
