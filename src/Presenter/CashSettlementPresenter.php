@@ -21,6 +21,7 @@ use AdmidioPlugin\Finance\CashBook\CashEntry;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
 use AdmidioPlugin\Finance\CashBook\CashReceipt;
 use AdmidioPlugin\Finance\CashBook\Settlement;
+use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
 use AdmidioPlugin\Finance\Service\CashSettlementService;
@@ -61,16 +62,18 @@ final class CashSettlementPresenter
      * @param array{string,string}|null $period What the sub-organization can report now.
      * @param bool $isParent True for the page of the parent organization.
      * @param bool $withDetails True if the parent organization sees the single entries of this sub-organization.
+     * @param bool $withTax True if the parent organization uses value added tax and the sub-organization has to separate the rates.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function createList(array $settlements, ?array $period, bool $isParent, bool $withDetails): PagePresenter
+    public function createList(array $settlements, ?array $period, bool $isParent, bool $withDetails, bool $withTax): PagePresenter
     {
         global $gCurrentSession, $gL10n;
 
         $page = $this->createPage('adm_finance_settlements', $gL10n->get('PLG_FINANCE_SETTLEMENTS'));
         $page->assignSmartyVariable('isParent', $isParent);
         $page->assignSmartyVariable('withDetails', $withDetails);
+        $page->assignSmartyVariable('withTax', $withTax);
         $page->assignSmartyVariable('period', $period === null ? null : array_map(PaymentPresenter::formatDate(...), $period));
         $page->assignSmartyVariable('settlements', array_map($this->describe(...), $settlements));
         $page->assignSmartyVariable('urlSubmit', $this->url('cash_settlement_submit'));
@@ -130,16 +133,68 @@ final class CashSettlementPresenter
             $form->addSelectBox('center', $gL10n->get('PLG_FINANCE_CENTER'), $centers, array('defaultValue' => $centerUuid !== '' ? $centerUuid : $labels->getDefault(CashLabel::CENTER)->uuid ?? '', 'property' => FormPresenter::FIELD_REQUIRED));
             $elements['center'] = 'select';
         }
-        $options = array_map(static fn (CashLabel $label): string => $label->name, $labels->getAll(CashLabel::CATEGORY, false));
+        $categories = $labels->getAll(CashLabel::CATEGORY, false);
+        $options = array_map(static fn (CashLabel $label): string => $label->name, $categories);
+        $withTax = $this->plugin->getSettingValues()[Module::CashTax->value];
+        $texts = array_map(static fn (CashLabel $label): string => SecurityUtils::encodeHTML($label->name) . ($withTax && $label->tax > 0 ? ' · ' . CashLabelPresenter::formatRate($label->tax) . ' %' : ''), $categories);
         foreach ($sums['categories'] as $index => $category) {
             // the same name usually means the same thing
-            $form->addSelectBox('category_' . $index, SecurityUtils::encodeHTML($category['name']) . ' (' . $money($category['in'] + $category['out']) . ')', array(CashSettlementService::BOOKED => $gL10n->get('PLG_FINANCE_SETTLEMENT_BOOKED')) + array_map(SecurityUtils::encodeHTML(...), $options), array(
+            $form->addSelectBox('category_' . $index, SecurityUtils::encodeHTML($category['name']) . ' (' . $money($category['in'] + $category['out']) . ')', array(CashSettlementService::BOOKED => $gL10n->get('PLG_FINANCE_SETTLEMENT_BOOKED')) + $texts, array(
                 'defaultValue' => (string)array_search(mb_strtolower($category['name']), array_map(mb_strtolower(...), $options), true), 'property' => FormPresenter::FIELD_REQUIRED
             ));
             $elements['category_' . $index] = 'select';
         }
+        if ($withTax) {
+            $elements['taxes'] = 'taxes';
+            $this->addTaxes($page, $sums['categories'], $categories);
+        }
 
         return $this->finishForm($page, $form, $elements, $gL10n->get('PLG_FINANCE_SETTLEMENT_CONFIRM'), $names === array() ? $gL10n->get('PLG_FINANCE_SETTLEMENT_NO_ACCOUNT') : '');
+    }
+
+    /**
+     * Show the tax that is part of the sums as soon as the categories are selected, calculated like in TaxReport.
+     * @param PagePresenter $page The page.
+     * @param array<int,array{name:string,kind:string,in:int,out:int}> $sums The sums of the settlement.
+     * @param array<string,CashLabel> $categories The categories of the parent organization by UUID.
+     * @return void
+     * @throws Exception
+     */
+    private function addTaxes(PagePresenter $page, array $sums, array $categories): void
+    {
+        global $gL10n, $gSettingsManager;
+
+        $rates = array();
+        foreach ($categories as $uuid => $category) {
+            if ($category->tax > 0 && $category->kind !== CashLabel::TRANSIT) {
+                $isIncome = $category->kind === 'income';
+                $rates[$uuid] = array('rate' => $category->tax, 'sign' => $isIncome ? 1 : -1, 'text' => $gL10n->get($isIncome ? 'PLG_FINANCE_TAX_INCOME' : 'PLG_FINANCE_TAX_EXPENSE') . ', ' . CashLabelPresenter::formatRate($category->tax) . ' %');
+            }
+        }
+        $json = static fn (mixed $value): string => (string)json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR);
+        $page->addJavascript('
+            const rates = ' . $json((object)$rates) . ', cents = ' . $json(array_map(static fn (array $sum): int => $sum['in'] + $sum['out'], $sums)) . ';
+            const format = new Intl.NumberFormat(' . $json($gL10n->getLanguageIsoCode()) . ', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            const financeShowTaxes = function() {
+                const sums = {};
+                cents.forEach(function(value, index) {
+                    const category = rates[$("#category_" + index).val()];
+                    if (category) {
+                        sums[category.text] ??= {rate: category.rate, cents: 0};
+                        sums[category.text].cents += category.sign * value;
+                    }
+                });
+                const rows = Object.keys(sums).sort((a, b) => sums[b].rate - sums[a].rate || a.localeCompare(b)).map(function(text) {
+                    const sum = sums[text], tax = Math.sign(sum.cents) * Math.round(Math.abs(sum.cents) * sum.rate / (100 + sum.rate));
+                    return $("<div>", {class: "d-flex justify-content-between gap-3 border-top py-1"}).append(
+                        $("<span>", {class: "text-break", text: text}),
+                        $("<span>", {class: "text-nowrap", text: format.format(tax / 100) + " " + ' . $json($gSettingsManager->getString('system_currency')) . '})
+                    );
+                });
+                $("#adm_finance_taxes").empty().append(rows.length > 0 ? rows : $("<div>", {class: "text-body-secondary", text: ' . $json($gL10n->get('PLG_FINANCE_SETTLEMENT_NO_TAX')) . '}));
+            };
+            $("[id^=category_]").on("change", financeShowTaxes);
+            financeShowTaxes();', true);
     }
 
     /**

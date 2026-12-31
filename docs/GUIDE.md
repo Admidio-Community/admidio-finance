@@ -52,6 +52,7 @@ New installations start without optional modules; an update to 0.4.40 preserves 
 - Open items represent amounts due to or from the organization; linked postings establish the outstanding balance. Recurring entries are created as drafts only on a deliberate click.
 - Members of designated roles can submit their own expenses. Another authorized person must approve before reimbursement can be posted. No email is sent.
 - Mark donation categories to enable donation receipts. The German official form from 7 November 2013 is printed and signed manually. Membership fees and in-kind donations are not certified. The original receipt data remains stored even after invalidation.
+- With VAT enabled, the form for confirming a cash settlement shows the rate of each category and the tax contained for each rate. The sub-organization uses separate categories for amounts with different rates, because only sums for each category arrive.
 - VAT is stored at the rate in effect on the entry; future category changes do not affect existing entries. The view reports tax and input tax for months, quarters and years by payment date, and compares turnover with configured small-business limits. The plugin does not determine tax liability or submit VAT returns.
 - DATEV export produces posted entries in batch format (format 700, booking batch 13). The accountant supplies account numbers. Opening balances and receipts are not included. No import into DATEV has yet been validated.
 

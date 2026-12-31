@@ -901,7 +901,7 @@ try {
 
         case 'cash_settlements':
             $isParent = $organizationUse !== OrganizationUse::Cash;
-            $page = (new CashSettlementPresenter($plugin, $childNames))->createList($cashSettlements->getAll(array_keys($childNames)), $isParent ? null : $cashSettlements->getNextPeriod(), $isParent, !$isParent && $organizations->showsDetails((int)$gCurrentOrgId));
+            $page = (new CashSettlementPresenter($plugin, $childNames))->createList($cashSettlements->getAll(array_keys($childNames)), $isParent ? null : $cashSettlements->getNextPeriod(), $isParent, !$isParent && $organizations->showsDetails((int)$gCurrentOrgId), !$isParent && $organizations->usesTax($organizations->getUse((int)$gCurrentOrgId)[1]));
             $gNavigation->addUrl($url(array('mode' => 'cash_settlements')), $page->getHeadline());
             $page->show();
             break;

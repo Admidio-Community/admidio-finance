@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.76-dev.1 (31.12.2026)
+
+- Kassenabrechnungen mit Umsatzsteuer: Das Formular zeigt neben jeder Kategorie den Steuersatz und vor dem Bestätigen die enthaltene Steuer je Satz
+- Nutzt die Hauptorganisation die Umsatzsteuer, erinnert die Seite der Unterorganisation daran, Beträge mit verschiedenen Sätzen in getrennten Kategorien zu buchen. Ohne Umsatzsteuer ändert sich nichts
+
 ## 0.4.75-dev.1 (31.12.2026)
 
 - Unterorganisationen: Die Hauptorganisation kann für jede Unterorganisation mit gemeinsamen Finanzen oder eigenen Barkassen eine Kostenstelle wählen. Sie ist bei neuen Buchungen von dort und bei ihren Kassenabrechnungen schon ausgewählt und lässt sich weiter ändern

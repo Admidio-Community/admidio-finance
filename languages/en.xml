@@ -1328,6 +1328,7 @@
   <string name="PLG_FINANCE_SETTLEMENT_GONE">This settlement does not exist.</string>
   <string name="PLG_FINANCE_SETTLEMENT_NOTHING">There is nothing to settle, or the last settlement is not decided yet.</string>
   <string name="PLG_FINANCE_SETTLEMENT_NO_ACCOUNT">First create a cash box for the sub-organization.</string>
+  <string name="PLG_FINANCE_SETTLEMENT_NO_TAX">The selected categories contain no tax.</string>
   <string name="PLG_FINANCE_SETTLEMENT_ONLY_SUMS">The parent organization only sees sums.</string>
   <string name="PLG_FINANCE_SETTLEMENT_OPEN">Waiting for the parent organization</string>
   <string name="PLG_FINANCE_SETTLEMENT_REASON">What is wrong?</string>
@@ -1337,6 +1338,7 @@
   <string name="PLG_FINANCE_SETTLEMENT_RETURNED_BY">Returned on #VAR1# by #VAR2#</string>
   <string name="PLG_FINANCE_SETTLEMENT_SHOW">Show</string>
   <string name="PLG_FINANCE_SETTLEMENT_SUBMIT">Settle #VAR1# to #VAR2#</string>
+  <string name="PLG_FINANCE_SETTLEMENT_TAX_HINT">The parent organization reports value added tax and only receives sums for each category. Therefore use separate categories for amounts with different tax rates.</string>
   <string name="PLG_FINANCE_SETTLEMENT_WITH_DETAILS">The parent organization also sees single entries and receipts.</string>
   <string name="PLG_FINANCE_SETUP_ACCOUNTS">Bank accounts, cash boxes and reserves with opening balance and rights</string>
   <string name="PLG_FINANCE_SETUP_ASSOCIATIONS">Umbrella associations with their levels and amounts</string>

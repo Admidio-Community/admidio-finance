@@ -300,6 +300,7 @@ Nur nötig, wenn eine Unterorganisation eigene Barkassen führen soll.
 - [ ] 119,00 € auf diese Kategorie buchen. Auswertung → Umsatzsteuer zeigt 19,00 € Steuer und 100,00 € netto.
 - [ ] Den Satz der Kategorie auf 7 ändern. Die alte Buchung zählt weiter mit 19 Prozent.
 - [ ] Die Buchung stornieren. Die Steuer steht wieder auf 0,00 €.
+- [ ] Ab 0.4.76: Eine Kassenabrechnung mit zwei Kategorien bestätigen, denen in der Hauptorganisation verschiedene Steuersätze gehören. Das Formular zeigt die Sätze und vor dem Speichern die Steuer je Satz. Danach nennt Auswertung → Umsatzsteuer dieselben Beträge. In der Unterorganisation steht der Hinweis, Sätze in Kategorien zu trennen.
 - [ ] In den Einstellungen die Grenzen für Kleinunternehmer ansehen und mit der Steuerberatung klären, ob sie für den Verein zählen.
 
 **DATEV**

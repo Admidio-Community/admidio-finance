@@ -1328,6 +1328,7 @@
   <string name="PLG_FINANCE_SETTLEMENT_GONE">Diese Kassenabrechnung gibt es nicht.</string>
   <string name="PLG_FINANCE_SETTLEMENT_NOTHING">Es gibt nichts abzurechnen, oder die letzte Abrechnung ist noch nicht entschieden.</string>
   <string name="PLG_FINANCE_SETTLEMENT_NO_ACCOUNT">Lege zuerst unter „Konten und Kassen“ eine Barkasse für die Unterorganisation an.</string>
+  <string name="PLG_FINANCE_SETTLEMENT_NO_TAX">In den gewählten Kategorien ist keine Steuer enthalten.</string>
   <string name="PLG_FINANCE_SETTLEMENT_ONLY_SUMS">Die Hauptorganisation sieht nur Summen.</string>
   <string name="PLG_FINANCE_SETTLEMENT_OPEN">Wartet auf die Hauptorganisation</string>
   <string name="PLG_FINANCE_SETTLEMENT_REASON">Was stimmt nicht?</string>
@@ -1337,6 +1338,7 @@
   <string name="PLG_FINANCE_SETTLEMENT_RETURNED_BY">Zurückgegeben am #VAR1# von #VAR2#</string>
   <string name="PLG_FINANCE_SETTLEMENT_SHOW">Ansehen</string>
   <string name="PLG_FINANCE_SETTLEMENT_SUBMIT">#VAR1# bis #VAR2# abrechnen</string>
+  <string name="PLG_FINANCE_SETTLEMENT_TAX_HINT">Die Hauptorganisation weist Umsatzsteuer aus und bekommt nur Summen je Kategorie. Buche deshalb Beträge mit verschiedenen Steuersätzen in getrennten Kategorien.</string>
   <string name="PLG_FINANCE_SETTLEMENT_WITH_DETAILS">Die Hauptorganisation sieht auch Einzelbuchungen und Belege.</string>
   <string name="PLG_FINANCE_SETUP_ACCOUNTS">Bankkonten, Barkassen und Rücklagen mit Anfangsbestand und Rechten</string>
   <string name="PLG_FINANCE_SETUP_ASSOCIATIONS">Dachverbände mit ihren Stufen und Beträgen</string>
