@@ -1,6 +1,6 @@
 # Entscheidungen und offene Fragen
 
-Stand 29.12.2026, Version 0.4.65-dev.1.
+Stand 31.12.2026, Version 0.4.76-dev.1.
 
 Keine Freigabe für den Produktivbetrieb.
 
@@ -8,85 +8,82 @@ Keine Freigabe für den Produktivbetrieb.
 
 Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht weiter unten unter „Entschieden“. Die Nummern bleiben gleich, auch wenn ein Punkt erledigt ist. Vorschläge sind Vorschläge und keine Entscheidung.
 
+Gibt es zu einem Punkt ein Issue, steht es dabei. „Kein Issue“ heißt: Der Punkt ist offen, aber noch nicht eingeplant.
+
 ### Am besten zuerst
 
-1. Prüfanleitung durchgehen (T-01), weil Fehler am Anfang am wenigsten Arbeit machen.
-2. DATEV-Datei, Zuwendungsbestätigung und Lastschriftdatei prüfen lassen (X-01 bis X-03), weil andere dafür Zeit brauchen.
-3. Regeln für Beiträge entscheiden (E-01 bis E-08), bevor echte Beiträge berechnet werden.
-4. Probelauf in einer Testkopie (T-02).
+1. Prüfanleitung für das Kassenbuch durchgehen (T-01, [#24](https://github.com/Admidio-Community/admidio-finance/issues/24)), weil Fehler am Anfang am wenigsten Arbeit machen.
+2. DATEV-Datei, Zuwendungsbestätigung und Lastschriftdatei prüfen lassen (X-01 bis X-03, [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) und [#32](https://github.com/Admidio-Community/admidio-finance/issues/32)), weil andere dafür Zeit brauchen.
+3. Probelauf in einer Testkopie (T-02, [#27](https://github.com/Admidio-Community/admidio-finance/issues/27)), bevor echte Beiträge berechnet werden.
 
 ### Zu entscheiden
 
 **Beiträge**
 
+Diese Punkte sind für 1.1.0 oder später vorgesehen ([#14](https://github.com/Admidio-Community/admidio-finance/issues/14)). Eigene Issues gibt es dafür noch nicht.
+
 | Nr. | Frage | So ist es heute | Vorschlag |
 | --- | --- | --- | --- |
-| E-01 | Soll in einer Tarifgruppe automatisch ein Tarif gewinnen, wenn zwei gelten? | Beide werden berechnet und als vorläufig gemeldet. | So lassen. Zwei Tarife sind meist ein Fehler bei den Rollen. |
 | E-02 | Ab wann gilt der Familientarif, wenn die zweite Person erst im Juli dazukommt? | Ab Januar. | Einstellung am Tarif: ab Januar oder ab dem Monat. |
 | E-04 | Braucht ein einzelner Tarif einen Höchstbetrag? | Es gibt nur den Höchstbetrag je Zahler. | Erst bauen, wenn ein Verein es braucht. |
 | E-05 | Welches Datum zählt für eine Abteilung, in die jemand später eintritt? | Das Beitrittsdatum des Vereins. | Am Tarif wählbar: Beitritt zum Verein oder Beginn der Rolle. |
-| E-06 | Was gilt, wenn jemand eine Rolle verlässt und im selben Jahr zurückkommt? | Die Lücke wird mitberechnet, die Vorschau weist darauf hin. | So lassen. |
 | E-07 | Zählen Rollenleiter wie Mitglieder der Rolle? | Ja. | Einstellung am Tarif, falls Leiter nichts zahlen sollen. |
-| E-08 | Wird der Verbandsbeitrag auch beim Austritt gekürzt? | Ja, wenn er beim Verband auf „anteilig“ steht. | Beim eigenen Dachverband nachfragen, dann bestätigen. |
 | E-12 | Soll sich eine Überzahlung mit dem nächsten Jahr verrechnen lassen? | Sie wird nur angezeigt. | Bauen, aber nur nach Bestätigung je Person. |
 
-**Verbände und Mitgliedsantrag**
+**Mitgliedsantrag**
 
 | Nr. | Frage | So ist es heute | Vorschlag |
 | --- | --- | --- | --- |
-| E-09 | Wirken Höchstbetrag, Abrunden und Ermäßigungen auf den Verbandsbeitrag? | Nein. | So lassen, der Verein muss den vollen Betrag weitergeben. |
-| E-10 | Welche Nummern sind im Antrag Pflicht? | Die Mitgliedsnummer des Zahlers ist freiwillig, die Verbandsnummer des Hauptmitglieds Pflicht. | So lassen. |
-| E-11 | Was passiert in der Meldeliste mit Personen ohne Einwilligung? | Sie stehen mit einer Warnung in der Liste. | So lassen. |
-| E-13 | Wann wird die Änderung am Mitgliedsantrag als Pull Request eingereicht? | Sie liegt in einem eigenen Branch und ist noch nicht eingereicht. | Nach T-01. |
+| E-13 | Wann wird die Änderung am Mitgliedsantrag als Pull Request eingereicht? | Sie liegt in einem eigenen Branch und ist noch nicht eingereicht. | Vor 1.0.0 von Finanzen, siehe [#30](https://github.com/Admidio-Community/admidio-finance/issues/30). |
 
 **Kassenbuch und Fristen**
 
 | Nr. | Frage | So ist es heute | Vorschlag |
 | --- | --- | --- | --- |
-| E-15 | Sollen Kassenbuch und Veranstaltungsplanung verbunden werden? | Nein. Eine eigene Barkasse je Veranstaltung geht. | Erst nach dem Probelauf. |
-| E-16 | Wann wird aus 0.4 eine 0.5 oder 1.0? | Nur die dritte Stelle zählt hoch. | Nach einem fehlerfreien Probelauf. |
+| E-15 | Sollen Kassenbuch und Veranstaltungsplanung verbunden werden? | Nein. Eine eigene Barkasse je Veranstaltung geht. | Erst nach dem Probelauf. Kein Issue. |
+| E-16 | Wann wird aus 0.4 eine 0.5 oder 1.0? | Nur die dritte Stelle zählt hoch. Entschieden ist, dass 1.0.0 auf das vollständige und getestete Kassenbuch wartet ([#13](https://github.com/Admidio-Community/admidio-finance/issues/13)). | Zuerst 1.0.0-beta.1 ([#15](https://github.com/Admidio-Community/admidio-finance/issues/15)), dann 1.0.0-rc.1 ([#33](https://github.com/Admidio-Community/admidio-finance/issues/33)) und 1.0.0 ([#34](https://github.com/Admidio-Community/admidio-finance/issues/34)). Es fehlt die Freigabe der Projektleitung. |
 
 ### Zu bauen
 
 | Nr. | Was fehlt | Bemerkung |
 | --- | --- | --- |
-| B-01 | Verschlüsseltes Übergabe-Paket für den Wechsel im Kassenamt | Aus Etappe 7. Das Protokoll zum Ausdrucken gibt es, die Verschlüsselung aus dem Prüfer-Paket lässt sich mitbenutzen. |
-| B-02 | Löschfristen für Buchungen und Belege | Im Plan vorgesehen, aber nicht gebaut. Heute löscht Finanzen keine alten Buchungen. Braucht X-04. |
-| B-03 | Eigene Kostenstelle für eine Unterorganisation bei „Gemeinsam“ | Gebaut mit 0.4.75: Die Hauptorganisation wählt eine Kostenstelle, die dann vorgeschlagen wird. |
-| B-04 | Steuersatz aus der Kassenabrechnung einer Unterorganisation | Die Summen übernehmen den Satz, den die Kategorie der Hauptorganisation hat. Seit 0.4.76 zeigt das Formular Satz und enthaltene Steuer vor dem Bestätigen. |
-| B-05 | „Profildaten kopieren“ aus Mitgliedsbeitrag | Nur wenn ein Verein es nutzt (R-01). |
-| B-06 | Was aus E-01 bis E-12 folgt | Erst nach der Entscheidung. |
+| B-02 | Löschfristen für Buchungen und Belege | Im Plan vorgesehen, aber nicht gebaut. Heute löscht Finanzen keine alten Buchungen. Braucht X-04 ([#31](https://github.com/Admidio-Community/admidio-finance/issues/31)). |
+| B-05 | „Profildaten kopieren“ aus Mitgliedsbeitrag | Nur wenn ein Verein es nutzt (R-01). Kein Issue. |
+| B-06 | Was aus E-01 bis E-12 folgt | Aus E-03 folgte der Tarif am Stichtag ([#17](https://github.com/Admidio-Community/admidio-finance/issues/17), gebaut), aus E-08 ein Satz im Hilfetext ([#10](https://github.com/Admidio-Community/admidio-finance/issues/10)). Der Rest folgt erst nach der Entscheidung über E-02, E-04, E-05, E-07 und E-12. |
+| B-07 | Schnittstelle für das geplante Datenschutz-Plugin | Im [Plan für das Kassenbuch](UEBERNAHMEPLAN-KASSENBUCH.md#14-datenschutz) vorgesehen, mit Fristen. Nicht gebaut. Kein Issue. |
 
 ### Zu testen
 
-| Nr. | Was | Wer |
-| --- | --- | --- |
-| T-01 | [Prüfanleitung](PRUEFUNG.md), noch offen sind die Abschnitte 10 bis 35 | Projektleitung |
-| T-02 | Probelauf in einer Testkopie mit den Tarifen eines echten Vereins, danach mit einem ganzen Vereinsjahr | Projektleitung |
-| T-03 | Eigenes Theme, hell und dunkel | Projektleitung |
-| T-04 | Beleg mit der Handykamera aufnehmen | Projektleitung |
-| T-05 | Kassenbericht, Prüfbericht und Zuwendungsbestätigung auf einem Drucker | Projektleitung |
-| T-06 | Prüfer-Paket mit 7-Zip öffnen | Projektleitung |
-| T-07 | Betrieb auf dem eigenen Server. Bei nginx muss `adm_my_files` von Hand gesperrt werden. | Projektleitung |
-| T-08 | Listen und Einzüge mit 1.000 erfundenen Mitgliedern und 5.000 Buchungen | Entwicklung |
-| T-09 | Mitgliedsantrag im Browser auf MariaDB, mit Bestätigung per E-Mail, als Papierantrag und im Kioskmodus | Entwicklung |
-| T-10 | Seiten zu Verbänden und zur Auswahl im Antrag in der dunklen Ansicht | Entwicklung |
-| T-11 | Alles noch einmal, sobald Admidio 6.1 fertig ist. Geprüft wurde mit der Beta 1. | Entwicklung |
+| Nr. | Was | Wer | Issue |
+| --- | --- | --- | --- |
+| T-01 | [Prüfanleitung](PRUEFUNG.md), noch offen sind die Abschnitte 10 bis 35 | Projektleitung | [#24](https://github.com/Admidio-Community/admidio-finance/issues/24) |
+| T-02 | Probelauf in einer Testkopie mit den Tarifen eines echten Vereins, danach mit einem ganzen Vereinsjahr | Projektleitung | [#27](https://github.com/Admidio-Community/admidio-finance/issues/27) |
+| T-03 | Eigenes Theme, hell und dunkel | Projektleitung | [#25](https://github.com/Admidio-Community/admidio-finance/issues/25) |
+| T-04 | Beleg mit der Handykamera aufnehmen, auch ein Foto mit Aufnahmeort | Projektleitung | [#25](https://github.com/Admidio-Community/admidio-finance/issues/25) |
+| T-05 | Kassenbericht, Prüfbericht und Zuwendungsbestätigung auf einem Drucker | Projektleitung | [#25](https://github.com/Admidio-Community/admidio-finance/issues/25) |
+| T-06 | Prüfer-Paket mit 7-Zip öffnen, die Dateinamen sind neutral. In der Entwicklung ist das mit erfundenen Daten schon geprüft. | Projektleitung | [#25](https://github.com/Admidio-Community/admidio-finance/issues/25) |
+| T-07 | Betrieb auf dem eigenen Server. Bei nginx muss `adm_my_files` von Hand gesperrt werden. | Projektleitung | [#25](https://github.com/Admidio-Community/admidio-finance/issues/25) |
+| T-08 | Listen und Einzüge mit 1.000 erfundenen Mitgliedern und 5.000 Buchungen | Entwicklung | [#26](https://github.com/Admidio-Community/admidio-finance/issues/26) |
+| T-09 | Mitgliedsantrag im Browser auf MariaDB, mit Bestätigung per E-Mail, als Papierantrag und im Kioskmodus | Entwicklung | [#23](https://github.com/Admidio-Community/admidio-finance/issues/23) |
+| T-10 | Seiten zu Verbänden und zur Auswahl im Antrag in der dunklen Ansicht | Entwicklung | [#23](https://github.com/Admidio-Community/admidio-finance/issues/23) |
+| T-11 | Alles noch einmal, sobald Admidio 6.1 fertig ist. Geprüft wurde mit der Beta 1. | Entwicklung | – |
+
+Dazu kommen Aufgaben ohne eigene Nummer: Testplan für den Umstieg an den Assistenten anpassen und durchführen ([#23](https://github.com/Admidio-Community/admidio-finance/issues/23)), Sicherheitsprüfung über alle Bereiche ([#28](https://github.com/Admidio-Community/admidio-finance/issues/28)) und eine Warnung, wenn `adm_my_files` aus dem Netz erreichbar ist ([#16](https://github.com/Admidio-Community/admidio-finance/issues/16)).
 
 ### Von außen zu klären
 
-| Nr. | Was | Bei wem |
-| --- | --- | --- |
-| X-01 | DATEV-Datei probeweise einlesen. Bisher hat das niemand gemacht. | Steuerbüro |
-| X-02 | Zuwendungsbestätigung ansehen lassen | Finanzamt oder Steuerberatung |
-| X-03 | Lastschriftdatei mit einer Testdatei prüfen. Gegen das offizielle Schema der Deutschen Kreditwirtschaft (GBIC_5) ist sie seit dem 31.12.2026 ohne Abweichung geprüft, siehe [Tests](TESTING.md#sepa-schema). | Bank |
-| X-04 | Welche Aufbewahrungsfristen gelten für Beiträge, Buchungen und Belege? Vorgabe für Beiträge sind 10 Jahre. | Steuerberatung |
-| X-05 | Ist der Verein umsatzsteuerpflichtig oder Kleinunternehmer, und welcher Kontenrahmen gilt? | Steuerberatung |
-| X-06 | Ist der Beitrag für den Dachverband ein durchlaufender Posten? | Steuerberatung |
-| X-07 | Reicht es, Buchungen erst beim Monatsabschluss festzuschreiben? | Steuerberatung |
-| X-08 | Reicht bei Veranstaltungen die gezählte Tageseinnahme, und ab wann ist eine technische Sicherheitseinrichtung nötig? | Steuerberatung |
-| X-09 | Die echten Beträge für den Probelauf (T-02) | Vorstand |
-| X-10 | Wie andere Vereine und Verbände ihre Beiträge staffeln | andere Vereine |
+| Nr. | Was | Bei wem | Issue |
+| --- | --- | --- | --- |
+| X-01 | DATEV-Datei probeweise einlesen. Bisher hat das niemand gemacht. | Steuerbüro | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-02 | Zuwendungsbestätigung ansehen lassen | Finanzamt oder Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-03 | Lastschriftdatei mit einer Testdatei prüfen. Gegen das offizielle Schema der Deutschen Kreditwirtschaft (GBIC_5) ist sie seit dem 31.12.2026 ohne Abweichung geprüft, siehe [Tests](TESTING.md#sepa-schema). | Bank | [#32](https://github.com/Admidio-Community/admidio-finance/issues/32) |
+| X-04 | Welche Aufbewahrungsfristen gelten für Beiträge, Buchungen und Belege? Vorgabe für Beiträge sind 10 Jahre. | Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-05 | Ist der Verein umsatzsteuerpflichtig oder Kleinunternehmer, und welcher Kontenrahmen gilt? | Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-06 | Ist der Beitrag für den Dachverband ein durchlaufender Posten? | Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-07 | Reicht es, Buchungen erst beim Monatsabschluss festzuschreiben? | Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-08 | Reicht bei Veranstaltungen die gezählte Tageseinnahme, und ab wann ist eine technische Sicherheitseinrichtung nötig? | Steuerberatung | [#31](https://github.com/Admidio-Community/admidio-finance/issues/31) |
+| X-09 | Die echten Beträge für den Probelauf (T-02) | Vorstand | [#27](https://github.com/Admidio-Community/admidio-finance/issues/27) |
+| X-10 | Wie andere Vereine und Verbände ihre Beiträge staffeln | andere Vereine | – |
 
 ### Mit dem Maintainer von Mitgliedsbeitrag zu klären
 
@@ -95,8 +92,8 @@ Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht 
 | R-01 | Wird „Profildaten kopieren“ noch genutzt? |
 | R-02 | Welcher Name soll in der Zeile „Übernommen aus Mitgliedsbeitrag von …“ stehen? |
 | R-03 | Wie Familienrollen in der Praxis aussehen, nur als Zahlen und ohne Namen: Anzahl, davon mit genau einem Leiter, ohne Leiter und ohne IBAN |
-| R-04 | Finanzen muss in Mitgliedsbeitrag auf die Liste `DEPENDENT_PLUGINS`. Bis dahin darf man Mitgliedsbeitrag nur deaktivieren und nicht entfernen, sonst löscht es IBANs und Mandate. |
-| R-05 | Wie heißen Plugin, Tabellen und Einstellungen, wenn Finanzen zu Mitgliedsbeitrag wird? Vorläufig bleibt der Name „Mitgliedsbeitrag“. |
+| R-04 | Mitgliedsbeitrag soll beim Entfernen alle Daten behalten, solange Finanzen installiert ist. Die Änderung ist seit dem 30.12.2026 [eingereicht](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217) und am 31.12.2026 noch offen. Bis sie veröffentlicht ist, darf man Version 7 nur deaktivieren und nicht entfernen, sonst löscht sie IBANs und Mandate. Danach wird der Assistent angepasst ([#29](https://github.com/Admidio-Community/admidio-finance/issues/29)). |
+| R-05 | Wie heißen Plugin, Tabellen und Einstellungen, wenn Finanzen zu Mitgliedsbeitrag wird? Vorläufig bleibt der Name „Mitgliedsbeitrag“. Für Finanzen selbst sind Name und ID seit dem 30.12.2026 entschieden ([#12](https://github.com/Admidio-Community/admidio-finance/issues/12)). |
 | R-06 | Zeitplan für Durchsicht und Übertragung |
 
 ### Bewusste Grenzen
@@ -117,7 +114,9 @@ Das ist so gewollt oder vorerst so vereinbart. Es steht hier, damit es bei der W
 
 ## Entschieden
 
-Alle Punkte dieser Tabelle wurden am 28.12.2026 entschieden. Das ist keine Freigabe für den Produktivbetrieb.
+Das ist keine Freigabe für den Produktivbetrieb.
+
+### Grundregeln (28.12.2026)
 
 | Nr. | Frage | Entscheidung | Umsetzung |
 | --- | --- | --- | --- |
@@ -140,6 +139,50 @@ Alle Punkte dieser Tabelle wurden am 28.12.2026 entschieden. Das ist keine Freig
 - E-03: Wechselt jemand im Jahr zwischen Rollen mit Jahrestarifen derselben Tarifgruppe, wird nur der Tarif berechnet, der am Stichtag gilt. Seit 0.4.71-dev.1 gebaut.
 - Der Stichtag ist eine eigene Einstellung und hängt nicht am Stichtag für das Alter: Jahresanfang (die erste Rolle des Jahres, auch bei Eintritt im Jahr, Voreinstellung) oder Jahresende (die Rolle am 31. Dezember, bei Austritt die letzte).
 - Rollen, die jemand gleichzeitig hat, sind kein Wechsel. Dafür gilt weiter E-01: Alle werden berechnet und gemeldet.
+
+### Beitragsregeln, Verbände und Übergabe (30. und 31.12.2026)
+
+Entschieden in [#14](https://github.com/Admidio-Community/admidio-finance/issues/14), B-01 in [#9](https://github.com/Admidio-Community/admidio-finance/issues/9).
+
+| Nr. | Frage | Entscheidung |
+| --- | --- | --- |
+| E-01 | Zwei Tarife gelten in einer Tarifgruppe | Bleibt so: Beide werden berechnet und als vorläufig gemeldet. |
+| E-03 | Wechsel zwischen Rollen mit Jahrestarifen | Nur der Tarif am Stichtag zählt, siehe oben. |
+| E-06 | Jemand verlässt eine Rolle und kommt im selben Jahr zurück | Bleibt so: Die Lücke wird mitberechnet, die Vorschau weist darauf hin. |
+| E-08 | Verbandsbeitrag beim Austritt | Jeder Verein stellt je Verband ein, ob der Beitrag anteilig ist. Die Einstellung gilt für Eintritt und Austritt zusammen. Voreingestellt ist der volle Jahresbeitrag. |
+| E-09 | Höchstbetrag, Abrunden und Ermäßigungen beim Verbandsbeitrag | Bleibt so: Sie wirken nicht, der Verein muss den vollen Betrag weitergeben. |
+| E-10 | Pflichtnummern im Antrag | Bleibt so: Die Mitgliedsnummer des Zahlers ist freiwillig, die Verbandsnummer des Hauptmitglieds Pflicht. |
+| E-11 | Personen ohne Einwilligung in der Meldeliste | Bleibt so: Sie stehen mit einer Warnung in der Liste. Die Einwilligung kann bei bestehenden Mitgliedern, Registrierungen oder Importen fehlen. |
+| B-01 | Verschlüsseltes Übergabe-Paket für den Wechsel im Kassenamt | Entfällt. Der Wechsel ist ein Rollenwechsel in Admidio, alle Daten bleiben in Finanzen. Als Nachweis bleibt das Protokoll zum Ausdrucken. |
+
+### Name und Umfang von 1.0.0 (30.12.2026)
+
+- Der Name „Finanzen“/„Finance“ und die Plugin-ID `finance` bleiben ([#12](https://github.com/Admidio-Community/admidio-finance/issues/12)).
+- 1.0.0 wartet, bis das Kassenbuch vollständig und getestet ist ([#13](https://github.com/Admidio-Community/admidio-finance/issues/13)).
+
+### Umstieg von Mitgliedsbeitrag (30.12.2026)
+
+Umgesetzt mit [PR 5](https://github.com/Admidio-Community/admidio-finance/pull/5), Einzelheiten in der [Anleitung zum Umstieg](UMSTIEG-MITGLIEDSBEITRAG.md).
+
+- Den Umstieg gibt es in der ganzen Reihe 1.x.
+- Der Einzug in Finanzen ist gesperrt, bis umgeschaltet und Mitgliedsbeitrag deaktiviert ist.
+- Der Assistent empfiehlt, Version 7 nur zu deaktivieren, bis das Entfernen sicher ist (R-04).
+
+### Seit 0.4.65-dev.1 gebaut
+
+„Automatisch getestet“ heißt: Unit- und Integrationstests auf MariaDB und PostgreSQL mit Admidio 6.0.0 Beta 3 und einem Entwicklungsstand von 6.1. Das ersetzt keinen Test im Verein.
+
+| Was | Gebaut | Getestet | Noch offen |
+| --- | --- | --- | --- |
+| Metadaten aus Belegfotos entfernen ([#18](https://github.com/Admidio-Community/admidio-finance/issues/18)) | 0.4.68-dev.1 | Automatisch | Foto vom Handy (T-04) |
+| Neutrale Dateinamen im Prüfer-Paket ([#19](https://github.com/Admidio-Community/admidio-finance/issues/19)) | 0.4.69-dev.1 | Automatisch, dazu ein Paket mit 7-Zip | T-06 |
+| Tarif am Stichtag nach einem Rollenwechsel, E-03 ([#17](https://github.com/Admidio-Community/admidio-finance/issues/17)) | 0.4.71-dev.1 | Automatisch und mit einer erfundenen Person | Echte Tarife (T-02) |
+| Mitgliedsnummer bei Aufnahme ohne Tarif ([#6](https://github.com/Admidio-Community/admidio-finance/issues/6)) | 0.4.72-dev.1 | Automatisch | Aufnahme im Browser (T-09) |
+| Mitgliedsnummer bei angenommener Registrierung ([#7](https://github.com/Admidio-Community/admidio-finance/issues/7)) | 0.4.73-dev.1 | Automatisch und mit Registrierungen in Testinstallationen | E-Mail bei der Annahme, Ansicht auf dem Handy |
+| Abgeschlossenen Monat wieder öffnen ([#22](https://github.com/Admidio-Community/admidio-finance/issues/22)) | 0.4.74-dev.1 | Automatisch und im Browser mit erfundenen Daten | T-01 |
+| B-03: Kostenstelle je Unterorganisation ([#20](https://github.com/Admidio-Community/admidio-finance/issues/20)) | 0.4.75-dev.1 | Automatisch und im Browser mit erfundenen Daten | T-01 |
+| B-04: Steuersatz in der Kassenabrechnung einer Unterorganisation, es gilt der Satz der Kategorie der Hauptorganisation ([#21](https://github.com/Admidio-Community/admidio-finance/issues/21)) | 0.4.76-dev.1 | Automatisch und im Browser mit erfundenen Daten | T-01 |
+| Lastschriftdatei gegen das offizielle Schema ([#11](https://github.com/Admidio-Community/admidio-finance/issues/11)) | Nur Tests, keine Änderung am Plugin | Ohne Abweichung | Prüfung durch eine Bank (X-03) |
 
 ### Jahresabschluss und Aufbewahrung (28.12.2026)
 
@@ -183,7 +226,7 @@ Geprüft am 28.12.2026, nur am Quellcode, nicht im Betrieb. Admidio 6.1.0 Beta 1
 
 ## Verbände und Auswahl im Mitgliedsantrag
 
-Begonnen am 29.12.2026, Korrekturen sind möglich. Was davon noch zu bestätigen ist, steht oben unter E-08 bis E-11.
+Begonnen am 29.12.2026. E-08 bis E-11 sind entschieden, siehe [oben](#beitragsregeln-verbände-und-übergabe-30-und-31122026).
 
 - Der Verbandsbeitrag kann anteilig sein. Seit 0.4.33 ist das je Verband einstellbar.
 - Austritte aus dem Verband und Änderungen sind auch zu melden. Seit 0.4.39 nennt die Meldeliste je Person die Art der Meldung.
