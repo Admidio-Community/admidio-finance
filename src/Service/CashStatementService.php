@@ -312,12 +312,13 @@ final class CashStatementService
      * Remove a statement that was read by mistake. The entries stay.
      * @param string $uuid UUID of the statement.
      * @return void
-     * @throws Exception if it belongs to a closed month
+     * @throws Exception if it belongs to a month that is closed or was closed before
      */
     public function delete(string $uuid): void
     {
         $this->entries->begin();
-        if ($this->getStatement($uuid)->begin <= $this->entries->getClosedUntil()) {
+        // a month that was opened again only accepts additional entries
+        if ($this->getStatement($uuid)->begin <= $this->entries->getOnceClosedUntil()) {
             throw new Exception('PLG_FINANCE_BOOKING_CLOSED');
         }
         // the movements disappear with it

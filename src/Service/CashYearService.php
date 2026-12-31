@@ -40,6 +40,17 @@ final class CashYearService
     }
 
     /**
+     * @param Database $db The database.
+     * @param int $organizationId ID of the organization.
+     * @return array<int,int> Returns the calendar years in which the closed financial years begin.
+     * @throws Exception
+     */
+    public static function getClosedYears(Database $db, int $organizationId): array
+    {
+        return array_map('intval', $db->queryPrepared('SELECT DISTINCT fcg_year FROM ' . CashEntryService::TABLE_LOG . ' WHERE fcg_org_id = ? AND fcg_action = ?', array($organizationId, self::CLOSED))->fetchAll(\PDO::FETCH_COLUMN));
+    }
+
+    /**
      * Read how a year was closed.
      * @param int $year The calendar year in which it begins.
      * @return array{accounts:array<string,array{name:string,begin:int,end:int}>,auditors:string,hash:string,user:string,time:string}|null

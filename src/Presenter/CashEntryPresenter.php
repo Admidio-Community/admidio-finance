@@ -33,6 +33,7 @@ use AdmidioPlugin\Finance\Service\CashEntryService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
 use AdmidioPlugin\Finance\Service\CashPackageService;
 use AdmidioPlugin\Finance\Service\CashReceiptService;
+use AdmidioPlugin\Finance\Service\CashReopenService;
 use AdmidioPlugin\Finance\Service\CashYearService;
 use DateTimeImmutable;
 use Ramsey\Uuid\Uuid;
@@ -480,10 +481,11 @@ final class CashEntryPresenter
      * @param FinancialYear $year The financial year to check.
      * @param CashYearService $years Closes years.
      * @param bool $isAudited True if the audit of the year is completed.
+     * @param CashReopenService $reopening Opens closed months again.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function createMonths(FinancialYear $year, CashYearService $years, bool $isAudited): PagePresenter
+    public function createMonths(FinancialYear $year, CashYearService $years, bool $isAudited, CashReopenService $reopening): PagePresenter
     {
         global $gL10n, $gCurrentSession;
 
@@ -497,6 +499,18 @@ final class CashEntryPresenter
         $page->assignSmartyVariable('closed', $closed === '' ? '' : PaymentPresenter::formatDate($closed));
         $page->assignSmartyVariable('months', array_slice(FinancialYear::getMonthsBetween($first, $lastMonth), 0, self::MAXIMUM_MONTHS, true));
         $page->assignSmartyVariable('urlClose', $this->url('cash_months_close'));
+        $lock = $reopening->getLock();
+        // the first day of a closed month that nothing depends on, the latest month is offered first
+        $openable = max($days === array() ? DATE_NOW : min($days), $lock['end'] === '' ? '' : (new DateTimeImmutable($lock['end']))->modify('+1 day')->format('Y-m-d'));
+        $page->assignSmartyVariable('isAdministrator', $reopening->isAdministrator);
+        $page->assignSmartyVariable('closedMonths', array_slice(array_reverse(FinancialYear::getMonthsBetween($openable, $closed), true), 0, self::MAXIMUM_MONTHS, true));
+        $page->assignSmartyVariable('lock', $lock['reason'] === '' ? '' : $gL10n->get('PLG_FINANCE_REOPEN_LOCKED', array(PaymentPresenter::formatDate($lock['end']))) . ' ' . $gL10n->get($lock['reason']));
+        $page->assignSmartyVariable('reasonLength', CashEntryService::REASON_LENGTH);
+        $page->assignSmartyVariable('urlReopen', $this->url('cash_months_reopen'));
+        $page->assignSmartyVariable('reopenings', array_map(static fn (array $event): array => array(
+            'text' => $gL10n->get('PLG_FINANCE_REOPEN_LOG', array(PaymentPresenter::formatDate($event['from']), self::formatTime($event['time']), $event['user'])),
+            'reason' => $event['reason']
+        ), $reopening->getHistory()));
         $page->assignSmartyVariable('csrfToken', $gCurrentSession->getCsrfToken());
         $page->assignSmartyVariable('year', $year->year);
         $page->assignSmartyVariable('yearName', $year->getName());

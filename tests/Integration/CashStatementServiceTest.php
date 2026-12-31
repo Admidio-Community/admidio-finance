@@ -23,7 +23,9 @@ use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashEntryService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
 use AdmidioPlugin\Finance\Service\CashReceiptService;
+use AdmidioPlugin\Finance\Service\CashReopenService;
 use AdmidioPlugin\Finance\Service\CashRuleService;
+use AdmidioPlugin\Finance\Service\CashSettlementService;
 use AdmidioPlugin\Finance\Service\CashStatementService;
 
 require_once dirname(__DIR__) . '/autoload.php';
@@ -181,6 +183,21 @@ final class CashStatementServiceTest extends AdministratorTestCase
         $this->statements->delete($statement->uuid);
         $this->assertSame(array(), $this->statements->getOpen());
         $this->assertCount(3, $this->entries->getEntries($this->year . '-01-01', DATE_NOW));
+    }
+
+    public function testStatementOfAMonthThatWasOpenedAgainStays(): void
+    {
+        $this->import(array(array('02-01', 'Hall', 'Rent', '-20,00', '80,00')));
+        [$statement] = $this->statements->getStatements();
+        $this->entries->close($this->year . '-02');
+        $this->refuse('This month is closed', fn () => $this->statements->delete($statement->uuid));
+        $orgId = (int)$GLOBALS['gCurrentOrgId'];
+        (new CashReopenService($this->getDatabase(), $orgId, $this->entries, new CashSettlementService($this->getDatabase(), $this->accounts, $this->labels, $this->entries, true), 1, true))->open($this->year . '-02', 'Forgotten');
+        $this->refuse('This month is closed', fn () => $this->statements->delete($statement->uuid));
+
+        // what was forgotten can be booked from it
+        [$movement] = $this->statements->getOpen();
+        $this->assertSame($this->year . '-02-01', $this->entries->get($this->statements->book($movement->uuid, $this->values($movement)))->date);
     }
 
     public function testMatch(): void

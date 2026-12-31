@@ -2,6 +2,13 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.74-dev.1 (2026-12-31)
+
+- Cash book: administrators can open a closed month again to add a forgotten entry on its own day. A reason is required and recorded. All closed months after it are opened as well
+- Final entries stay final, only new entries can be added. They become final at the latest when the month is closed again. A wrong entry still has to be cancelled
+- A month stays closed if its financial year is closed, was released for the audit or is audited, or if it belongs to a settlement that is confirmed or not decided yet
+- A bank statement of a month that was closed before cannot be deleted, also after the month was opened again
+
 ## 0.4.73-dev.1 (2026-12-31)
 
 - New preference “Assign a member number to accepted registrations”, off by default. If it is on, whoever has a role with member number when the registration is accepted gets the next number. Roles that are only chosen in the dialog afterwards do not trigger a number

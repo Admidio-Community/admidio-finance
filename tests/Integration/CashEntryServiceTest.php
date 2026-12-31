@@ -33,6 +33,8 @@ use AdmidioPlugin\Finance\Service\CashPackageService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
 use AdmidioPlugin\Finance\Service\CashNumberService;
 use AdmidioPlugin\Finance\Service\CashReceiptService;
+use AdmidioPlugin\Finance\Service\CashReopenService;
+use AdmidioPlugin\Finance\Service\CashSettlementService;
 use AdmidioPlugin\Finance\Service\CashYearService;
 use AdmidioPlugin\Finance\Service\MailService;
 use AdmidioPlugin\Finance\Service\MemberService;
@@ -243,6 +245,88 @@ final class CashEntryServiceTest extends AdministratorTestCase
         $this->assertRefused('SYS_FIELD_INVALID_INPUT', fn () => $service->close(substr(DATE_NOW, 0, 7)));
         // the copy of an entry in a closed month belongs to the first open day
         $this->assertSame(($this->year - 1) . '-06-01', $service->get($service->cancel($entry->uuid, 'Wrong', true))->date);
+    }
+
+    private function createReopening(CashEntryService $entries, bool $isAdministrator = true): CashReopenService
+    {
+        $db = $this->getDatabase();
+
+        return new CashReopenService($db, (int)$GLOBALS['gCurrentOrgId'], $entries, new CashSettlementService($db, $this->accounts, $this->labels, $entries, true), 1, $isAdministrator);
+    }
+
+    public function testAMonthIsOpenedForAdditionalEntries(): void
+    {
+        foreach (array($this->year - 2 => false, $this->year - 1 => true) as $year => $isFinalAtOnce) {
+            $service = $this->createService($isFinalAtOnce);
+            $reopening = $this->createReopening($service);
+            $may = $this->book(array('date' => $year . '-05-10'), $service);
+            $june = $this->book(array('date' => $year . '-06-10'), $service);
+            $service->close($year . '-06');
+            $hashes = array($service->get($may->uuid)->hash, $service->get($june->uuid)->hash);
+
+            // only administrators, only with a reason and only what is closed
+            $this->assertRefused('SYS_NO_RIGHTS', fn () => $this->createReopening($service, false)->open($year . '-05', 'Forgotten'));
+            $this->assertRefused('SYS_FIELD_EMPTY', fn () => $reopening->open($year . '-05', ' <b></b> '));
+            $this->assertRefused('SYS_FIELD_INVALID_INPUT', fn () => $reopening->open($year . '-07', 'Forgotten'));
+            $this->assertRefused('SYS_FIELD_INVALID_INPUT', fn () => $reopening->open('x', 'Forgotten'));
+            $this->assertSame($year . '-06-30', $service->getClosedUntil());
+
+            $reopening->open($year . '-05', 'Forgotten');
+            $this->assertSame(array($year . '-04-30', $year . '-05-01', $year . '-06-30'), array($service->getClosedUntil(), $service->getFirstOpenDay(), $service->getOnceClosedUntil()));
+            $this->assertRefused('SYS_FIELD_INVALID_INPUT', fn () => $reopening->open($year . '-05', 'Forgotten'));
+            $event = $reopening->getHistory()[0];
+            $this->assertSame(array($year . '-05-01', 'Forgotten', 'Tina Test'), array($event['from'], $event['reason'], $event['user']));
+
+            // what was final stays final
+            $this->assertRefused('PLG_FINANCE_BOOKING_FINAL', fn () => $this->draft(array('amount' => '1'), $may->uuid, $service));
+            $draft = $this->draft(array('date' => $year . '-04-30'), '', $service);
+            $this->assertRefused('PLG_FINANCE_BOOKING_CLOSED', fn () => $service->book($draft));
+            $service->discard($draft);
+            $added = $this->book(array('date' => $year . '-05-20'), $service);
+            $this->assertSame(array(3, $isFinalAtOnce), array($added->number, $added->isFinal()));
+            $service->cancel($june->uuid, 'Wrong', false);
+            $this->assertSame(DATE_NOW, $service->get($service->get($june->uuid)->cancelledBy)->date);
+
+            $service->close($year . '-06');
+            $this->assertSame($year . '-06-30', $service->getClosedUntil());
+            $this->assertTrue($service->get($added->uuid)->isFinal());
+            $draft = $this->draft(array('date' => $year . '-05-20'), '', $service);
+            $this->assertRefused('PLG_FINANCE_BOOKING_CLOSED', fn () => $service->book($draft));
+            $service->discard($draft);
+            $this->assertSame($hashes, array($service->get($may->uuid)->hash, $service->get($june->uuid)->hash));
+            $this->assertSame(array('count' => 3, 'problems' => array()), array_diff_key($service->check($year), array('hash' => '')));
+        }
+    }
+
+    public function testAnAuditedOrClosedYearIsNotOpened(): void
+    {
+        $db = $this->getDatabase();
+        $year = new FinancialYear($this->year - 1, 1);
+        $this->book();
+        $years = new CashYearService($db, $this->accounts, $this->labels, $this->entries, true);
+        $audits = new CashAuditService($db, (int)$GLOBALS['gCurrentOrgId'], $this->entries, $years, true, true);
+        $reopening = $this->createReopening($this->entries);
+        $this->entries->close($year->year . '-12');
+        $this->assertSame(array('end' => '', 'reason' => ''), $reopening->getLock());
+
+        $audits->release($year);
+        $this->assertRefused('PLG_FINANCE_REOPEN_AUDIT', fn () => $reopening->open($year->year . '-12', 'Forgotten'));
+        // the balances of the audited year depend on the years before
+        $this->assertRefused('PLG_FINANCE_REOPEN_AUDIT', fn () => $reopening->open(($year->year - 1) . '-12', 'Forgotten'));
+        $audits->complete($year->year, array('auditors' => 'A, B', 'sample' => '1'));
+        $this->assertRefused('PLG_FINANCE_REOPEN_AUDIT', fn () => $reopening->open($year->year . '-12', 'Forgotten'));
+
+        // without the release it is possible again, and then the year can not be released before it is closed
+        $audits->reopen($year->year);
+        $audits->withdraw($year->year);
+        $reopening->open($year->year . '-12', 'Forgotten');
+        $this->assertRefused('PLG_FINANCE_AUDIT_NOT_CLOSED', fn () => $audits->release($year));
+        $this->entries->close($year->year . '-12');
+
+        $years->close($year, null, true);
+        $this->assertSame(array('end' => $year->getEnd(), 'reason' => 'PLG_FINANCE_CASH_YEAR_IS_CLOSED'), $reopening->getLock());
+        $this->assertRefused('PLG_FINANCE_CASH_YEAR_IS_CLOSED', fn () => $reopening->open($year->year . '-12', 'Forgotten'));
+        $this->assertSame(array(), $years->getDifferences($year));
     }
 
     public function testAudit(): void
