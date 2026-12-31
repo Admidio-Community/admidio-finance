@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 {if $message !== ''}
     <div class="alert alert-success d-flex gap-2" role="status">
         <i class="bi bi-check-circle-fill flex-shrink-0" aria-hidden="true"></i>
@@ -131,3 +132,4 @@
         </div>
     </section>
 {/if}
+{include 'finance.wizard.nav.tpl'}

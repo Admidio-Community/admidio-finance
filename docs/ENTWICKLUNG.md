@@ -31,8 +31,8 @@ Alle vier wiederverwendbaren Aufrufe verwenden die versionsgebundene zentrale Wo
 
 Der Umstieg von Mitgliedsbeitrag gehört zur Reihe 1.x. In 2.0 kann er weg:
 
-1. Löschen: `src/Migration/`, `src/Service/` mit `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, `src/Presenter/` mit `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, die Templates `finance.migration*.tpl`, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` und die zugehörigen Tests.
-2. `modules/index.php`: die Modi `migration*`, `families*`, `compare*`, `paid*`, die Sperre mit `ProgressService` und `$isLocked`, `urlMigration` auf der Startseite.
+1. Löschen: `src/Migration/`, `src/Service/` mit `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, `src/Presenter/` mit `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, die Templates `finance.migration*.tpl`, `finance.wizard*.tpl` samt ihren Includes, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` und die zugehörigen Tests.
+2. `modules/index.php`: die Modi `migration*`, `families*`, `compare*`, `paid*`, die Sperre mit `ProgressService` und `$isLocked`, `$wizard` und `urlMigration` auf der Startseite.
 3. `src/Extension.php`: Hinweise in `addRemovalWarning()` und die Sperre in `createAcceptanceService()`.
 4. `$isLocked` in `CollectionPresenter` und den drei Templates `finance.collection*.tpl`, `$withMembershipFee` in `AdmissionPresenter` und `MemberNumberPresenter`, Eintrag `migration` in `Menu`, Hinweis in `finance.overview.tpl`.
 5. Texte: `PLG_FINANCE_WIZARD_*`, `PLG_FINANCE_MIGRATION*` und alles, was `ManifestTest` danach als unbenutzt meldet.

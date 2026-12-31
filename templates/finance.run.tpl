@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 <div class="alert alert-info d-flex gap-2" role="note">
     <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
     <div>{$l10n->get('PLG_FINANCE_RUN_NOTE')}</div>
@@ -72,3 +73,4 @@
         <p>{$l10n->get('PLG_FINANCE_NO_FEES')}</p>
     {/foreach}
 {/if}
+{include 'finance.wizard.nav.tpl'}

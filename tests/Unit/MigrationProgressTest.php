@@ -15,6 +15,7 @@ use AdmidioPlugin\Finance\Migration\MembershipFee;
 use AdmidioPlugin\Finance\Migration\OldPlugin;
 use AdmidioPlugin\Finance\Migration\Progress;
 use AdmidioPlugin\Finance\Migration\SettingsTransfer;
+use AdmidioPlugin\Finance\Migration\WizardNavigation;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__) . '/autoload.php';
@@ -42,6 +43,34 @@ final class MigrationProgressTest extends TestCase
             $this->assertTrue($state()->isDone($step));
         }
         $this->assertNull($state()->getCurrent());
+    }
+
+    public function testPagesFollowEachOther(): void
+    {
+        $follow = static function (string $mode, bool $withPayments): array {
+            $modes = array();
+            while ($mode !== WizardNavigation::OVERVIEW) {
+                $modes[] = $mode;
+                $mode = WizardNavigation::getPlace($mode, $withPayments)['next'];
+            }
+
+            return $modes;
+        };
+        $this->assertSame(array('families', 'migration_tariffs'), $follow('families', true));
+        $this->assertSame(array('preview', 'run', 'fees', 'paid'), $follow('preview', true));
+        $this->assertSame(array('preview', 'run', 'fees'), $follow('preview', false));
+        $this->assertNull(WizardNavigation::getPlace(WizardNavigation::OVERVIEW, true));
+        $this->assertNull(WizardNavigation::getPlace('collections', true));
+
+        // "back" is the way in the other direction, and nothing is deleted with "next"
+        foreach (array('families', 'migration_tariffs', 'compare', 'preview', 'run', 'fees', 'paid', 'migration_role', 'migration_finish') as $mode) {
+            $place = WizardNavigation::getPlace($mode, true);
+            $this->assertContains($place['step'], Progress::STEPS);
+            if ($place['back'] !== WizardNavigation::OVERVIEW && $mode !== 'migration_role') {
+                $this->assertSame($mode, WizardNavigation::getPlace($place['back'], true)['next']);
+            }
+        }
+        $this->assertSame('', WizardNavigation::getPlace('migration_finish', true)['next']);
     }
 
     public function testStepsWithoutContentAreDone(): void

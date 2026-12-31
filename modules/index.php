@@ -134,6 +134,7 @@ use AdmidioPlugin\Finance\Mail\MailKind;
 use AdmidioPlugin\Finance\Migration\Assistant;
 use AdmidioPlugin\Finance\Migration\AssistantController;
 use AdmidioPlugin\Finance\Migration\ProgressService;
+use AdmidioPlugin\Finance\Migration\WizardNavigation;
 use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\OrganizationContext;
 use AdmidioPlugin\Finance\OrganizationUse;
@@ -332,6 +333,8 @@ try {
         throw new Exception('PLG_FINANCE_CASH_FEES_NOT_READY');
     }
     $paymentPages = new PaymentPresenter($plugin, $billing, $payments, $years, $members, $cashFees);
+    $assistant = new Assistant($gDb, $gCurrentOrgId, $settings, $migration, $service, $families, $comparison, $billing, $paid);
+    $wizard = new WizardNavigation($plugin, $assistant, $migration, $settings);
     $url = static fn (array $parameters): string => SecurityUtils::encodeUrl($plugin->getUrl('index.php'), $parameters);
 
     $postText = static fn (string $name): string => is_string($_POST[$name] ?? null) ? $_POST[$name] : '';
@@ -418,12 +421,14 @@ try {
 
         case 'preview':
             $page = (new PreviewPresenter($plugin, $fees, $members, $sources))->create($getYear);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             $gNavigation->addUrl(CURRENT_URL, $page->getHeadline());
             $page->show();
             break;
 
         case 'run':
             $page = $billingPages->createRun($getYear);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             $gNavigation->addUrl($url(array('mode' => 'run', 'year' => $getYear)), $page->getHeadline());
             $page->show();
             break;
@@ -441,6 +446,7 @@ try {
             $getPaid = admFuncVariableIsValid($_GET, 'paid', 'int');
             $expired = $gCurrentUser->isAdministrator() ? count($retention->getExpired()) : 0;
             $page = $billingPages->createList($getYear, $getSaved, $getStatus, $getPaid, $expired);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             // without the message, so that "back" does not repeat it
             $gNavigation->addUrl($url(array('mode' => 'fees', 'year' => $getYear)), $page->getHeadline());
             $page->show();
@@ -1493,7 +1499,6 @@ try {
         case 'migration_role_save':
         case 'migration_finish':
         case 'migration_finish_save':
-            $assistant = new Assistant($gDb, $gCurrentOrgId, $settings, $migration, $service, $families, $comparison, $billing, $paid);
             $controller = new AssistantController($gDb, $gCurrentOrgId, $plugin, $settings, $assistant, $migration, $service, $families, $members);
             if (str_ends_with($getMode, '_save')) {
                 admRedirect($url($controller->save($getMode, $getYear, $_POST)));
@@ -1501,6 +1506,7 @@ try {
             }
             $getKey = admFuncVariableIsValid($_GET, 'key', 'string');
             $page = $controller->createPage($getMode, $getYear, $getKey, admFuncVariableIsValid($_GET, 'added', 'int'));
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             $gNavigation->addUrl($url(array('mode' => $getMode) + ($getKey === '' ? array() : array('key' => $getKey))), $page->getHeadline());
             $page->show();
             break;
@@ -1509,6 +1515,7 @@ try {
             $getLinked = admFuncVariableIsValid($_GET, 'linked', 'int');
             $getRemoved = admFuncVariableIsValid($_GET, 'removed', 'int');
             $page = (new FamilyPresenter($plugin, $migration, $families, $members, $sources))->create($getStatus, $getLinked, $getRemoved);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             // without the group, so that "back" leaves the list
             $gNavigation->addUrl($url(array('mode' => 'families')), $page->getHeadline());
             $page->show();
@@ -1534,6 +1541,7 @@ try {
 
         case 'compare':
             $page = $comparison->create($getYear, $getStatus);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             $gNavigation->addUrl($url(array('mode' => 'compare')), $page->getHeadline());
             $page->show();
             break;
@@ -1554,6 +1562,7 @@ try {
             $getAdded = admFuncVariableIsValid($_GET, 'added', 'int');
             $getRemoved = admFuncVariableIsValid($_GET, 'removed', 'int');
             $page = (new PaidFeePresenter($plugin, $paid, $payments, $members))->create($getYear, $getStatus, $getAdded, $getRemoved);
+            $wizard->apply($page, $getMode, $getYear, $gNavigation);
             $gNavigation->addUrl($url(array('mode' => 'paid', 'year' => $getYear)), $page->getHeadline());
             $page->show();
             break;

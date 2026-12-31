@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.70-dev.1 (31.12.2026)
+
+- Umstieg von Mitgliedsbeitrag: Jede Seite hinter den Schritten zeigt jetzt ihren Schritt und führt zurück und weiter zur nächsten Seite. „Weiter“ wird hervorgehoben, sobald auf der Seite nichts mehr offen ist. Abgeschlossen wird ein Schritt weiterhin nur auf der Übersicht
+- Das Breadcrumb dieser Seiten beginnt immer mit Finanzen und dem Umstieg, egal welche Seiten vorher geöffnet waren
+
 ## 0.4.69-dev.1 (31.12.2026)
 
 - Prüfer-Paket: Belege heißen jetzt nach Haushaltsjahr, Buchungsnummer und laufender Nummer, zum Beispiel `2026-0042-1.pdf`. Bisher waren die ursprünglichen Namen auch ohne Passwort lesbar

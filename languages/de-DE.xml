@@ -1426,6 +1426,7 @@
   <string name="PLG_FINANCE_USE_SEPARATE">Getrennt</string>
   <string name="PLG_FINANCE_USE_SEPARATE_DESC">Getrennt: Die Unterorganisation hat eigene Tarife, Beiträge, Konten und Berichte.</string>
   <string name="PLG_FINANCE_WIZARD_APPLY">Werte übernehmen</string>
+  <string name="PLG_FINANCE_WIZARD_BACK">Zurück:</string>
   <string name="PLG_FINANCE_WIZARD_BEFORE">Bisher in Finanzen</string>
   <string name="PLG_FINANCE_WIZARD_CHANGED">Inzwischen hat sich etwas geändert. Es wurde nichts gespeichert. Bitte laden Sie die Seite neu.</string>
   <string name="PLG_FINANCE_WIZARD_CHECK_PAYMENTS">Noch nicht eindeutig: #VAR1#. Sehen Sie diese Zahlungen einzeln an. Was fehlt, gilt in Finanzen als offen.</string>
@@ -1462,6 +1463,7 @@
   <string name="PLG_FINANCE_WIZARD_HINT">Der Umstieg von Mitgliedsbeitrag ist noch nicht abgeschlossen.</string>
   <string name="PLG_FINANCE_WIZARD_KEEP">Lassen Sie Mitgliedsbeitrag vorerst installiert und nur deaktiviert. Diese Version würde beim Entfernen Bankdaten und Mandate löschen. Sobald eine Version installiert ist, die sie für Finanzen behält, geht es hier weiter.</string>
   <string name="PLG_FINANCE_WIZARD_LOCKED">Der Einzug mit Finanzen ist gesperrt, bis im Umstieg der Schritt „Umschalten“ abgeschlossen und Mitgliedsbeitrag hier deaktiviert ist. Sonst könnten beide Plugins dieselben Beiträge einziehen.</string>
+  <string name="PLG_FINANCE_WIZARD_NEXT">Weiter:</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CALCULATED">Die Beiträge lassen sich nicht berechnen. Bitte prüfen Sie die Einstellungen von Finanzen.</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CONFIRMED">Bitte bestätigen Sie alle Punkte.</string>
   <string name="PLG_FINANCE_WIZARD_NO_FEES">Für #VAR1# sind in Finanzen noch keine Beiträge gespeichert. Öffnen Sie die Vorschau und speichern Sie den Beitragslauf.</string>
@@ -1470,6 +1472,7 @@
   <string name="PLG_FINANCE_WIZARD_OPEN_PAYMENTS">Bezahlte Beiträge für #VAR2#, die noch übernommen werden: #VAR1#.</string>
   <string name="PLG_FINANCE_WIZARD_OPEN_TARIFFS">Vorgeschlagene Tarife, die noch fehlen: #VAR1#.</string>
   <string name="PLG_FINANCE_WIZARD_OTHER_YEAR">Mit #VAR1# vergleichen</string>
+  <string name="PLG_FINANCE_WIZARD_OVERVIEW">Übersicht</string>
   <string name="PLG_FINANCE_WIZARD_PAYMENTS_OFF">Schalten Sie das Modul „Zahlungen“ ein, damit bezahlte Beiträge übernommen werden können.</string>
   <string name="PLG_FINANCE_WIZARD_PLUGINS">Erweiterungen öffnen</string>
   <string name="PLG_FINANCE_WIZARD_PREPARE">Vorbereiten</string>
@@ -1489,6 +1492,7 @@
   <string name="PLG_FINANCE_WIZARD_SETTINGS_DESC">Diese Werte bestimmen Beiträge und Mitgliedsnummern. Hier steht, was in Mitgliedsbeitrag eingestellt ist.</string>
   <string name="PLG_FINANCE_WIZARD_SETTINGS_UNCLEAR">Nicht jeder Wert ist eindeutig. Tragen Sie diese Werte selbst in den Einstellungen von Finanzen ein.</string>
   <string name="PLG_FINANCE_WIZARD_SHOW_LIST">Anzeigen, was gelöscht wird</string>
+  <string name="PLG_FINANCE_WIZARD_STEP">Schritt #VAR1# von #VAR2# · #VAR3#</string>
   <string name="PLG_FINANCE_WIZARD_STEP_DONE">erledigt</string>
   <string name="PLG_FINANCE_WIZARD_SUGGESTIONS">Vorschläge für Tarife</string>
   <string name="PLG_FINANCE_WIZARD_SWITCH">Umschalten</string>

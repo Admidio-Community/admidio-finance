@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 <p>{$l10n->get('PLG_FINANCE_WIZARD_ROLE_DESC', array($families))}</p>
 {if $problem !== ''}
     <div class="alert alert-warning d-flex gap-2" role="alert">
@@ -26,3 +27,4 @@
         </div>
     </section>
 {/if}
+{include 'finance.wizard.nav.tpl'}

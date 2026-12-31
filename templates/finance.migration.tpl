@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 {if $created > 0}
     <div class="alert alert-success d-flex gap-2" role="status">
         <i class="bi bi-check-circle-fill flex-shrink-0" aria-hidden="true"></i>
@@ -80,3 +81,4 @@
     {if $canCreate}<button class="btn btn-primary mb-4" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_MIGRATION_CREATE_SELECTED')}</button>{/if}
     </form>
 {/if}
+{include 'finance.wizard.nav.tpl'}

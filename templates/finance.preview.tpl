@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 <div class="alert alert-info d-flex gap-2" role="note">
     <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
     <div>{$l10n->get('PLG_FINANCE_PREVIEW_NOTE')}</div>
@@ -94,3 +95,4 @@
         </div>
     </section>
 {/if}
+{include 'finance.wizard.nav.tpl'}
