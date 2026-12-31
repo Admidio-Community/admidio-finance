@@ -33,9 +33,11 @@ use AdmidioPlugin\Finance\Service\CashReceiptService;
 use AdmidioPlugin\Finance\Service\CashYearService;
 use AdmidioPlugin\Finance\Service\MailService;
 use AdmidioPlugin\Finance\Service\MemberService;
+use AdmidioPlugin\Finance\Tests\ReceiptPhotos;
 
 require_once dirname(__DIR__) . '/autoload.php';
 require_once __DIR__ . '/PluginTables.php';
+require_once dirname(__DIR__) . '/ReceiptPhotos.php';
 
 /**
  * Nothing with a number disappears, and nothing final changes.
@@ -43,6 +45,7 @@ require_once __DIR__ . '/PluginTables.php';
 final class CashEntryServiceTest extends AdministratorTestCase
 {
     use PluginTables;
+    use ReceiptPhotos;
 
     private CashAccountService $accounts;
     private CashLabelService $labels;
@@ -621,6 +624,50 @@ final class CashEntryServiceTest extends AdministratorTestCase
         $service->discard($copy->uuid);
         $this->assertFileDoesNotExist($this->receipts->getPath($copy->receipts[0]));
         $this->assertTrue($this->receipts->isUnchanged($service->get($uuid)->receipts[0]));
+    }
+
+    public function testPlaceOfAPhotoIsNeverStored(): void
+    {
+        $photo = self::photo('image/jpeg', self::exif(6));
+        $uuid = $this->draft();
+        $this->entries->attach($uuid, $this->file($photo, 'photo.jpg'));
+        [$receipt] = $this->entries->get($uuid)->receipts;
+        $stored = (string)file_get_contents($this->receipts->getPath($receipt));
+
+        $this->assertStringNotContainsString(self::PLACE, $stored);
+        $this->assertSame(array(40, 60, 'blue', 'red', 'white', 'green'), self::describe($stored));
+        $this->assertSame(array('photo.jpg', 'image/jpeg', strlen($stored), hash('sha256', $stored)), array($receipt->name, $receipt->type, $receipt->size, $receipt->hash));
+        $this->assertTrue($this->receipts->isUnchanged($receipt));
+
+        // without metadata and as a PDF the file stays as it is
+        $clean = self::photo('image/jpeg');
+        $pdf = '%PDF-1.4 ' . self::PLACE;
+        $this->entries->attach($uuid, $this->file($clean, 'clean.jpg') + $this->file($pdf));
+        $this->assertSame(array(hash('sha256', $clean), hash('sha256', $pdf)), array_slice(array_column($this->entries->get($uuid)->receipts, 'hash'), 1));
+    }
+
+    public function testPhotoThatCannotBeCleanedIsRefused(): void
+    {
+        $uuid = $this->draft();
+        $this->assertRefused('PLG_FINANCE_RECEIPT_METADATA', fn () => $this->entries->attach($uuid, $this->file(self::brokenPhoto(), 'photo.jpg')));
+        $this->assertSame(array(), $this->entries->get($uuid)->receipts);
+        $this->assertSame(array(), glob($this->directory . '/*.bin'));
+    }
+
+    public function testStoredReceiptIsNeverChanged(): void
+    {
+        $service = $this->createService(false);
+        $uuid = $this->draft();
+        // a photo that was stored before the metadata was removed
+        $photo = self::photo('image/jpeg', self::exif(6));
+        [$path] = array_keys($this->file($photo));
+        $old = $this->receipts->add($service->get($uuid)->id, $path, 'old.jpg', false, 'Tina Test', true);
+        $service->book($uuid);
+        $copy = $service->get($service->cancel($uuid, 'Wrong', true));
+
+        $this->assertSame(array(hash('sha256', $photo)), array_column($copy->receipts, 'hash'));
+        $this->assertSame($photo, file_get_contents($this->receipts->getPath($copy->receipts[0])));
+        $this->assertSame($photo, file_get_contents($this->receipts->getPath($old)));
     }
 
     public function testReceiptsAreCheckedAndProtected(): void

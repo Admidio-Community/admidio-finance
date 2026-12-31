@@ -115,7 +115,7 @@ trait PluginPages
 
     /**
      * Prepare a page for the field with receipts. Photos of phones are often larger than the server allows, so the browser
-     * makes them smaller. This also removes the place where they were taken.
+     * makes them smaller. This also removes the place where they were taken. If it fails, the server removes it.
      * @param PagePresenter $page The page.
      * @return void
      */

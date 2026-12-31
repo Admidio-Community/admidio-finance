@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.68-dev.1 (31.12.2026)
+
+- Belege: Der Server entfernt jetzt den Aufnahmeort und andere Metadaten aus Bildern (JPEG, PNG und WebP), bevor er sie speichert, auch wenn der Browser das nicht konnte. Fotos werden aufrecht gespeichert
+- Ein Bild, dessen Metadaten sich nicht entfernen lassen, wird abgelehnt. Die Meldung nennt die möglichen Formate
+- Schon gespeicherte Belege und PDF-Dateien werden nicht verändert
+
 ## 0.4.67-dev.1 (30.12.2026)
 
 - Umstieg von Mitgliedsbeitrag als Assistent: sechs Schritte von der Vorbereitung bis zum Aufräumen, der Stand wird je Organisation gespeichert

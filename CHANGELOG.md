@@ -2,6 +2,12 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.68-dev.1 (2026-12-31)
+
+- Receipts: the server now removes the place and other metadata from JPEG, PNG and WebP images before they are stored, also if the browser could not do it. Photos are stored upright
+- An image whose metadata cannot be removed is rejected, and the message names the possible formats
+- Receipts that are already stored and PDF files are not changed
+
 ## 0.4.67-dev.1 (2026-12-30)
 
 - Assistant for the change from Mitgliedsbeitrag: six steps from the preparation to the cleanup, the progress is stored per organization
