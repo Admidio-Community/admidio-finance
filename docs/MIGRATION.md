@@ -30,6 +30,22 @@ As of 31 December 2026, Finance 0.4.76-dev.1. Compared with the source code of M
 
 Finance does not assign member numbers automatically during this time either. Both only applies where data of Mitgliedsbeitrag exist. If version 7 is enabled again before the end of step 6, the lock returns.
 
+### Before the first step: keep earlier fees
+
+Mitgliedsbeitrag 6 and 7 stores only **one** fee and **one** date of payment per person. New values replace the old ones. Therefore Finance can only take over this last state and no earlier years.
+
+- [ ] Make a backup of the database and the files. Keep it together with old exports from Mitgliedsbeitrag.
+- [ ] If you need earlier fees, look them up in the change history of Admidio **before step 6**. “Change history” in the profile of the person leads there. For fee and date of payment it shows the time, “Previous value” and “New value”, but not the year of the fee.
+
+Limits of the change history, checked in the code of Admidio 6.0.0 Beta 3 and 6.1-dev:
+
+- **Once the profile fields are deleted, Admidio does not show their entries any more**, not even to administrators. This applies after step 6 and after the page “Uninstall” of Mitgliedsbeitrag. The entries stay in the database.
+- It only contains changes from the time when it was enabled. In a new installation it is enabled for profile data. Clubs that come from Admidio 4 keep their setting from then. It is in Administration → Preferences → “Change history”.
+- If a “Retention period of the change history (days)” is set there, Admidio deletes older entries.
+- If “Suspend change log” was enabled in Mitgliedsbeitrag, recalculations and recorded payments are missing, for example.
+- At first the page only shows the last 365 days, unless the club has changed this. Extend the period for older entries.
+- Administrators and everybody who may edit the profile of the person can see it. A club can restrict it to administrators.
+
 ### 1. Prepare
 
 To confirm:
