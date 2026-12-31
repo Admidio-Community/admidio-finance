@@ -85,6 +85,15 @@ final class AssistantPresenter
     }
 
     /**
+     * @param string $step One of Progress::STEPS.
+     * @return string Returns the language key of its title.
+     */
+    public static function getTitle(string $step): string
+    {
+        return self::TEXTS[$step][0];
+    }
+
+    /**
      * Create the page with all steps.
      * @param int $year The compared year.
      * @param MembershipFee|null $source The preferences of Mitgliedsbeitrag, null if there are none.

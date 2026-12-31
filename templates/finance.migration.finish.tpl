@@ -1,3 +1,4 @@
+{include 'finance.wizard.step.tpl'}
 <div class="alert alert-danger d-flex gap-2" role="note">
     <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
     <div>{$l10n->get('PLG_FINANCE_WIZARD_DELETE_DESC')} <span class="fw-semibold text-break">{$organization|escape}</span></div>
@@ -30,3 +31,4 @@
     </div>
     <button class="btn btn-danger" type="submit"><i class="bi bi-trash" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_WIZARD_DELETE')}</button>
 </form>
+{include 'finance.wizard.nav.tpl'}

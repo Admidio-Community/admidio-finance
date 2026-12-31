@@ -2,6 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.70-dev.1 (2026-12-31)
+
+- Change from Mitgliedsbeitrag: every page behind the steps now shows its step and leads back and on to the next page. “Next” is highlighted as soon as nothing is left to do on the page, a step is still only completed on the overview
+- The breadcrumb of these pages always begins with Finance and the change, no matter which pages were opened before
+
 ## 0.4.69-dev.1 (2026-12-31)
 
 - Package for the auditors: receipts are now named by financial year, number of the entry and a counter, for example `2026-0042-1.pdf`. Before, the original names could be read without the password

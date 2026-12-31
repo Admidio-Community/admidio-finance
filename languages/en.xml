@@ -1426,6 +1426,7 @@
   <string name="PLG_FINANCE_USE_SEPARATE">Separate</string>
   <string name="PLG_FINANCE_USE_SEPARATE_DESC">Separate: The sub-organization has its own tariffs, fees, accounts and reports.</string>
   <string name="PLG_FINANCE_WIZARD_APPLY">Take over the values</string>
+  <string name="PLG_FINANCE_WIZARD_BACK">Back:</string>
   <string name="PLG_FINANCE_WIZARD_BEFORE">So far in Finance</string>
   <string name="PLG_FINANCE_WIZARD_CHANGED">Something has changed in the meantime. Nothing was saved. Please reload the page.</string>
   <string name="PLG_FINANCE_WIZARD_CHECK_PAYMENTS">Not clear yet: #VAR1#. Look at these payments one by one. Whatever is missing counts as open in Finance.</string>
@@ -1462,6 +1463,7 @@
   <string name="PLG_FINANCE_WIZARD_HINT">The change from Mitgliedsbeitrag is not completed yet.</string>
   <string name="PLG_FINANCE_WIZARD_KEEP">Leave Mitgliedsbeitrag installed and only disabled for now. This version would delete bank accounts and mandates when it is removed. As soon as a version is installed that keeps them for Finance, you can continue here.</string>
   <string name="PLG_FINANCE_WIZARD_LOCKED">Collecting with Finance is locked until the step "Switch over" of the change is completed and Mitgliedsbeitrag is disabled here. Otherwise both plugins could collect the same fees.</string>
+  <string name="PLG_FINANCE_WIZARD_NEXT">Next:</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CALCULATED">The fees can not be calculated. Please check the settings of Finance.</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CONFIRMED">Please confirm all points.</string>
   <string name="PLG_FINANCE_WIZARD_NO_FEES">Finance has not stored any fees for #VAR1# yet. Open the preview and save the fee run.</string>
@@ -1470,6 +1472,7 @@
   <string name="PLG_FINANCE_WIZARD_OPEN_PAYMENTS">Paid fees for #VAR2# that still have to be taken over: #VAR1#.</string>
   <string name="PLG_FINANCE_WIZARD_OPEN_TARIFFS">Suggested tariffs that are still missing: #VAR1#.</string>
   <string name="PLG_FINANCE_WIZARD_OTHER_YEAR">Compare with #VAR1#</string>
+  <string name="PLG_FINANCE_WIZARD_OVERVIEW">Overview</string>
   <string name="PLG_FINANCE_WIZARD_PAYMENTS_OFF">Switch on the module "Payments", so that paid fees can be taken over.</string>
   <string name="PLG_FINANCE_WIZARD_PLUGINS">Open the extensions</string>
   <string name="PLG_FINANCE_WIZARD_PREPARE">Prepare</string>
@@ -1489,6 +1492,7 @@
   <string name="PLG_FINANCE_WIZARD_SETTINGS_DESC">These values decide about fees and member numbers. This is what is set in Mitgliedsbeitrag.</string>
   <string name="PLG_FINANCE_WIZARD_SETTINGS_UNCLEAR">Not every value is clear. Enter these values in the settings of Finance yourself.</string>
   <string name="PLG_FINANCE_WIZARD_SHOW_LIST">Show what will be deleted</string>
+  <string name="PLG_FINANCE_WIZARD_STEP">Step #VAR1# of #VAR2# · #VAR3#</string>
   <string name="PLG_FINANCE_WIZARD_STEP_DONE">done</string>
   <string name="PLG_FINANCE_WIZARD_SUGGESTIONS">Suggested tariffs</string>
   <string name="PLG_FINANCE_WIZARD_SWITCH">Switch over</string>

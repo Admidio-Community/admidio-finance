@@ -96,7 +96,7 @@ final class Assistant
             $this->tariffs->getTariffs() !== array(),
             ((new ComparisonService($this->db, $this->organizationId))->getOldFees() ?? array()) !== array(),
             $differences,
-            $this->billing->getFees($year) !== array(),
+            $this->hasFees($year),
             $payments[PaidFee::READY],
             $isEnabled,
             $isPresent,
@@ -160,6 +160,16 @@ final class Assistant
         $open = array_filter($rows, static fn (ComparisonRow $row): bool => !$row->isSame());
 
         return count(array_diff_key($open, (new ComparisonService($this->db, $this->organizationId))->getExplanations($year, $rows)));
+    }
+
+    /**
+     * @param int $year The calendar year.
+     * @return bool Returns true if Finance has stored fees of this year.
+     * @throws Exception
+     */
+    public function hasFees(int $year): bool
+    {
+        return $this->billing->getFees($year) !== array();
     }
 
     /**

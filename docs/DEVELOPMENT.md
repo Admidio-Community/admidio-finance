@@ -31,8 +31,8 @@ All four reusable calls use the version-specific central workflow release `v1.3.
 
 The change from Mitgliedsbeitrag belongs to the releases 1.x. It can be removed in 2.0:
 
-1. Delete `src/Migration/`, the services `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, the presenters `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, the templates `finance.migration*.tpl`, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` and their tests.
-2. `modules/index.php`: the modes `migration*`, `families*`, `compare*`, `paid*`, the lock with `ProgressService` and `$isLocked`, `urlMigration` on the start page.
+1. Delete `src/Migration/`, the services `MigrationService`, `SuggestedTariffService`, `FamilyService`, `ComparisonService`, `PaidFeeService`, the presenters `MigrationPresenter`, `FamilyPresenter`, `ComparisonPresenter`, `PaidFeePresenter`, the templates `finance.migration*.tpl`, `finance.wizard*.tpl` with their includes, `finance.families.tpl`, `finance.comparison.tpl`, `finance.paid.tpl` and their tests.
+2. `modules/index.php`: the modes `migration*`, `families*`, `compare*`, `paid*`, the lock with `ProgressService` and `$isLocked`, `$wizard` and `urlMigration` on the start page.
 3. `src/Extension.php`: the notes in `addRemovalWarning()` and the lock in `createAcceptanceService()`.
 4. `$isLocked` in `CollectionPresenter` and the three templates `finance.collection*.tpl`, `$withMembershipFee` in `AdmissionPresenter` and `MemberNumberPresenter`, the entry `migration` in `Menu`, the hint in `finance.overview.tpl`.
 5. Texts: `PLG_FINANCE_WIZARD_*`, `PLG_FINANCE_MIGRATION*` and everything that `ManifestTest` reports as unused afterwards.
