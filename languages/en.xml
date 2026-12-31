@@ -89,7 +89,7 @@
   <string name="PLG_FINANCE_ASSOCIATION_KIND_MONTH">Only a share by months if somebody joins or leaves during the year.</string>
   <string name="PLG_FINANCE_ASSOCIATION_KIND_REPORT">Members are only reported, without a fee.</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD">If somebody joins or leaves during the year</string>
-  <string name="PLG_FINANCE_ASSOCIATION_PERIOD_DESC">Share means: whoever joins on 21 October pays 3 of 12 months. The months of joining and leaving count in full. What counts is since when and until when somebody belongs to the association.</string>
+  <string name="PLG_FINANCE_ASSOCIATION_PERIOD_DESC">Share means: whoever joins on 21 October pays 3 of 12 months. The months of joining and leaving count in full. What counts is since when and until when somebody belongs to the association. Choose what the fee rules of the umbrella association say.</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD_MONTH">Share by months</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD_YEAR">Full yearly fee</string>
   <string name="PLG_FINANCE_ASSOCIATION_SHORT">Abbreviation</string>

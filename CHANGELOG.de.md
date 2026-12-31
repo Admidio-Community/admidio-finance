@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.77-dev.1 (31.12.2026)
+
+- Verbände: Der Hilfetext zu „Bei Eintritt oder Austritt im Jahr“ sagt jetzt, dass sich die Auswahl nach der Beitragsordnung des Dachverbands richtet. Voreingestellt bleibt der volle Jahresbeitrag
+
 ## 0.4.76-dev.1 (31.12.2026)
 
 - Kassenabrechnungen mit Umsatzsteuer: Das Formular zeigt neben jeder Kategorie den Steuersatz und vor dem Bestätigen die enthaltene Steuer je Satz

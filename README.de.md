@@ -21,7 +21,7 @@ Mitgliedsbeiträge und Kassenbuch für Vereine, die [Admidio](https://www.admidi
 
 | Punkt | Angabe |
 | --- | --- |
-| Version | Version 0.4.76-dev.1 |
+| Version | Version 0.4.77-dev.1 |
 | Plugin-ID und Ordner | `finance` |
 | Name im Menü | Finanzen |
 | Sprachen der Oberfläche | Englisch, Deutsch (Du und Sie) |
@@ -51,15 +51,25 @@ Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitglie
 
 ## Grenzen
 
-- Das Kassenbuch ist noch im Aufbau. Das Banner zeigt Beispieldaten.
+- Das Kassenbuch ist gebaut, aber noch nicht vollständig getestet. Das Banner zeigt Beispieldaten.
 - Eine Verbindung zur Bank gibt es nicht. Die SEPA-Datei reicht der Verein selbst ein.
 - Rechnungen im steuerlichen Sinn, Mahnstufen und Mahngebühren gibt es nicht.
-- In DATEV eingelesen wurde noch keine Datei.
 - Zuwendungsbestätigung, Umsatzsteuer und DATEV-Export folgen den Regeln in Deutschland.
+
+**Gebaut, aber nicht extern geprüft.** Lass diese Teile vor dem ersten echten Einsatz von der genannten Stelle prüfen:
+
+| Teil | Stand | Prüfen lassen von |
+| --- | --- | --- |
+| DATEV-Export | In DATEV eingelesen wurde noch keine Datei | Steuerbüro |
+| Zuwendungsbestätigung | Noch von niemandem außerhalb des Projekts geprüft | Finanzamt oder Steuerberatung |
+| Umsatzsteuer | Noch von niemandem außerhalb des Projekts geprüft | Steuerberatung |
+| SEPA-Datei | Entspricht dem [Schema der Deutschen Kreditwirtschaft](docs/TESTING.md#sepa-schema). Angenommen hat sie noch keine Bank | Bank |
+
+**Server mit nginx:** Finanzen speichert Belege im Ordner `adm_my_files` von Admidio. Apache sperrt ihn über die Datei `.htaccess`, nginx beachtet diese Datei nicht. Dort musst du den Zugriff auf `adm_my_files` selbst in der Serverkonfiguration sperren. Prüfe das mit der Adresse einer Testdatei in diesem Ordner. Die Adresse des Ordners allein reicht nicht, weil nginx sie normalerweise auch ohne Sperre ablehnt.
 
 ## Voraussetzungen
 
-- Admidio 6.0 (geprüft mit 6.0.0 Beta 3) oder 6.1. Ältere Versionen werden nicht unterstützt.
+- Admidio 6, ab Version 6.0. Automatisch getestet wird mit 6.0.0 Beta 3 und einem Entwicklungsstand von 6.1. Ältere Versionen werden nicht unterstützt.
 - PHP 8.2 oder neuer
 - PostgreSQL oder MariaDB
 

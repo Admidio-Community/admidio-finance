@@ -89,7 +89,7 @@
   <string name="PLG_FINANCE_ASSOCIATION_KIND_MONTH">Bei Eintritt oder Austritt im Jahr anteilig nach Monaten.</string>
   <string name="PLG_FINANCE_ASSOCIATION_KIND_REPORT">Mitglieder werden nur gemeldet, ohne Beitrag.</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD">Bei Eintritt oder Austritt im Jahr</string>
-  <string name="PLG_FINANCE_ASSOCIATION_PERIOD_DESC">Anteilig heißt: Wer am 21. Oktober eintritt, zahlt 3 von 12 Monaten. Der Monat des Eintritts und der des Austritts zählen voll. Maßgeblich ist, seit wann und bis wann jemand im Verband ist.</string>
+  <string name="PLG_FINANCE_ASSOCIATION_PERIOD_DESC">Anteilig heißt: Wer am 21. Oktober eintritt, zahlt 3 von 12 Monaten. Der Monat des Eintritts und der des Austritts zählen voll. Maßgeblich ist, seit wann und bis wann jemand im Verband ist. Wählen Sie, was die Beitragsordnung des Dachverbands vorsieht.</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD_MONTH">Anteilig nach Monaten</string>
   <string name="PLG_FINANCE_ASSOCIATION_PERIOD_YEAR">Voller Jahresbeitrag</string>
   <string name="PLG_FINANCE_ASSOCIATION_SHORT">Abkürzung</string>

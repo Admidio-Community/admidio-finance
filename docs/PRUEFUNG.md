@@ -18,7 +18,7 @@ Stand 29.12.2026. Jeder Abschnitt prüft eine Neuerung und lässt sich einzeln a
 - [ ] Einen Zahler wählen und aufnehmen. Unter Beiträge → Neue Mitglieder steht die Person mit Zahler und Beitrittsdatum, im Profil auch die Mitgliedsnummer.
 - [ ] In den Einstellungen von Finanzen „Eintritt bei Aufnahme über den Mitgliedsantrag“ umstellen und noch jemanden aufnehmen. Das Beitrittsdatum ist jetzt das Datum des Vorstandsbeschlusses, sofern der Mitgliedsantrag danach fragt.
 
-Solange das Plugin Mitgliedsbeitrag installiert ist, vergibt Finanzen beim Aufnehmen keine Nummer. Das ist Absicht.
+Gibt es Daten von Mitgliedsbeitrag, vergibt Finanzen beim Aufnehmen erst nach dem Umschalten eine Nummer, wenn Mitgliedsbeitrag deaktiviert ist. Das ist Absicht.
 
 ## 2. „Beitrag zahlt (Name)“ und Nummer in der E-Mail (0.4.24)
 
@@ -136,7 +136,7 @@ Zahlen alle über dieselbe Rolle, entscheiden weiterhin Alter und Familie über 
 - [ ] Bei einem Entwurf einen Beleg hinzufügen und wieder entfernen.
 - [ ] Eine Textdatei in `.jpg` umbenennen und hochladen. Das wird abgelehnt.
 - [ ] Ab 0.4.68: JavaScript im Browser ausschalten und ein hochkant aufgenommenes Handyfoto mit Standort hochladen. Den Beleg öffnen, speichern und seine Eigenschaften ansehen: Das Foto steht aufrecht und enthält keinen Standort.
-- [ ] Prüfen, dass der Webserver den Ordner nicht ausliefert: Die Adresse der Installation mit `/adm_my_files/finance/receipts/` am Ende muss abgelehnt werden. Apache macht das über die mitgelieferte `.htaccess`. **Bei nginx muss der Betreiber `adm_my_files` selbst sperren**, zum Beispiel mit `location ^~ /adm_my_files/ { deny all; }`.
+- [ ] Prüfen, dass der Webserver den Ordner nicht ausliefert: Eine Textdatei `test.txt` ohne echte Daten in den Ordner `adm_my_files/finance/receipts/` legen. Die Adresse der Installation mit `/adm_my_files/finance/receipts/test.txt` am Ende muss abgelehnt werden. Danach die Datei wieder löschen. Die Adresse des Ordners allein reicht nicht, weil nginx sie normalerweise auch ohne Sperre ablehnt. Apache sperrt den Ordner über die Datei `.htaccess`. **Bei nginx muss der Betreiber `adm_my_files` selbst sperren**, zum Beispiel mit `location ^~ /adm_my_files/ { deny all; }`.
 - [ ] Zur Datensicherung gehören ab jetzt die Datenbank **und** der Ordner `adm_my_files/finance`.
 
 ## 16. Umbuchungen, Kassensturz und Buchungsliste (0.4.45)
