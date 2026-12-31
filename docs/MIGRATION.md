@@ -131,7 +131,7 @@ There is no hurry with this step. Finance can already be used normally.
 | Step 6 | Remove it in Administration → Extensions. Admidio 6 only deletes the folder, even if the confirmation mentions all data. | Leave it installed and disabled until the assistant recommends the removal |
 | **Never use** | Its own page “Uninstall” | Its own page “Uninstall” |
 
-**What the page “Uninstall” deletes:** in 6.1.0 and 7.0.0-beta.5 it deletes the profile fields with mandates, member number and date of accession of the organization and all settings there. It also deletes IBAN, BIC, bank and account holder as soon as no other organization has the plugin set up. So far the assistant only warns about this page for version 6.
+**What the page “Uninstall” deletes:** in 6.1.0 and 7.0.0-beta.5 it deletes the profile fields with mandates, member number and date of accession of the organization and all settings there. It also deletes IBAN, BIC, bank and account holder as soon as no other organization has the plugin set up. The assistant warns about this page for both versions, for version 7 since 0.4.78-dev.1.
 
 **What the removal of version 7 deletes today:** in Administration → Extensions, 7.0.0-beta.5 deletes the settings, e-mail texts and access roles of **all** organizations, and the same profile fields as well. It only keeps the fields if the plugin `cashbook` is installed, Finance is not on this list yet. The assistant checks the installed version and says until then: “Leave Mitgliedsbeitrag installed and only disabled for now.” Therefore step 6 cannot be completed with 7.0.0-beta.5 yet. This does no harm.
 
