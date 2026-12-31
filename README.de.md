@@ -51,7 +51,7 @@ Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitglie
 
 ## Grenzen
 
-- Das Kassenbuch ist noch im Aufbau. Das Banner zeigt Beispieldaten.
+- Das Kassenbuch ist gebaut, aber noch nicht vollständig getestet. Das Banner zeigt Beispieldaten.
 - Eine Verbindung zur Bank gibt es nicht. Die SEPA-Datei reicht der Verein selbst ein.
 - Rechnungen im steuerlichen Sinn, Mahnstufen und Mahngebühren gibt es nicht.
 - Zuwendungsbestätigung, Umsatzsteuer und DATEV-Export folgen den Regeln in Deutschland.

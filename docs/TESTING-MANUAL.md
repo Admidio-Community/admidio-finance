@@ -18,7 +18,7 @@ Status: 29 December 2026. Each section tests a new feature independently and can
 - [ ] Choose a payer and accept the application. Under Fees → New members, the person appears with payer and joining date; the profile also contains the membership number.
 - [ ] Change the Finance setting for the joining date when accepting a membership application and accept another person. The joining date now corresponds to the board decision, if the application asks for it.
 
-Finance does not assign a number on acceptance while the Mitgliedsbeitrag plugin is installed. This is intentional.
+If data of Mitgliedsbeitrag exist, Finance only assigns a number on acceptance after the switch, once Mitgliedsbeitrag is disabled. This is intentional.
 
 ## 2. Payer name and membership number in email (0.4.24)
 
@@ -134,7 +134,7 @@ If all members pay through the same role, age and family still determine the fee
 - [ ] Attach a receipt to a draft and remove it again.
 - [ ] Rename a text file to `.jpg` and upload it. This is rejected.
 - [ ] Since 0.4.68: switch off JavaScript in the browser and upload an upright phone photo that contains its location. Open the receipt, save it and look at its properties: the photo is upright and contains no location.
-- [ ] Check that the web server does not serve the receipt directory: the installation URL ending in `/adm_my_files/finance/receipts/` must be denied. Apache uses the included `.htaccess`. **With nginx, the operator must block access to `adm_my_files`**, e.g. `location ^~ /adm_my_files/ { deny all; }`.
+- [ ] Check that the web server does not serve the receipt directory: put a text file `test.txt` without real data into the folder `adm_my_files/finance/receipts/`. The installation URL ending in `/adm_my_files/finance/receipts/test.txt` must be denied. Delete the file afterwards. The URL of the folder alone is not enough, because nginx normally refuses it without a block as well. Apache blocks the folder with the file `.htaccess`. **With nginx, the operator must block access to `adm_my_files`**, e.g. `location ^~ /adm_my_files/ { deny all; }`.
 - [ ] Backups must now include the database **and** the `adm_my_files/finance` directory.
 
 ## 16. Transfers, cash count and entries list (0.4.45)

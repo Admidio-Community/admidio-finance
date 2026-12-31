@@ -51,7 +51,7 @@ Always included are tariffs, fees, fee analysis, new members and membership numb
 
 ## Limitations
 
-- The cash book is still being built. The pictures in the banner show sample data.
+- The cash book is built but not yet fully tested. The pictures in the banner show sample data.
 - There is no connection to a bank. The club submits the SEPA file itself.
 - It does not issue invoices for tax purposes and has no reminder levels or reminder fees.
 - Donation receipts, VAT and DATEV export follow German rules.

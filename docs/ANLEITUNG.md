@@ -80,7 +80,7 @@ Immer dabei sind Tarife, Beiträge, Beitragsanalyse, neue Mitglieder und Mitglie
 | Lastschrift | Kontodaten, Mandate und SEPA-Datei | Zahlungen |
 | Zahlungsaufforderungen | E-Mails an Zahler, die überweisen | Zahlungen |
 | Verbände | Dachverbände mit Stufen, Nummern und Meldeliste | – |
-| Kassenbuch | im Aufbau: Konten, Kategorien, Kostenstellen, Buchungen, Belege, Belegnummern nach eigenem Muster, Umbuchungen, Kassensturz, Storno, Monatsabschluss, Kassenprüfung mit Haken und Rückfragen, Jahresabschluss, Vertretung, Protokoll für die Übergabe des Amtes, Kassenbericht mit Vorjahr und Stichtag, Bericht der Kassenprüfung, verschlüsseltes Prüfer-Paket, Buchungsliste, Zahlungen für Beiträge und Kontoauszüge (CAMT.053 und CSV) mit Abgleich und Zuordnung zu Beiträgen, Umsatzsteuer und DATEV-Export | – |
+| Kassenbuch | gebaut, aber noch nicht vollständig getestet: Konten, Kategorien, Kostenstellen, Buchungen, Belege, Belegnummern nach eigenem Muster, Umbuchungen, Kassensturz, Storno, Monatsabschluss, Kassenprüfung mit Haken und Rückfragen, Jahresabschluss, Vertretung, Protokoll für die Übergabe des Amtes, Kassenbericht mit Vorjahr und Stichtag, Bericht der Kassenprüfung, verschlüsseltes Prüfer-Paket, Buchungsliste, Zahlungen für Beiträge und Kontoauszüge (CAMT.053 und CSV) mit Abgleich und Zuordnung zu Beiträgen, Umsatzsteuer und DATEV-Export | – |
 
 - Eine neue Installation beginnt ohne Module. Bei einem Update auf 0.4.40 bleibt eingeschaltet, was schon benutzt wird.
 - Für Unterorganisationen legt die Hauptorganisation unter Finanzen → Zahnrad → Unterorganisationen fest, ob sie Finanzen getrennt, gemeinsam, nur für eigene Barkassen oder gar nicht nutzen. Vorgabe ist „Getrennt“. Bei „Gemeinsam“ sehen Mitgliedsanträge der Unterorganisation keine Tarife aus Finanzen. Völlig getrennte Vereine in einer Installation sind nicht vorgesehen, weil sich Haupt- und Unterorganisationen in Admidio Kontakte teilen können.
@@ -150,7 +150,7 @@ Die Seite „Neue Mitglieder“ zeigt alle, die in den letzten 3 oder 12 Monaten
 - Das braucht eine Fassung des Mitgliedsantrags mit dieser Verbindung. Für Zahler und Beitrittsdatum muss die Mitgliedsrolle einen Tarif haben, und unter „Familien und Beitritt“ muss die Beziehung für Beitragszahler gewählt sein. Die Mitgliedsnummer gibt es auch ohne Tarif.
 - In den Einstellungen von Finanzen legst du fest, ob der Tag der Aufnahme oder das Datum des Vorstandsbeschlusses als Eintritt gilt.
 - Klappt das Eintragen nicht, bleibt die Person trotzdem aufgenommen. Es erscheint ein Hinweis, und „Neue Mitglieder“ zeigt, was fehlt.
-- Solange Mitgliedsbeitrag installiert ist, vergibt Finanzen beim Aufnehmen keine Nummer.
+- Gibt es Daten von Mitgliedsbeitrag, vergibt Finanzen beim Aufnehmen erst dann eine Nummer, wenn im [Umstieg](UMSTIEG-MITGLIEDSBEITRAG.md) der Schritt „Umschalten“ abgeschlossen und Mitgliedsbeitrag deaktiviert ist.
 - Im Text der Aufnahme-Mail steht der Platzhalter `#member_number#` für die Mitgliedsnummer.
 - Wer den Antrag ausfüllt, kann freiwillig einen Zahler nennen. Das ist nur ein Hinweis für den, der aufnimmt.
 
