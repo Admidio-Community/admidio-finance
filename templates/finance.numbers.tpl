@@ -75,8 +75,16 @@
             <dt class="col-sm-4 fw-normal text-body-secondary">{$l10n->get('PLG_FINANCE_SETTING_ROLES_NUMBERS')}</dt>
             <dd class="col-sm-8 text-break">{if $roles === ''}–{else}{$roles|escape}{/if}</dd>
             <dt class="col-sm-4 fw-normal text-body-secondary">{$l10n->get('PLG_FINANCE_SETTING_NUMBER_FORMAT')}</dt>
-            <dd class="col-sm-8 text-break mb-0">{$format|escape}</dd>
+            <dd class="col-sm-8 text-break">{$format|escape}</dd>
+            <dt class="col-sm-4 fw-normal text-body-secondary">{$l10n->get('PLG_FINANCE_SETTING_NUMBER_REGISTRATION')}</dt>
+            <dd class="col-sm-8 text-break mb-0">{if $withRegistration}{$l10n->get('SYS_YES')}{else}{$l10n->get('SYS_NO')}{/if}</dd>
         </dl>
+        {if $withRegistration}
+            <div class="alert alert-{if $isRegistrationEffective}info{else}warning{/if} d-flex gap-2 mt-3 mb-0" role="note">
+                <i class="bi {if $isRegistrationEffective}bi-info-circle-fill{else}bi-exclamation-triangle-fill{/if} flex-shrink-0" aria-hidden="true"></i>
+                <div class="text-break">{$registrationHint|escape}</div>
+            </div>
+        {/if}
         {if $urlPreferences !== ''}<a class="btn btn-secondary mt-3" href="{$urlPreferences}"><i class="bi bi-gear-fill" aria-hidden="true"></i> {$l10n->get('SYS_SETTINGS')}</a>{/if}
     </div>
 </section>

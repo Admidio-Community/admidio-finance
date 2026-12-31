@@ -82,7 +82,7 @@ final class OverviewPresenter
         $page->assignSmartyVariable('balances', $entries === null ? null : array_map(static fn (CashAccount $account): array => array('name' => $account->name, 'amount' => Money::format($entries->getBalance($account, DATE_NOW) / 100)), array_filter($accounts->getAll(), static fn (CashAccount $account): bool => !$account->isHidden)));
         $page->assignSmartyVariable('urlEntries', $this->url('cash_entries'));
         $page->assignSmartyVariable('urlAccounts', $this->url('cash_accounts'));
-        $page->assignSmartyVariable('tasks', $entries === null ? array() : $this->getTasks($entries, $statements, $audit, $tasks));
+        $page->assignSmartyVariable('tasks', $this->getTasks($entries, $statements, $audit, $tasks));
         $page->addTemplateFile('finance.overview.tpl');
 
         return $page;
@@ -111,24 +111,27 @@ final class OverviewPresenter
     }
 
     /**
-     * @param CashEntryService $entries The entries.
-     * @param CashStatementService $statements The bank statements.
+     * @param CashEntryService|null $entries The entries, null if the club does not use the cash book.
+     * @param CashStatementService|null $statements The bank statements.
      * @param CashAudit|null $audit An audit that is still open.
      * @param array<int,array{string,int,string}> $more Further tasks with the ID of the text, the number and the mode of the page.
      * @return array<int,array{text:string,url:string}> Returns what the treasurer still has to do.
      * @throws Exception
      */
-    private function getTasks(CashEntryService $entries, CashStatementService $statements, ?CashAudit $audit, array $more): array
+    private function getTasks(?CashEntryService $entries, ?CashStatementService $statements, ?CashAudit $audit, array $more): array
     {
         global $gL10n;
 
-        $current = FinancialYear::containing(DATE_NOW, (int)$this->settings['finance_year_begin']);
-        $drafts = count(array_filter($entries->getEntries($current->getBegin(), $current->getEnd()), static fn (CashEntry $entry): bool => $entry->status === CashEntry::DRAFT));
-        $tasks = array(
-            array('PLG_FINANCE_HANDOVER_DRAFTS', $drafts, $this->url('cash_entries')),
-            array('PLG_FINANCE_HANDOVER_STATEMENTS', count($statements->getOpen()), $this->url('cash_statements')),
-            ...array_map(fn (array $task): array => array($task[0], $task[1], $this->url($task[2])), $more)
-        );
+        $tasks = array_map(fn (array $task): array => array($task[0], $task[1], $this->url($task[2])), $more);
+        if ($entries !== null && $statements !== null) {
+            $current = FinancialYear::containing(DATE_NOW, (int)$this->settings['finance_year_begin']);
+            $drafts = count(array_filter($entries->getEntries($current->getBegin(), $current->getEnd()), static fn (CashEntry $entry): bool => $entry->status === CashEntry::DRAFT));
+            array_unshift(
+                $tasks,
+                array('PLG_FINANCE_HANDOVER_DRAFTS', $drafts, $this->url('cash_entries')),
+                array('PLG_FINANCE_HANDOVER_STATEMENTS', count($statements->getOpen()), $this->url('cash_statements'))
+            );
+        }
         if ($audit !== null) {
             $tasks[] = array('PLG_FINANCE_OVERVIEW_QUESTIONS', $audit->countQuestions(), $this->url('cash_audit', array('year' => $audit->year, 'filter' => 'questions')));
         }

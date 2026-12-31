@@ -317,6 +317,13 @@ Only needed if a sub-organization maintains its own cash boxes.
 
 - [ ] View the new pages on a phone in your own theme, light and dark.
 
+## 36. Member number for registrations (0.4.73)
+
+- [ ] In Admidio under Preferences → Finance, the text above the form names the roles of new registrations and says whether they get a number.
+- [ ] The automatic assignment is off at first. Accept a test registration: the person has no number, and the start page of Finance shows under “To do” how many members have no member number.
+- [ ] Turn the assignment on and accept another test registration. The number is in the profile immediately.
+- [ ] Choose a role with member number only in the dialog after the acceptance. No number is assigned, but the person appears under “Member numbers”.
+
 ## What has already been tested
 
 Historical results as reported in the German source as of 29 December 2026:

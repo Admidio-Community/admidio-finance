@@ -20,6 +20,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 Hooks::addFilter('menu_item_visible', array(Extension::class, 'isMenuItemVisible'), 20, 3, 'finance');
 Hooks::addFilter('plugin_removal_warnings', array(Extension::class, 'addRemovalWarning'), 20, 2, 'finance');
 Hooks::addFilter(PluginPanel::HOOK, array(Extension::class, 'addPreferencesPanel'), 20, 1, 'finance');
+Hooks::addAction('user_registration_accepted', array(Extension::class, 'completeRegistration'), 20, 1, 'finance');
 // the plugin DeclarationOfMembership calls these hooks when somebody accepts an application
 Hooks::addResolver('declarationofmembership_payers', array(Extension::class, 'getAcceptancePayers'), 20, 2, 'finance');
 Hooks::addResolver('declarationofmembership_choices', array(Extension::class, 'getApplicationChoices'), 20, 1, 'finance');

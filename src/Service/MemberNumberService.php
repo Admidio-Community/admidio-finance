@@ -14,6 +14,7 @@ namespace AdmidioPlugin\Finance\Service;
 use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
 use AdmidioPlugin\Finance\Calculation\MemberNumberFormat;
+use AdmidioPlugin\Finance\Calculation\Tariff;
 use InvalidArgumentException;
 
 /**
@@ -38,6 +39,18 @@ final class MemberNumberService
     public function __construct(private readonly Database $db, private readonly int $organizationId, private readonly MemberService $members, private readonly array $roleIds, private readonly string $format, public readonly bool $canAssign)
     {
         $this->fields = new ProfileFieldService($db, $organizationId);
+    }
+
+    /**
+     * Find the roles whose members get a number.
+     * @param array<string,mixed> $settings The settings of the plugin.
+     * @param array<int,Tariff> $tariffs The tariff list.
+     * @return array<int,int> Returns the IDs of the chosen roles, without a choice those of the tariff list.
+     */
+    public static function getRoleIds(array $settings, array $tariffs): array
+    {
+        return array_map('intval', (array)($settings['finance_roles_numbers'] ?? array()))
+            ?: array_values(array_unique(array_filter(array_map(static fn (Tariff $tariff): ?int => $tariff->roleId, $tariffs))));
     }
 
     /**
@@ -98,6 +111,19 @@ final class MemberNumberService
     public function getOwners(): array
     {
         return $this->members->getCurrentMembers($this->roleIds);
+    }
+
+    /**
+     * @return int Returns how many people should have a number and have none, 0 if no numbers can be assigned.
+     * @throws Exception
+     */
+    public function countMissing(): int
+    {
+        if (!$this->canCreateNumbers()) {
+            return 0;
+        }
+
+        return count(array_diff_key($this->getOwners(), array_filter($this->members->getMemberNumbers() ?? array(), static fn (string $number): bool => $number !== '')));
     }
 
     /**

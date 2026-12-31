@@ -214,6 +214,7 @@ use AdmidioPlugin\Finance\Service\PaidFeeService;
 use AdmidioPlugin\Finance\Service\PaymentRequestService;
 use AdmidioPlugin\Finance\Service\PaymentService;
 use AdmidioPlugin\Finance\Service\PrenotificationService;
+use AdmidioPlugin\Finance\Service\RegistrationHintService;
 use AdmidioPlugin\Finance\Service\RetentionService;
 use AdmidioPlugin\Finance\Service\RoleCheckService;
 use AdmidioPlugin\Finance\Service\SourceService;
@@ -351,7 +352,9 @@ try {
                 array('PLG_FINANCE_OVERVIEW_SETTLEMENTS', $openSettlements, 'cash_settlements'),
                 array('PLG_FINANCE_OVERVIEW_ITEMS', $cashItems?->countOverdue() ?? 0, 'cash_items'),
                 array('PLG_FINANCE_OVERVIEW_EXPENSES', $cashItems?->countSubmitted() ?? 0, 'cash_items'),
-                array('PLG_FINANCE_OVERVIEW_RECURRING', $cashRecurring?->countDue() ?? 0, 'cash_recurring')
+                array('PLG_FINANCE_OVERVIEW_RECURRING', $cashRecurring?->countDue() ?? 0, 'cash_recurring'),
+                // during the change Mitgliedsbeitrag still assigns the numbers
+                array('PLG_FINANCE_OVERVIEW_NUMBERS', $isCashOnly || $isLocked ? 0 : (new MemberNumberService($gDb, $gCurrentOrgId, $members, MemberNumberService::getRoleIds($settings, $service->getTariffs()), (string)$settings['finance_member_number_format'], false))->countMissing(), 'numbers')
             ));
             $page->assignSmartyVariable('urlMigration', !$isCashOnly && $gCurrentUser->isAdministrator() && $progress->isActive() ? $url(array('mode' => 'migration')) : '');
             $gNavigation->addStartUrl(CURRENT_URL, $page->getHeadline(), $plugin->icon);
@@ -592,8 +595,7 @@ try {
         case 'number_assign':
         case 'number_field':
             $roleNames = $service->getRoles();
-            $tariffRoles = array_values(array_unique(array_filter(array_map(static fn ($tariff): ?int => $tariff->roleId, $service->getTariffs()))));
-            $numberRoles = array_map('intval', $settings['finance_roles_numbers']) ?: $tariffRoles;
+            $numberRoles = MemberNumberService::getRoleIds($settings, $service->getTariffs());
             // whoever may edit all profiles could enter the numbers there as well
             $numbers = new MemberNumberService($gDb, $gCurrentOrgId, $members, $numberRoles, (string)$settings['finance_member_number_format'], $gCurrentUser->isAdministratorUsers());
             if (str_starts_with($getMode, 'newcomer')) {
@@ -634,7 +636,7 @@ try {
                 // => EXIT
             }
             $names = array_column(array_intersect_key($roleNames, array_flip($numberRoles)), 1);
-            $page = (new MemberNumberPresenter($plugin, $numbers, $names, (string)$settings['finance_member_number_format'], $isLocked))->create($getStatus, admFuncVariableIsValid($_GET, 'assigned', 'int'));
+            $page = (new MemberNumberPresenter($plugin, $numbers, $names, (string)$settings['finance_member_number_format'], $isLocked))->create((new RegistrationHintService($gDb, $gCurrentOrgId, $settings))->describe(), !empty($settings['finance_number_registration']), $getStatus, admFuncVariableIsValid($_GET, 'assigned', 'int'));
             $gNavigation->addUrl($url(array('mode' => 'numbers')), $page->getHeadline());
             $page->show();
             break;

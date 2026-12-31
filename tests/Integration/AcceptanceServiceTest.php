@@ -218,6 +218,38 @@ final class AcceptanceServiceTest extends AdministratorTestCase
         $this->assertSame('1', $this->read($userId)[0]);
     }
 
+    public function testAcceptedRegistrationOnlyGetsANumberIfTheClubWantsIt(): void
+    {
+        $guests = (int)$this->fixture->createAndSaveRole('Guests', $this->orgId)['rol_id'];
+        [$member] = $this->member('member', DATE_NOW, '1980-01-01');
+        [$guest] = $this->member('guest', DATE_NOW, '1980-01-01', $guests);
+        $on = array('finance_number_registration' => true);
+
+        // the preference is off, or another plugin assigns the numbers
+        $this->service()->completeRegistration($member);
+        $this->service($on, false)->completeRegistration($member);
+        $this->assertSame('', $this->read($member)[0]);
+
+        // nobody is logged in if Admidio accepts the registration without a check
+        $administrator = $GLOBALS['gCurrentUser'];
+        $GLOBALS['gCurrentUser'] = new User($this->getDatabase(), $GLOBALS['gProfileFields']);
+        try {
+            $this->service($on)->completeRegistration($guest);
+            $this->service($on)->completeRegistration($member);
+            $this->service($on)->completeRegistration($member);
+        } finally {
+            $GLOBALS['gCurrentUser'] = $administrator;
+        }
+        $this->assertSame(array('', '', array()), $this->read($guest));
+        $this->assertSame(array('1', '', array()), $this->read($member));
+
+        // only the chosen roles count
+        [$second] = $this->member('second', DATE_NOW, '1980-01-01');
+        $this->service($on + array('finance_roles_numbers' => array($guests)))->completeRegistration($second);
+        $this->service($on + array('finance_roles_numbers' => array($guests)))->completeRegistration($guest);
+        $this->assertSame(array('', '2'), array($this->read($second)[0], $this->read($guest)[0]));
+    }
+
     public function testAssociationWithoutTariffIsStoredWithANumber(): void
     {
         $free = (int)$this->fixture->createAndSaveRole('Free of charge', $this->orgId)['rol_id'];

@@ -125,6 +125,21 @@ final class MemberNumberServiceTest extends AdministratorTestCase
         $this->assertSame(array($new => 'M-001'), array_column($this->service('M-###')->getSuggestions(), 'number', 'id'));
     }
 
+    public function testMissingNumbersAreCounted(): void
+    {
+        $this->member();
+        // without the profile field the club does not use numbers
+        $this->assertSame(0, $this->service()->countMissing());
+        $this->service()->createField();
+        $this->member();
+        $this->member('2020-01-01', '9999-12-31', '7');
+        $this->member('1990-01-01', '2010-12-31');
+        $this->assertSame(2, $this->service()->countMissing());
+        $this->assertSame(0, $this->service('##-#')->countMissing());
+        $this->assign($this->service());
+        $this->assertSame(0, $this->service()->countMissing());
+    }
+
     public function testRefusals(): void
     {
         $service = $this->service();

@@ -20,7 +20,7 @@ use Throwable;
 /**
  * The other side of the hooks "declarationofmembership_payers" and "declarationofmembership_accepted". Whoever may
  * accept an application may enter payer, member number and date of accession of exactly this person. The plugin that
- * calls the hooks has checked this right.
+ * calls the hooks has checked this right. The same applies to Admidio and an accepted registration.
  */
 final class AcceptanceService
 {
@@ -146,6 +146,31 @@ final class AcceptanceService
         } catch (Throwable $exception) {
             // the acceptance itself is already stored, the caller goes on after the error
             if (!$isNested) {
+                $this->db->rollback();
+            }
+            throw $exception;
+        }
+    }
+
+    /**
+     * Give the next member number to somebody whose registration was accepted, if the club has turned this on.
+     * Only the roles count that the person already has. Roles that somebody chooses afterwards are not known yet.
+     * @param int $userId ID of the accepted person.
+     * @return void
+     * @throws Exception if the number can not be stored
+     */
+    public function completeRegistration(int $userId): void
+    {
+        if (!$this->withNumbers || empty($this->settings['finance_number_registration'])) {
+            return;
+        }
+
+        $isNested = $this->db->isInTransaction();
+        try {
+            $this->createNumbers(MemberNumberService::getRoleIds($this->settings, $this->tariffs))->assignNext($userId);
+        } catch (Throwable $exception) {
+            // Admidio only logs the error and goes on, so no transaction may stay open
+            if (!$isNested && $this->db->isInTransaction()) {
                 $this->db->rollback();
             }
             throw $exception;

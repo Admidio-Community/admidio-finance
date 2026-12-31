@@ -2,7 +2,7 @@
     "id": "finance",
     "name": "PLG_FINANCE_NAME",
     "description": "PLG_FINANCE_DESCRIPTION",
-    "version": "0.4.72-dev.1",
+    "version": "0.4.73-dev.1",
     "author": "Fritze1974",
     "url": "https://github.com/Admidio-Community/admidio-finance",
     "icon": "bi-cash-coin",
@@ -167,6 +167,12 @@
             "default": "#",
             "label": "PLG_FINANCE_SETTING_NUMBER_FORMAT",
             "description": "PLG_FINANCE_SETTING_NUMBER_FORMAT_DESC"
+        },
+        "finance_number_registration": {
+            "type": "boolean",
+            "default": false,
+            "label": "PLG_FINANCE_SETTING_NUMBER_REGISTRATION",
+            "description": "PLG_FINANCE_SETTING_NUMBER_REGISTRATION_DESC"
         },
         "finance_member_number_last": {
             "type": "string",
