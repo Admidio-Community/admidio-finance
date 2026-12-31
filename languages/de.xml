@@ -1062,6 +1062,7 @@
   <string name="PLG_FINANCE_RECEIPT_FAILED">Die Datei ließ sich nicht speichern. Bitte versuche es noch einmal.</string>
   <string name="PLG_FINANCE_RECEIPT_GONE">Diesen Beleg gibt es nicht.</string>
   <string name="PLG_FINANCE_RECEIPT_LATE">Nachgereicht</string>
+  <string name="PLG_FINANCE_RECEIPT_METADATA">Aus diesem Bild lassen sich der Aufnahmeort und andere versteckte Angaben nicht entfernen. Deshalb wurde es nicht gespeichert. Bitte lade es kleiner oder in einem anderen Format hoch. Möglich sind: #VAR1#.</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBER">Belegnummer</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBERS">Belegnummern</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBERS_DESC">Beim Buchen kann jeder Beleg eine Nummer nach deinem Muster bekommen, die du auf das Papier schreibst. Die lückenlose Nummer der Buchung gibt es zusätzlich immer.</string>

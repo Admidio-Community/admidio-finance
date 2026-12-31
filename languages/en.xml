@@ -1062,6 +1062,7 @@
   <string name="PLG_FINANCE_RECEIPT_FAILED">The file could not be saved. Please try again.</string>
   <string name="PLG_FINANCE_RECEIPT_GONE">This receipt does not exist.</string>
   <string name="PLG_FINANCE_RECEIPT_LATE">Added later</string>
+  <string name="PLG_FINANCE_RECEIPT_METADATA">The place where this image was taken and other hidden details cannot be removed from it. Therefore it was not saved. Please upload it in a smaller size or in another format. Possible formats: #VAR1#.</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBER">Receipt number</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBERS">Receipt numbers</string>
   <string name="PLG_FINANCE_RECEIPT_NUMBERS_DESC">Each receipt can get a number in your own pattern when it is booked, which you write on the paper. The gapless number of the entry always exists as well.</string>

@@ -538,7 +538,7 @@ final class CashEntryService
         $this->db->queryPrepared('UPDATE ' . PaymentService::table() . ' SET fpa_fce_id = NULL, fpa_shares = NULL WHERE fpa_fce_id = ?', array($entry->id));
         if ($withCopy && !$entry->isConnected()) {
             $copy = $this->write(null, $accounts[$entry->accountId], max($entry->date, $this->getFirstOpenDay()), $entry->partner, $entry->purpose, array_map(static fn (CashLine $line): CashLine => new CashLine($line->cents, $line->center, $line->category, $line->text), $entry->lines), '', $entry->noReceipt);
-            $this->addReceipts($copy, array_combine(array_map($this->receipts->getPath(...), $entry->receipts), array_column($entry->receipts, 'name')));
+            $this->addReceipts($copy, array_combine(array_map($this->receipts->getPath(...), $entry->receipts), array_column($entry->receipts, 'name')), true);
             $uuid = $copy->uuid;
         }
         $this->db->endTransaction();
@@ -601,16 +601,17 @@ final class CashEntryService
     /**
      * @param CashEntry $entry The entry.
      * @param array<string,string> $files Names of the receipts by the paths of their files.
+     * @param bool $isStored True if the files belong to other receipts. Then their content is never changed.
      * @return void
      * @throws Exception if a file is not allowed or there are too many
      */
-    private function addReceipts(CashEntry $entry, array $files): void
+    private function addReceipts(CashEntry $entry, array $files, bool $isStored = false): void
     {
         if (count($entry->receipts) + count($files) > CashReceiptService::MAXIMUM_FILES) {
             throw new Exception('PLG_FINANCE_RECEIPT_TOO_MANY', array((string)CashReceiptService::MAXIMUM_FILES));
         }
         foreach ($files as $path => $name) {
-            $receipt = $this->receipts->add($entry->id, $path, $name, $entry->isFinal(), $this->userName);
+            $receipt = $this->receipts->add($entry->id, $path, $name, $entry->isFinal(), $this->userName, $isStored);
             if ($entry->status !== CashEntry::DRAFT) {
                 $this->log('attached', $entry->uuid, array('PLG_FINANCE_RECEIPT' => array('', self::describeReceipt($receipt))));
             }

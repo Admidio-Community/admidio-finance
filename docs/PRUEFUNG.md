@@ -134,6 +134,7 @@ Zahlen alle über dieselbe Rolle, entscheiden weiterhin Alter und Familie über 
 - [ ] Mit dem Handy eine Buchung öffnen und einen Beleg fotografieren. Bei einer festen Buchung steht „Nachgereicht“ dabei.
 - [ ] Bei einem Entwurf einen Beleg hinzufügen und wieder entfernen.
 - [ ] Eine Textdatei in `.jpg` umbenennen und hochladen. Das wird abgelehnt.
+- [ ] Ab 0.4.68: JavaScript im Browser ausschalten und ein hochkant aufgenommenes Handyfoto mit Standort hochladen. Den Beleg öffnen, speichern und seine Eigenschaften ansehen: Das Foto steht aufrecht und enthält keinen Standort.
 - [ ] Prüfen, dass der Webserver den Ordner nicht ausliefert: Die Adresse der Installation mit `/adm_my_files/finance/receipts/` am Ende muss abgelehnt werden. Apache macht das über die mitgelieferte `.htaccess`. **Bei nginx muss der Betreiber `adm_my_files` selbst sperren**, zum Beispiel mit `location ^~ /adm_my_files/ { deny all; }`.
 - [ ] Zur Datensicherung gehören ab jetzt die Datenbank **und** der Ordner `adm_my_files/finance`.
 
