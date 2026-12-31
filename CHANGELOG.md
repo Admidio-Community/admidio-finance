@@ -2,6 +2,10 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.77-dev.1 (2026-12-31)
+
+- Associations: the help text of “If somebody joins or leaves during the year” now says that the choice follows the fee rules of the umbrella association. The default is still the full yearly fee
+
 ## 0.4.76-dev.1 (2026-12-31)
 
 - Cash settlements with value added tax: the form shows the tax rate next to each category and the resulting tax for each rate before the settlement is confirmed

@@ -21,7 +21,7 @@ Membership fees and cash book for clubs and associations that use [Admidio](http
 
 | Item | Details |
 | --- | --- |
-| Version | Version 0.4.76-dev.1 |
+| Version | Version 0.4.77-dev.1 |
 | Plugin ID and folder | `finance` |
 | Name in the menu | Finance |
 | Interface languages | English, German (informal and formal) |
@@ -54,12 +54,22 @@ Always included are tariffs, fees, fee analysis, new members and membership numb
 - The cash book is still being built. The pictures in the banner show sample data.
 - There is no connection to a bank. The club submits the SEPA file itself.
 - It does not issue invoices for tax purposes and has no reminder levels or reminder fees.
-- No DATEV file has been imported into DATEV yet.
 - Donation receipts, VAT and DATEV export follow German rules.
+
+**Built, but not checked externally.** Have these parts checked by the party named here before you rely on them:
+
+| Part | Status | To be checked by |
+| --- | --- | --- |
+| DATEV export | No file has been imported into DATEV yet | Accountant |
+| Donation receipt | Not reviewed by anyone outside the project yet | Tax authority or tax adviser |
+| VAT | Not reviewed by anyone outside the project yet | Tax adviser |
+| SEPA file | Follows the [schema of the German Banking Industry Committee](docs/TESTING.md#sepa-schema). No bank has accepted one yet | Bank |
+
+**Servers with nginx:** Finance stores receipts in the folder `adm_my_files` of Admidio. Apache blocks it with the file `.htaccess`, nginx ignores this file. There you have to block access to `adm_my_files` in the server configuration yourself. Check this with the address of a test file in this folder. The address of the folder alone is not enough, because nginx normally refuses it without a block as well.
 
 ## Requirements
 
-- Admidio 6.0 (tested with 6.0.0 Beta 3) or 6.1. Earlier versions are not supported.
+- Admidio 6, from version 6.0. The automated tests run with 6.0.0 Beta 3 and a development state of 6.1. Earlier versions are not supported.
 - PHP 8.2 or newer
 - PostgreSQL or MariaDB
 
