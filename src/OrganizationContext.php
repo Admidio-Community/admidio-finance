@@ -27,6 +27,8 @@ final class OrganizationContext
 
     /** The user with the roles of the sub-organization, null as long as nothing is replaced. */
     private static ?User $member = null;
+    /** ID of the sub-organization, 0 as long as nothing is replaced. */
+    private static int $childId = 0;
 
     /**
      * @return OrganizationUse Returns how the current organization uses the finances.
@@ -45,6 +47,14 @@ final class OrganizationContext
     public static function getMember(): ?User
     {
         return self::$member;
+    }
+
+    /**
+     * @return int Returns the ID of the sub-organization from which the finances were opened, 0 outside of joint finances.
+     */
+    public static function getChildId(): int
+    {
+        return self::$childId;
     }
 
     /**
@@ -69,6 +79,7 @@ final class OrganizationContext
             return $callback();
         } finally {
             self::$member = null;
+            self::$childId = 0;
             foreach (self::NAMES as $name) {
                 unset($GLOBALS[$name]);
                 $GLOBALS[$name] =& $before[$name];
@@ -90,6 +101,7 @@ final class OrganizationContext
         }
 
         self::$member = $GLOBALS['gCurrentUser'];
+        self::$childId = (int)$GLOBALS['gCurrentOrgId'];
         // these are references into the session, which must keep its own objects
         foreach (self::NAMES as $name) {
             unset($GLOBALS[$name]);

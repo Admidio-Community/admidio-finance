@@ -52,7 +52,7 @@ Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht 
 | --- | --- | --- |
 | B-01 | Verschlüsseltes Übergabe-Paket für den Wechsel im Kassenamt | Aus Etappe 7. Das Protokoll zum Ausdrucken gibt es, die Verschlüsselung aus dem Prüfer-Paket lässt sich mitbenutzen. |
 | B-02 | Löschfristen für Buchungen und Belege | Im Plan vorgesehen, aber nicht gebaut. Heute löscht Finanzen keine alten Buchungen. Braucht X-04. |
-| B-03 | Eigene Kostenstelle für eine Unterorganisation bei „Gemeinsam“ | Im Plan vorgesehen. Heute wählt man die Kostenstelle bei jeder Buchung selbst. |
+| B-03 | Eigene Kostenstelle für eine Unterorganisation bei „Gemeinsam“ | Gebaut mit 0.4.75: Die Hauptorganisation wählt eine Kostenstelle, die dann vorgeschlagen wird. |
 | B-04 | Steuersatz aus der Kassenabrechnung einer Unterorganisation | Die Summen übernehmen heute den Satz, den die Kategorie der Hauptorganisation hat. |
 | B-05 | „Profildaten kopieren“ aus Mitgliedsbeitrag | Nur wenn ein Verein es nutzt (R-01). |
 | B-06 | Was aus E-01 bis E-12 folgt | Erst nach der Entscheidung. |

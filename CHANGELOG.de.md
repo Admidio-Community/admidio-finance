@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.75-dev.1 (31.12.2026)
+
+- Unterorganisationen: Die Hauptorganisation kann für jede Unterorganisation mit gemeinsamen Finanzen oder eigenen Barkassen eine Kostenstelle wählen. Sie ist bei neuen Buchungen von dort und bei ihren Kassenabrechnungen schon ausgewählt und lässt sich weiter ändern
+- Ohne Auswahl bleibt alles wie bisher. Wird die Kostenstelle gelöscht oder ausgeblendet, gilt das als keine Auswahl
+
 ## 0.4.74-dev.1 (31.12.2026)
 
 - Kassenbuch: Administratoren können einen abgeschlossenen Monat wieder öffnen, um eine vergessene Buchung am richtigen Tag nachzutragen. Ein Grund ist Pflicht und wird festgehalten. Alle abgeschlossenen Monate danach werden mit geöffnet
