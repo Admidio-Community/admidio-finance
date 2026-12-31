@@ -1,103 +1,160 @@
 # Umstieg von Mitgliedsbeitrag auf Finanzen
 
-Stand 28.12.2026, Finanzen 0.4.65-dev.1. Verglichen mit dem Quellcode von Mitgliedsbeitrag 7.0.0-beta.5. Alle Namen und Beträge sind erfunden.
+[English](MIGRATION.md) · **Deutsch**
+
+Stand 31.12.2026, Finanzen 0.4.76-dev.1. Verglichen mit dem Quellcode von Mitgliedsbeitrag 6.1.0 und 7.0.0-beta.5. Alle Namen und Beträge sind erfunden.
+
+[Das Wichtigste zuerst](#das-wichtigste-zuerst) · [Der Assistent](#der-assistent) · [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7) · [Später umsteigen](#später-umsteigen) · [Welche Rolle wird was?](#was-wird-aus-welcher-rolle) · [Abweichungen](#warum-beträge-abweichen-können) · [Grenzen](#grenzen-der-vorschläge)
 
 ## Das Wichtigste zuerst
 
-**Heute muss ein Verein nichts tun.** Finanzen berechnet Beiträge und kann sie zur Probe speichern, auch Zahlungen lassen sich schon erfassen. Die Beiträge in Mitgliedsbeitrag bleiben davon unberührt. Bis zum Umstieg zieht nur Mitgliedsbeitrag ein und bleibt maßgeblich dafür, was bezahlt ist. Beide Plugins dürfen nebeneinander installiert sein, Finanzen ändert keine Daten von Mitgliedsbeitrag.
+**Heute muss ein Verein nichts tun.** Finanzen ist noch nicht für den Produktivbetrieb freigegeben. Probiere den Umstieg nur in einer Testkopie aus.
 
-Der Umstieg lässt sich aber schon vorbereiten: Tarife anlegen, Familien verknüpfen und vergleichen, ob beide Plugins auf dieselben Beiträge kommen. Mach das zuerst in einer Testumgebung.
+- Beide Plugins dürfen nebeneinander installiert sein. Bis zum Umschalten bleibt Mitgliedsbeitrag zuständig, nur dort wird eingezogen.
+- Finanzen ändert bis zum letzten Schritt keine Daten von Mitgliedsbeitrag. Erst dort wird etwas gelöscht, und nur nach Bestätigung.
+- IBAN, Kontoinhaber und Mandate muss niemand kopieren. Beide Plugins benutzen dieselben Profilfelder. Solange Mitgliedsbeitrag einzieht, wirken Änderungen in Finanzen dort sofort mit.
+- **Entferne Mitgliedsbeitrag nicht von dir aus** und benutze nie seine Seite „Deinstallation“. Beides kann Bankdaten und Mandate löschen, siehe [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7).
 
 ## Der Assistent
 
-Ab 0.4.67-dev.1 führt „Umstieg von Mitgliedsbeitrag“ in sechs Schritten durch alles. Er steht in Finanzen hinter dem Zahnrad, solange der Umstieg läuft auch als Hinweis auf der Startseite. Öffnen kann ihn nur ein Administrator. Schritte, in denen nichts zu tun ist, gelten als erledigt. Der Stand wird je Organisation gespeichert.
+„Umstieg von Mitgliedsbeitrag“ steht in Finanzen hinter dem Zahnrad. Solange der Umstieg läuft, weist auch die Startseite darauf hin. Öffnen kann ihn nur ein Administrator.
 
-| Schritt | Was passiert |
-| --- | --- |
-| 1. Vorbereiten | Sicherung und letzten Einzug bestätigen |
-| 2. Einstellungen | Stichtag, Mindestbetrag, Abrunden, Beitrittsdatum und Format der Mitgliedsnummern übernehmen. Unklare Werte trägst du selbst ein |
-| 3. Tarife und Familien | Zahler bestätigen, Tarife anlegen. Aus mehreren Familienrollen wird auf Wunsch eine gemeinsame Rolle mit dem bisherigen Beginn der Mitgliedschaft |
-| 4. Vergleichen | Nur Abweichungen brauchen eine Erklärung |
-| 5. Umschalten | Beiträge speichern, bezahlte übernehmen, Mitgliedsbeitrag deaktivieren |
-| 6. Umstieg abschließen | Mitgliedsbeitrag entfernen, danach die angezeigte Liste löschen |
+- Der Assistent hat sechs Schritte. Der Stand wird **je Organisation** gespeichert, du kannst jederzeit unterbrechen.
+- Ein Schritt nach dem anderen wird frei. Mit „Schritt abschließen“ geht es weiter, dafür müssen alle Haken gesetzt sein. Schritt 6 endet mit dem Löschen.
+- Schritte 2 bis 4 gelten von selbst als erledigt, wenn es dort nichts zu tun gibt.
+- Die Seiten hinter den Schritten 3 bis 6 zeigen oben zum Beispiel „Schritt 3 von 6 · Tarife und Familien“ und unten „Zurück“ und „Weiter“. „Weiter“ ist hervorgehoben, sobald auf der Seite nichts mehr offen ist. Einen Schritt schließt „Weiter“ nie ab, das geht nur in der Übersicht. Die Seite „Gemeinsame Rolle anlegen“ und die Löschliste haben nur „Zurück“.
 
-**Bis Schritt 5 ist der Einzug in Finanzen gesperrt**, auch für Administratoren. Gesperrt ist nur, wo es Daten von Mitgliedsbeitrag gibt. Nach Schritt 5 ist Finanzen normal nutzbar, auch wenn Mitgliedsbeitrag nur deaktiviert ist. Wird es wieder aktiviert, greift die Sperre erneut.
+**Bis Schritt 5 abgeschlossen und Mitgliedsbeitrag 7 deaktiviert ist, ist der Einzug in Finanzen gesperrt**, auch für Administratoren. Neue Einzüge, SEPA-Dateien und Vorabinformationen sind dann nicht möglich. Finanzen meldet:
 
-Zum Entfernen in Schritt 6:
+> Der Einzug mit Finanzen ist gesperrt, bis im Umstieg der Schritt „Umschalten“ abgeschlossen und Mitgliedsbeitrag hier deaktiviert ist. Sonst könnten beide Plugins dieselben Beiträge einziehen.
 
-- **Version 6** nur unter Administration → Erweiterungen entfernen, nie über ihre eigene Seite „Deinstallation“. Diese löscht Bankdaten und Mandate.
-- **Version 7** erst entfernen, wenn der Assistent es sagt. Er prüft, ob die installierte Version die Profilfelder für Finanzen behält. Sonst bleibt sie deaktiviert installiert.
-- Bei mehreren Organisationen müssen zuerst alle umgeschaltet haben, die Finanzen oder Mitgliedsbeitrag benutzen.
-
-Gelöscht werden in der aktuellen Organisation die Einstellungen von Mitgliedsbeitrag, seine E-Mail-Texte, seine Zugriffsrolle, sein Menüeintrag und die Profilfelder Beitrag, Beitragstext, Bezahlt und Fälligkeit. Was Finanzen noch benutzt, bleibt. **Immer erhalten bleiben** IBAN, BIC, Bank, Kontoinhaber mit Anschrift, alle Mandatsfelder, Mitgliedsnummer und Beitrittsdatum.
-
-Den Umstieg gibt es in der ganzen Reihe 1.x von Finanzen. Ab 2.0 fällt er weg: Dann zuerst 1.x installieren, den Umstieg abschließen und danach aktualisieren.
-
-## Checkliste
-
-Die Checkliste beschreibt dieselben Schritte ausführlich.
+Auch Mitgliedsnummern vergibt Finanzen so lange nicht automatisch. Beides gilt nur, wo es Daten von Mitgliedsbeitrag gibt. Wird Version 7 vor dem Ende von Schritt 6 wieder aktiviert, greift die Sperre erneut.
 
 ### 1. Vorbereiten
 
-- [ ] Datensicherung von Admidio anlegen.
-- [ ] In Mitgliedsbeitrag unter Extras die „Prüfungen“ ausführen und Fehler beheben.
-- [ ] Finanzen installieren und als Administrator öffnen.
-- [ ] „Umstieg von Mitgliedsbeitrag“ öffnen. Die Seite zeigt Vorschläge für Tarife und Einstellungen. Tarife und Einstellungen übernimmt sie erst nach Bestätigung.
+Zu bestätigen:
 
-### 2. Einstellungen übernehmen
+- [ ] „Es gibt eine aktuelle Sicherung der Datenbank und der Dateien von Admidio.“
+- [ ] „Der letzte Einzug mit Mitgliedsbeitrag ist abgeschlossen, alle Zahlungen sind dort eingetragen.“
 
-- [ ] Stichtag, Verschiebung, Mindestbetrag und Abrunden im Assistenten prüfen und übernehmen.
+Vorher zu empfehlen:
 
-Mitgliedsbeitrag zählt das Alter am 31.12. des **vergangenen** Jahres. In Finanzen heißt das: Stichtag „31. Dezember“, verschoben um -12 Monate. Die Vorschlagsseite rechnet einen eingestellten Monatsversatz um.
+- In Mitgliedsbeitrag unter Extras die „Prüfungen“ ausführen und Fehler beheben.
+- Die gespeicherten Beiträge aktualisieren, weil Schritt 4 sie vergleicht. Am besten in einer **Testkopie** die „Neuberechnung“ mit dem Modus „Überschreiben“ ausführen und speichern, danach die Individualbeiträge. „nicht bezahlt“ und die Rollenauswahl leer lassen, sonst fehlen Mitglieder. **Im laufenden Verein nicht nur für den Vergleich neu berechnen**, das überschreibt die gespeicherten Beiträge.
 
-### 3. Tarife anlegen
+### 2. Einstellungen
 
-- [ ] Auf der Vorschlagsseite die passenden Tarife auswählen und „Ausgewählte Tarife anlegen“. Altersrollen kommen in die gemeinsame Tarifgruppe, alle anderen bekommen eine eigene, weil Mitgliedsbeitrag sie dazurechnet.
-- [ ] Für mehrere Familienrollen „Gemeinsame Rolle anlegen“ öffnen. Dafür müssen die Zahler verknüpft sein, siehe Punkt 4. Die Tabelle weiter unten erklärt die fünf Arten.
-- [ ] Beiträge und Zeiträume in den alten Rollen stehen lassen. Mitgliedsbeitrag braucht sie weiter.
+Der Assistent zeigt sechs Werte: „Stichtag für das Alter“, „Stichtag um Monate verschieben“, „Mindestbetrag“, „Auf ganze Beträge abrunden“, „Beitrittsdatum“ und „Format der Mitgliedsnummer“.
 
-### 4. Familien verknüpfen
+- [ ] „Werte übernehmen“ speichert alles, was eindeutig ist. War alles eindeutig, ist der Schritt damit erledigt.
+- [ ] Steht bei einem Wert „bitte prüfen“, trägst du ihn selbst in den Einstellungen von Finanzen ein. Danach bestätigst du: „Ich habe die übrigen Werte geprüft und in den Einstellungen von Finanzen eingetragen.“
 
-- [ ] Unter „Familien und Beitritt“ den Beziehungstyp „Beitragszahler“ anlegen.
-- [ ] „Umstieg von Mitgliedsbeitrag“ → „Familien übernehmen“ öffnen. Die Seite schlägt je Familienrolle einen Zahler vor.
-- [ ] Unter „Eindeutig“ die Liste durchsehen und gesammelt verknüpfen. Danach „Bitte bestätigen“, „Zahler wählen“ und „Erst klären“ abarbeiten.
-- [ ] Auf Rollen achten, in denen zwei Familien stehen. Das erkennt die Seite nur, wenn es mehrere Leiter gibt.
-- [ ] Stimmt etwas nicht, die Übernahme unten auf der Seite zurücknehmen. Gelöscht werden nur die Beziehungen aus dieser Übernahme.
-- [ ] Die alten Familienrollen behalten, bis der Umstieg abgeschlossen ist.
+Gut zu wissen:
+
+- Mitgliedsbeitrag zählt das Alter am 31.12. des **vergangenen** Jahres. In Finanzen heißt das: Stichtag „31. Dezember“, verschoben um -12 Monate. Einen Versatz aus Mitgliedsbeitrag rechnet der Assistent ein.
+- „mit dem bisherigen Format beginnt die Zählung wieder bei 1“ heißt: Keine vorhandene Mitgliedsnummer passt zum Format.
+- Leere Beitrittsdaten kannst du unter Finanzen → Zahnrad → „Familien und Beitritt“ gesammelt nachtragen. Ohne Datum rechnet Mitgliedsbeitrag das volle Jahr, Finanzen nimmt den Beginn der Rolle.
+- Trage das Geburtsdatum bei allen ein, für die ein Tarif mit Altersgrenze oder eine Staffel gilt.
+
+### 3. Tarife und Familien
+
+Zuerst „Familien übernehmen“, dann „Vorschläge für Tarife“.
+
+**Familien übernehmen**
+
+- [ ] Fehlt die Beziehung zum Zahler, zuerst den Typ „Beitragszahler“ auswählen oder anlegen. Die Seite führt dorthin.
+- [ ] Unter „Eindeutig“ die Liste durchsehen und „Ausgewählte Familien verknüpfen“. Achte auf Rollen, in denen zwei Familien stehen. Das erkennt die Seite nur an mehreren Leitern.
+- [ ] „Bitte bestätigen“ und „Zahler wählen“ einzeln durchgehen.
+- [ ] Unter „Erst klären“ widersprechen sich die Daten. Dort die Rollen oder Beziehungen im Profil korrigieren.
+- [ ] Stimmt etwas nicht, unter „Bisherige Übernahmen“ auf „Zurücknehmen“ gehen. Gelöscht werden nur die Beziehungen, die dabei angelegt wurden.
 
 Beispiel: In der Rolle „Fam100 Muster“ sind Anna (Leiterin), Tom und Mia. Die Seite trägt bei Tom und Mia „Beitragszahler: Anna“ ein, bei Anna nichts.
 
-### 5. Geburts- und Beitrittsdaten prüfen
+**Vorschläge für Tarife**
 
-- [ ] Geburtsdatum bei allen eintragen, für die ein Tarif mit Altersgrenze, eine Staffel oder eine Zusammensetzung der Familie gilt.
-- [ ] Unter „Familien und Beitritt“ das Beitrittsdatum so wählen, wie es die Vorschlagsseite nennt.
-- [ ] Empfohlen ist ein eigenes Profilfeld mit dem Datentyp „Datum“, zum Beispiel „Eintrittsdatum“. Ohne Profilfeld zählt der Beginn der Rollenzugehörigkeit. Nach einem Rollenwechsel kann er vom echten Eintritt in den Verein abweichen. Nennt die Vorschlagsseite keine Auswahl, das Feld erst nach dem Vergleich der Beträge wählen.
-- [ ] Leere Beitrittsdaten nachtragen, gesammelt unter „Familien und Beitritt“ → „Beitrittsdatum nachtragen“. Mitgliedsbeitrag rechnet ohne Datum das volle Jahr, Finanzen nimmt dann den Beginn der Rolle.
+- [ ] Passende Tarife ankreuzen und „Ausgewählte Tarife anlegen“. Die [Tabelle weiter unten](#was-wird-aus-welcher-rolle) erklärt die Arten.
+- [ ] Bei mehreren Familienrollen „Gemeinsame Rolle anlegen“ öffnen, die Liste prüfen und „Rolle und Tarif anlegen“. Aufgenommen werden nur die Zahler, mit dem bisherigen Beginn ihrer Mitgliedschaft. Vorher muss für alle diese Familien feststehen, wer zahlt.
 
-### 6. Alt gegen neu vergleichen
+Beiträge und Zeiträume in den alten Rollen stehen lassen, und die alten Familienrollen bis zum Ende des Umstiegs behalten. Der Schritt lässt sich abschließen, sobald es mindestens einen Tarif gibt. Bleibt etwas offen, bestätigst du bewusst: „Tarife und Familien sind vollständig. Was noch offen ist, wird nicht gebraucht.“
 
-Der Vergleich liest die Beiträge, die Mitgliedsbeitrag in den Profilen gespeichert hat. Alte oder von Hand geänderte Beträge erscheinen als Abweichung.
+### 4. Vergleichen
 
-- [ ] Am besten eine **Testkopie** der Installation verwenden. Dort in Mitgliedsbeitrag die „Neuberechnung“ mit dem Modus „Überschreiben“ ausführen und speichern, danach die Individualbeiträge. „nicht bezahlt“ und die Rollenauswahl leer lassen, sonst fehlen Mitglieder. **Im laufenden Verein nicht nur für den Vergleich neu berechnen**, das überschreibt die gespeicherten Beiträge.
-- [ ] In Finanzen die „Beitragsvorschau“ für dasselbe Jahr öffnen und alle Hinweise unter „Bitte prüfen“ klären.
-- [ ] „Umstieg von Mitgliedsbeitrag“ → „Vergleich mit Mitgliedsbeitrag“ öffnen.
-- [ ] Jede Zeile unter „Offen“ klären. Ist der Unterschied richtig, den Grund eintragen, dann steht sie unter „Erklärt“.
+- [ ] „Vergleich mit Mitgliedsbeitrag“ öffnen. Verglichen werden die Beiträge, die Mitgliedsbeitrag zuletzt im Profil gespeichert hat, mit denen aus Finanzen. In der Übersicht lässt sich auch das Jahr davor oder danach wählen. Nimm das Jahr, für das Mitgliedsbeitrag zuletzt gerechnet hat.
+- [ ] Jede Zeile unter „Offen“ klären. Ist der Unterschied richtig, den Grund eintragen und speichern. Dann steht sie unter „Erklärt“.
+- [ ] Bestätigen: „Die Beiträge stimmen überein oder die Abweichungen sind erklärt.“
 
-| Zahler | Mitgliedsbeitrag | Finanzen | Grund der Abweichung | Geklärt |
+Solange Abweichungen ohne Erklärung übrig sind, lässt sich der Schritt nicht abschließen. Das verglichene Jahr gilt auch für Schritt 5.
+
+| Zahler | Mitgliedsbeitrag | Finanzen | Erklärung | Gruppe |
 | --- | --- | --- | --- | --- |
-| Muster, Anna | 260 € | 260 € | | ja |
-| Beispiel, Bernd | – | 24 € | Im Juni ausgetreten, siehe unten | ja |
+| Muster, Anna | 260 € | 260 € | | Gleich |
+| Beispiel, Bernd | – | 24 € | Im Juni ausgetreten, siehe [unten](#warum-beträge-abweichen-können) | Erklärt |
 
-### 7. Erst dann umstellen
+### 5. Umschalten
 
-- [ ] Für die Lastschrift: unter Finanzen → Zahnrad → Module „Zahlungen“ und „Lastschrift“ einschalten und unter „Kontodaten und Mandate“ die Gruppe „Unvollständig“ durchgehen. Kopieren muss niemand etwas, Finanzen liest dieselben Profilfelder. Solange Mitgliedsbeitrag einzieht, wirken Änderungen dort sofort mit.
-- [ ] Alle Abweichungen sind erklärt, und der Vorstand hat dem Umstieg zugestimmt.
-- [ ] Mitgliedsnummern: Finanzen benutzt die vorhandenen weiter. Trage das Format aus Mitgliedsbeitrag in den Einstellungen von Finanzen ein und vergib neue Nummern ab dem Umstieg nur noch dort.
-- [ ] Die Bank hat eine Testdatei aus Finanzen geprüft. Die SEPA-Datei gibt es seit 0.4.9-dev.1, die Vorabinformation per E-Mail seit 0.4.10-dev.1. Den Text aus Mitgliedsbeitrag überträgst du von Hand, Platzhalter für Anschrift, Telefon, Geburtstag, Bank und Mitgliedsnummer gibt es in Finanzen nicht. Bis zum Umstieg zieht **nur Mitgliedsbeitrag** ein, sonst wird doppelt abgebucht. Die geplanten Schritte stehen im [Übernahmeplan](UEBERNAHMEPLAN-MITGLIEDSBEITRAG.md).
-- [ ] In Finanzen den Beitragslauf für das laufende Jahr speichern.
-- [ ] „Umstieg von Mitgliedsbeitrag“ → „Bezahlte Beiträge übernehmen“ öffnen und das Jahr wählen, für das Mitgliedsbeitrag zuletzt gerechnet hat. „Passt genau“ gesammelt übernehmen, „Bitte prüfen“ einzeln ansehen. Das erst nach dem letzten Einzug mit Mitgliedsbeitrag machen, spätere Zahlungen dort kennt Finanzen nicht.
-- [ ] Unter „Beiträge“ prüfen, ob die Summe der offenen Beiträge stimmt, bevor Finanzen zum ersten Mal einzieht oder zur Zahlung auffordert.
-- [ ] Mitgliedsbeitrag nur deaktivieren, **nicht entfernen**. Beim Entfernen löscht es seine Profilfelder mit IBAN und Mandaten. Finanzen warnt davor in der Plugin-Verwaltung, solange es aktiv ist.
+Lass vorher den Vorstand zustimmen. Dann der Reihe nach:
+
+- [ ] Unter Finanzen → Zahnrad → Module „Zahlungen“ einschalten, sonst lassen sich bezahlte Beiträge nicht übernehmen.
+- [ ] Die „Beitragsvorschau“ öffnen, Hinweise klären und mit „Weiter“ zum „Beitragslauf“. Dort „Beiträge speichern“.
+- [ ] „Bezahlte Beiträge übernehmen“ öffnen. Alles unter „Passt genau“ muss übernommen sein, bevor sich der Schritt abschließen lässt. „Bitte prüfen“ einzeln ansehen. Was dort und unter „Noch nicht möglich“ übrig bleibt, gilt in Finanzen als offen. Eine Übernahme lässt sich zurücknehmen, solange es zu keiner ihrer Zahlungen eine Rückbuchung gibt.
+- [ ] Unter „Beiträge“ prüfen, ob die Summe der offenen Beiträge stimmt.
+- [ ] Version 7: Mitgliedsbeitrag unter Administration → Erweiterungen **deaktivieren, aber nicht entfernen**. Bei Version 6 entfällt das.
+- [ ] Bestätigen: „Ab jetzt berechnet und kassiert nur noch Finanzen. Die Liste der offenen Beiträge ist geprüft.“
+
+Danach ist Finanzen zuständig und der Einzug frei. Vor dem ersten echten Einzug:
+
+- [ ] Das Modul „Lastschrift“ einschalten und unter „Kontodaten und Mandate“ die Gruppe „Unvollständig“ durchgehen.
+- [ ] Eine Testdatei von der Bank prüfen lassen. Wegen der Sperre lässt sie sich erst jetzt erstellen, oder vorher in einer Testkopie, in der schon umgeschaltet ist. Angenommen hat eine Datei aus Finanzen bisher noch keine Bank.
+- [ ] Den E-Mail-Text der Vorabinformation von Hand übertragen. Platzhalter für Anschrift, Telefon, Geburtstag, Bank und Mitgliedsnummer gibt es in Finanzen nicht.
+
+### 6. Umstieg abschließen
+
+Dieser Schritt hat Zeit. Finanzen lässt sich schon normal benutzen.
+
+- [ ] Mitgliedsbeitrag entfernen, aber nur so, wie es der Assistent sagt, siehe [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7). Entfernen gilt für alle Organisationen. Nennt der Assistent andere Organisationen, die Mitgliedsbeitrag noch brauchen, muss zuerst dort umgeschaltet werden.
+- [ ] „Anzeigen, was gelöscht wird“ öffnen und die Liste prüfen.
+- [ ] „Ich habe eine Sicherung und möchte diese Daten endgültig löschen.“ ankreuzen und „Endgültig löschen“. Die Daten lassen sich danach nur aus einer Sicherung wiederherstellen.
+
+| Wird gelöscht, nur in dieser Organisation | Bleibt immer |
+| --- | --- |
+| Einstellungen und E-Mail-Texte von Mitgliedsbeitrag | IBAN, BIC und Bank |
+| Rolle für den Zugriff auf Mitgliedsbeitrag, außer sie wird noch gebraucht | Kontoinhaber mit Anschrift und E-Mail |
+| Menüeintrag von Mitgliedsbeitrag | alle Mandatsfelder |
+| Profilfelder Beitrag, Beitragstext, Bezahlt und Fälligkeit, außer Finanzen benutzt sie | Mitgliedsnummer und Beitrittsdatum |
+
+## Mitgliedsbeitrag 6 und 7
+
+| | Version 6 | Version 7 |
+| --- | --- | --- |
+| Läuft mit | Admidio 5. Unter Admidio 6 wird sie nur noch aufgelistet und nicht mehr ausgeführt. | Admidio 6 |
+| Schritt 5 | Nichts zu deaktivieren | Unter Administration → Erweiterungen deaktivieren |
+| Schritt 6 | Unter Administration → Erweiterungen entfernen. Admidio 6 löscht dabei nur den Ordner, auch wenn die Rückfrage alle Daten nennt. | Deaktiviert installiert lassen, bis der Assistent das Entfernen empfiehlt |
+| **Nie benutzen** | Die eigene Seite „Deinstallation“ | Die eigene Seite „Deinstallation“ |
+
+**Was die Seite „Deinstallation“ löscht:** In 6.1.0 und 7.0.0-beta.5 löscht sie die Profilfelder mit Mandaten, Mitgliedsnummer und Beitrittsdatum der Organisation und alle Einstellungen dort. IBAN, BIC, Bank und Kontoinhaber löscht sie auch, sobald keine andere Organisation das Plugin mehr eingerichtet hat. Vor dieser Seite warnt der Assistent bisher nur bei Version 6.
+
+**Was das Entfernen von Version 7 heute löscht:** 7.0.0-beta.5 löscht unter Administration → Erweiterungen Einstellungen, E-Mail-Texte und Zugriffsrollen **aller** Organisationen und dazu dieselben Profilfelder. Die Felder behält es nur, wenn das Plugin `cashbook` installiert ist, Finanzen steht noch nicht auf dieser Liste. Der Assistent prüft die installierte Version und zeigt so lange: „Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert.“ Schritt 6 lässt sich deshalb mit 7.0.0-beta.5 noch nicht abschließen. Das schadet nicht.
+
+**Geplant:** Eine Änderung für Mitgliedsbeitrag ist [eingereicht](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217), aber noch nicht übernommen (Stand 31.12.2026). Damit bleiben alle Daten stehen, solange Finanzen installiert ist. In welcher Version sie kommt, steht noch nicht fest.
+
+**Du benutzt noch Admidio 5?** Finanzen braucht Admidio 6. Schließe den letzten Einzug ab und berechne die Beiträge ein letztes Mal, solange Version 6 noch läuft. Danach Admidio aktualisieren und Finanzen installieren. Version 7 ist für den Umstieg nicht nötig, weil der Assistent die gespeicherten Daten liest.
+
+## Später umsteigen
+
+**Heute:** Der Assistent gehört zu Finanzen. Eine Version 1.0 gibt es noch nicht.
+
+**Geplant:**
+
+- Den Assistenten gibt es in der ganzen Reihe 1.x.
+- Ab 2.0 fällt er weg. Finanzen erkennt dann nur noch, dass es Daten von Mitgliedsbeitrag gibt, verweist auf 1.x und sperrt den Einzug, solange nicht umgeschaltet ist.
+
+Wer erst nach 2.0 umsteigt, geht so vor:
+
+1. Die letzte Version 1.x von Finanzen installieren.
+2. Den Assistenten in jeder betroffenen Organisation durchgehen und den Umstieg abschließen.
+3. Erst dann auf 2.0 oder neuer aktualisieren.
+
+Entferne Mitgliedsbeitrag bis dahin nicht, sonst fehlen die Daten für den Umstieg.
 
 ## Was wird aus welcher Rolle?
 
@@ -129,12 +186,12 @@ Beide Plugins kommen hier auf dieselben Beträge.
 | Multiplikator gilt nur einen Teil des Jahres | Wirkt auf den ganzen Beitrag. | Wirkt nur in den Monaten, in denen jemand die Rolle hat. |
 | Individualbeiträge | Eigener Schritt mit eigenem Mindestbetrag und Abrunden, ohne Zuordnung zum Zahler der Familie. | Eine gemeinsame Rechnung je Zahler. |
 
-## Grenzen der Vorschlagsseite
+## Grenzen der Vorschläge
 
-- Sie legt Tarife nur nach Bestätigung an, ändert vorhandene nicht. Eine gemeinsame Rolle entsteht nur auf einer eigenen Seite mit Vorschau. Beziehungen entstehen nur auf „Familien übernehmen“ und nur nach Bestätigung.
+- Der Assistent legt Tarife nur nach Bestätigung an, vorhandene ändert er nicht. Eine gemeinsame Rolle entsteht nur auf einer eigenen Seite mit Vorschau. Beziehungen entstehen nur auf „Familien übernehmen“ und nur nach Bestätigung.
 - Beziehungen gelten für alle Organisationen einer Installation und haben kein Beginn- oder Enddatum.
-- Der Vergleich rechnet Mitgliedsbeitrag nicht nach. Er zeigt nur, was dort gespeichert ist.
-- Sie liest nur aktive Rollen mit Beitrag und Beitragszeitraum in der aktuellen Organisation.
-- Sie erkennt Alters- und Familienrollen wie Mitgliedsbeitrag am Namen. Ist dort das Präfix für Familienrollen leer, hält sie alle Rollen für Familien und weist darauf hin.
+- Der Assistent liest nur aktive Rollen mit Beitrag und Beitragszeitraum in der aktuellen Organisation.
+- Der Assistent erkennt Alters- und Familienrollen wie Mitgliedsbeitrag am Namen. Ist dort das Präfix für Familienrollen leer, hält er alle Rollen für Familien und weist darauf hin.
 - Die Rollenprüfungen (Pflicht und Ausschluss) stellst du in den Einstellungen von Finanzen neu ein. Statt einzelner Paare gibt es dort eine Gruppe von Rollen, von denen nur eine erlaubt ist.
-- Beitragstexte, Mandate, Rechnungen und SEPA-Daten werden nicht übernommen.
+- Der Vergleich rechnet Mitgliedsbeitrag nicht nach. Er zeigt nur, was dort gespeichert ist.
+- Beitragstexte, Rechnungen und Texte für E-Mails werden nicht übernommen. Bankdaten und Mandate stehen schon in den gemeinsamen Profilfeldern.
