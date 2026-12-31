@@ -144,7 +144,7 @@ Die Seite „Neue Mitglieder“ zeigt alle, die in den letzten 3 oder 12 Monaten
 
 **Mit dem Plugin Mitgliedsantrag (DeclarationOfMembership):** Beim Aufnehmen lässt sich dort der Beitragszahler auswählen. Finanzen trägt dann Zahler, Mitgliedsnummer und Beitrittsdatum selbst ein.
 
-- Das braucht eine Fassung des Mitgliedsantrags mit dieser Verbindung. Die Mitgliedsrolle muss einen Tarif haben, und unter „Familien und Beitritt“ muss die Beziehung für Beitragszahler gewählt sein.
+- Das braucht eine Fassung des Mitgliedsantrags mit dieser Verbindung. Für Zahler und Beitrittsdatum muss die Mitgliedsrolle einen Tarif haben, und unter „Familien und Beitritt“ muss die Beziehung für Beitragszahler gewählt sein. Die Mitgliedsnummer gibt es auch ohne Tarif.
 - In den Einstellungen von Finanzen legst du fest, ob der Tag der Aufnahme oder das Datum des Vorstandsbeschlusses als Eintritt gilt.
 - Klappt das Eintragen nicht, bleibt die Person trotzdem aufgenommen. Es erscheint ein Hinweis, und „Neue Mitglieder“ zeigt, was fehlt.
 - Solange Mitgliedsbeitrag installiert ist, vergibt Finanzen beim Aufnehmen keine Nummer.
@@ -155,7 +155,7 @@ Die Seite „Neue Mitglieder“ zeigt alle, die in den letzten 3 oder 12 Monaten
 
 Die Seite „Mitgliedsnummern“ zeigt, wer noch keine hat und welche als Nächstes dran ist. Vergeben wird erst nach Bestätigung und nur von Personen, die alle Profile bearbeiten dürfen.
 
-- Eine Nummer bekommen die aktuellen Mitglieder der „Rollen mit Mitgliedsnummer“. Ohne Auswahl sind es die Rollen aus der Tarifliste.
+- Eine Nummer bekommen die aktuellen Mitglieder der „Rollen mit Mitgliedsnummer“. Ohne Auswahl sind es die Rollen aus der Tarifliste. Wer über den Mitgliedsantrag aufgenommen wird, bekommt dann auch in einer Rolle ohne Tarif eine Nummer.
 - Das Format ist einstellbar: `#` ergibt 1, 2, 3, `M-####` ergibt M-0001. Ändert sich der Text davor oder dahinter, beginnt die Zählung neu.
 - Vorhandene Nummern bleiben unverändert. Lücken werden nicht aufgefüllt, und die zuletzt vergebene Nummer wird auch dann nicht wieder benutzt, wenn die Person gelöscht wurde. In Mitgliedsbeitrag ließen sich Lücken auffüllen.
 - Die Nummern stehen im selben Profilfeld wie bei Mitgliedsbeitrag. Neue Nummern sollte nur eines der beiden Plugins vergeben.

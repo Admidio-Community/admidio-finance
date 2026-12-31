@@ -98,7 +98,7 @@ Reporting lists (Excel/CSV) include unreported, joined/left since a date or all 
 
 With a compatible DeclarationOfMembership version, offered tariffs and umbrella memberships appear with amounts from Finance. Offer a tariff for self-payers, family members or both; tiers can display first and further person amounts, or membership without/with family if equal. Only the family option asks for the payer. Do not offer honorary tariffs unnecessarily. For each umbrella level, select whether offered; required main-member names and membership number are mandatory when applicable, and reporting-only selection acts as consent.
 
-The application reviewer confirms or changes the selection; Finance records the tariff, payer and level only after that. A suggested payer is never linked automatically. If the tariff uses a different role than the admission role, it is added. Administrative roles cannot be offered.
+The application reviewer confirms or changes the selection; Finance records the tariff, payer and level only after that. A suggested payer is never linked automatically. If the tariff uses a different role than the admission role, it is added. Administrative roles cannot be offered. The next member number is assigned on acceptance with or without a tariff; if roles with member number are selected in the settings, only their members get one.
 
 ## Check roles
 

@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.72-dev.1 (31.12.2026)
+
+- Mitgliedsantrag: Wer in eine Rolle ohne Tarif aufgenommen wird, bekommt jetzt auch eine Mitgliedsnummer, auch wenn nur ein Verband gewählt wurde. Bisher gab es die Nummer nur mit Tarif
+- Sind in den Einstellungen „Rollen mit Mitgliedsnummer“ gewählt, bekommen weiterhin nur Mitglieder dieser Rollen eine Nummer. Vorhandene Nummern bleiben unverändert
+
 ## 0.4.71-dev.1 (31.12.2026)
 
 - Beiträge: Wer im Jahr zwischen Rollen mit Jahrestarifen derselben Tarifgruppe wechselt, zahlt jetzt nur einen davon. Bisher wurden beide voll berechnet. Die Vorschau nennt den Tarif, der nicht berechnet wird

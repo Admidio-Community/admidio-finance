@@ -21,7 +21,7 @@ Membership fees and cash book for clubs and associations that use [Admidio](http
 
 | Item | Details |
 | --- | --- |
-| Version | Version 0.4.71-dev.1 |
+| Version | Version 0.4.72-dev.1 |
 | Plugin ID and folder | `finance` |
 | Name in the menu | Finance |
 | Interface languages | English, German (informal and formal) |
