@@ -87,10 +87,11 @@ final class CashSettlementPresenter
      * @param CashAccountService|null $accounts The accounts of the parent organization, null if there is nothing to decide.
      * @param CashLabelService $labels The categories of the current organization.
      * @param int $accountId ID of the account that was used the last time.
+     * @param string $centerUuid UUID of the cost center that is suggested for this sub-organization, empty for the one of the fees.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function createSettlement(Settlement $settlement, ?array $entries, ?CashAccountService $accounts, CashLabelService $labels, int $accountId): PagePresenter
+    public function createSettlement(Settlement $settlement, ?array $entries, ?CashAccountService $accounts, CashLabelService $labels, int $accountId, string $centerUuid): PagePresenter
     {
         global $gCurrentSession, $gL10n;
 
@@ -126,7 +127,7 @@ final class CashSettlementPresenter
         $elements = array('account' => 'select');
         $centers = array_map(static fn (CashLabel $label): string => SecurityUtils::encodeHTML($label->name), $labels->getAll(CashLabel::CENTER, false));
         if ($centers !== array()) {
-            $form->addSelectBox('center', $gL10n->get('PLG_FINANCE_CENTER'), $centers, array('defaultValue' => $labels->getDefault(CashLabel::CENTER)->uuid ?? '', 'property' => FormPresenter::FIELD_REQUIRED));
+            $form->addSelectBox('center', $gL10n->get('PLG_FINANCE_CENTER'), $centers, array('defaultValue' => $centerUuid !== '' ? $centerUuid : $labels->getDefault(CashLabel::CENTER)->uuid ?? '', 'property' => FormPresenter::FIELD_REQUIRED));
             $elements['center'] = 'select';
         }
         $options = array_map(static fn (CashLabel $label): string => $label->name, $labels->getAll(CashLabel::CATEGORY, false));

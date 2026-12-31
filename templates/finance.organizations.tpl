@@ -21,7 +21,7 @@
     <div class="card admidio-field-group">
         <div class="card-header">{$l10n->get('PLG_FINANCE_ORGANIZATIONS')}</div>
         <div class="card-body">
-            {foreach $ids as $id}{include 'sys-template-parts/form.select.tpl' data=$elements["use_{$id}"]}{include 'sys-template-parts/form.checkbox.tpl' data=$elements["details_{$id}"]}{/foreach}
+            {foreach $ids as $id}{include 'sys-template-parts/form.select.tpl' data=$elements["use_{$id}"]}{include 'sys-template-parts/form.checkbox.tpl' data=$elements["details_{$id}"]}{if $withCenters}{include 'sys-template-parts/form.select.tpl' data=$elements["center_{$id}"]}{/if}{/foreach}
         </div>
     </div>
 

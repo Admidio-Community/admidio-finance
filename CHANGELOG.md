@@ -2,6 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.75-dev.1 (2026-12-31)
+
+- Sub-organizations: the main organization can choose a cost center for each sub-organization with joint finances or its own cash boxes. It is already selected for new entries from there and for its settlements, and can still be changed
+- Without a choice everything stays as it was. If the cost center is deleted or hidden, this counts as no choice
+
 ## 0.4.74-dev.1 (2026-12-31)
 
 - Cash book: administrators can open a closed month again to add a forgotten entry on its own day. A reason is required and recorded. All closed months after it are opened as well

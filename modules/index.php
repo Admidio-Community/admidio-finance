@@ -127,6 +127,7 @@ use AdmidioPlugin\Finance\CashBook\CashAccount;
 use AdmidioPlugin\Finance\DirectDebit\Creditor;
 use AdmidioPlugin\Finance\Extension;
 use AdmidioPlugin\Finance\CashBook\CashEntry;
+use AdmidioPlugin\Finance\CashBook\CashLabel;
 use AdmidioPlugin\Finance\CashBook\Settlement;
 use AdmidioPlugin\Finance\Export\Table;
 use AdmidioPlugin\Finance\Http\JsonResponseHeaders;
@@ -390,7 +391,13 @@ try {
             break;
 
         case 'organizations':
-            $page = (new OrganizationPresenter($plugin))->create($organizations->getChildren((int)$gCurrentOrgId), $getStatus === 'saved');
+            $children = $organizations->getChildren((int)$gCurrentOrgId);
+            $page = (new OrganizationPresenter($plugin))->create(
+                $children,
+                array_map(static fn (int $id): string => $organizations->getCenter($id, $cashLabels), array_combine(array_keys($children), array_keys($children))),
+                $settings[Module::CashBook->value] ? array_map(static fn (CashLabel $label): string => $label->name, $cashLabels->getAll(CashLabel::CENTER, false)) : array(),
+                $getStatus === 'saved'
+            );
             $gNavigation->addUrl($url(array('mode' => 'organizations')), $page->getHeadline());
             $page->show();
             break;
@@ -859,7 +866,7 @@ try {
             $page = match ($getMode) {
                 'cash_entries' => $pages->createList($year, $getAccount, $getMonth, $cashDeputies->getActive(), Extension::isDeputy(), (int)$settings['finance_deputy_days']),
                 'cash_entry' => $pages->createEntry($getUuid, $settings[Module::CashAudit->value] ? (new CashAuditPresenter($plugin, $cashEntries, $cashAudits, $pages))->describeEntry($cashEntries->get($getUuid)) : null),
-                'cash_entry_edit' => $pages->createForm($getUuid, $getAccount),
+                'cash_entry_edit' => $pages->createForm($getUuid, $getAccount, null, '', OrganizationContext::getChildId() === 0 ? '' : $organizations->getCenter(OrganizationContext::getChildId(), $cashLabels)),
                 'cash_entry_cancel' => $pages->createCancellation($getUuid),
                 'cash_entry_transfer' => $pages->createTransfer($getAccount),
                 'cash_entry_count' => $pages->createCount($getAccount),
@@ -946,7 +953,7 @@ try {
             }
             $last = array_values(array_filter($cashSettlements->getAll(array($settlement->organizationId)), static fn (Settlement $other): bool => $other->accountId !== 0))[0] ?? null;
             $bookedEntries = $withDetails ? array_values(array_filter($childEntries->getEntries($settlement->begin, $settlement->end), static fn (CashEntry $entry): bool => $entry->status === CashEntry::BOOKED)) : null;
-            $page = (new CashSettlementPresenter($plugin, $childNames))->createSettlement($settlement, $bookedEntries, $isParent && $settlement->status === Settlement::OPEN ? $cashAccounts : null, $cashLabels, $last->accountId ?? 0);
+            $page = (new CashSettlementPresenter($plugin, $childNames))->createSettlement($settlement, $bookedEntries, $isParent && $settlement->status === Settlement::OPEN ? $cashAccounts : null, $cashLabels, $last->accountId ?? 0, $isParent ? $organizations->getCenter($settlement->organizationId, $cashLabels) : '');
             $gNavigation->addUrl(CURRENT_URL, $page->getHeadline());
             $page->show();
             break;

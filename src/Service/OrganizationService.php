@@ -14,6 +14,7 @@ namespace AdmidioPlugin\Finance\Service;
 use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
 use Admidio\Preferences\ValueObject\SettingsManager;
+use AdmidioPlugin\Finance\CashBook\CashLabel;
 use AdmidioPlugin\Finance\OrganizationUse;
 
 /**
@@ -24,6 +25,7 @@ final class OrganizationService
 {
     public const PREFERENCE = 'finance_organization_use';
     public const DETAILS = 'finance_organization_details';
+    public const CENTER = 'finance_organization_center';
 
     /**
      * @param Database $db The database, normally the global $gDb.
@@ -65,6 +67,19 @@ final class OrganizationService
     }
 
     /**
+     * @param int $organizationId ID of a sub-organization.
+     * @param CashLabelService $labels The cost centers of the parent organization.
+     * @return string Returns the UUID of the cost center that is suggested for it, empty if none was chosen or it is not offered anymore.
+     * @throws Exception
+     */
+    public function getCenter(int $organizationId, CashLabelService $labels): string
+    {
+        $uuid = (string)$this->db->queryPrepared('SELECT prf_value FROM ' . TBL_PREFERENCES . ' WHERE prf_org_id = ? AND prf_name = ?', array($organizationId, self::CENTER))->fetchColumn();
+
+        return isset($labels->getAll(CashLabel::CENTER, false)[$uuid]) ? $uuid : '';
+    }
+
+    /**
      * @param int $parentId ID of the parent organization.
      * @return array<int,array{name:string,use:OrganizationUse,details:bool}> Returns its sub-organizations by ID.
      * @throws Exception
@@ -83,20 +98,29 @@ final class OrganizationService
     /**
      * Store the choices for the sub-organizations of an organization. Nothing is deleted or moved.
      * @param int $parentId ID of the parent organization.
-     * @param array<string,mixed> $values The values of the form, use_ and details_ with the ID of the sub-organization as key.
+     * @param array<string,mixed> $values The values of the form, use_, details_ and center_ with the ID of the sub-organization as key. Without
+     *        center_ the cost center stays as it is.
      * @return void
      * @throws Exception if there is no such choice
      */
     public function save(int $parentId, array $values): void
     {
         $uses = array();
+        $centers = array();
+        $labels = new CashLabelService($this->db, $parentId);
         foreach (array_keys($this->getChildren($parentId)) as $id) {
             $uses[$id] = OrganizationUse::tryFrom((string)($values['use_' . $id] ?? '')) ?? throw new Exception('SYS_FIELD_INVALID_INPUT', array('PLG_FINANCE_ORGANIZATIONS'));
+            if (isset($values['center_' . $id])) {
+                $centers[$id] = $labels->find($values, 'center_' . $id, CashLabel::CENTER)->uuid ?? '';
+            }
         }
         foreach ($uses as $id => $use) {
             $settings = new SettingsManager($this->db, $id);
             $settings->set(self::PREFERENCE, $use->value);
             $settings->set(self::DETAILS, empty($values['details_' . $id]) ? '0' : '1');
+            if (isset($centers[$id])) {
+                $settings->set(self::CENTER, $centers[$id]);
+            }
         }
     }
 

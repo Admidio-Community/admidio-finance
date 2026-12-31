@@ -1440,6 +1440,8 @@
   <string name="PLG_FINANCE_USE_CASH">Only own cash boxes</string>
   <string name="PLG_FINANCE_USE_CASH_DESC">Only own cash boxes: The sub-organization has cash boxes and settles them with the parent organization. There are no fees.</string>
   <string name="PLG_FINANCE_USE_CASH_HINT">This sub-organization only has its own cash boxes. This page is not available here.</string>
+  <string name="PLG_FINANCE_USE_CENTER">Suggested cost center</string>
+  <string name="PLG_FINANCE_USE_CENTER_DESC">It is already selected for new entries from this sub-organization and for its settlements, and can be changed there.</string>
   <string name="PLG_FINANCE_USE_DETAILS">Show single entries and receipts</string>
   <string name="PLG_FINANCE_USE_DETAILS_DESC">Without the check mark the parent organization only sees sums for each category.</string>
   <string name="PLG_FINANCE_USE_JOINT">Joint</string>

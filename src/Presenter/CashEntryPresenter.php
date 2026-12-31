@@ -302,10 +302,11 @@ final class CashEntryPresenter
      * @param string $accountUuid UUID of the account that is chosen for a new one.
      * @param CashEntry|null $template Values for a new entry that the bank has listed. It is always booked in this account.
      * @param string $movementUuid UUID of the movement of the bank.
+     * @param string $centerUuid UUID of the cost center that is suggested for a new entry, empty for none.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function createForm(string $uuid, string $accountUuid, ?CashEntry $template = null, string $movementUuid = ''): PagePresenter
+    public function createForm(string $uuid, string $accountUuid, ?CashEntry $template = null, string $movementUuid = '', string $centerUuid = ''): PagePresenter
     {
         global $gL10n;
 
@@ -344,7 +345,7 @@ final class CashEntryPresenter
             $line = $lines[$number - 1] ?? null;
             $form->addInput('line_amount_' . $number, $gL10n->get('PLG_FINANCE_BOOKING_LINE_AMOUNT'), $line === null || count($lines) === 1 ? '' : $amount($line->cents), array('maxLength' => 20));
             $form->addSelectBox('line_category_' . $number, $gL10n->get('PLG_FINANCE_CATEGORY'), $categories, array('defaultValue' => $line->category ?? ''));
-            $form->addSelectBox('line_center_' . $number, $gL10n->get('PLG_FINANCE_CENTER'), $centers, array('defaultValue' => $line->center ?? ''));
+            $form->addSelectBox('line_center_' . $number, $gL10n->get('PLG_FINANCE_CENTER'), $centers, array('defaultValue' => $line->center ?? ($entry === null && $number === 1 ? $centerUuid : '')));
             $form->addInput('line_text_' . $number, $gL10n->get('PLG_FINANCE_BOOKING_LINE_TEXT'), SecurityUtils::encodeHTML($line->text ?? ''), array('maxLength' => 200));
         }
         $form->addInput('no_receipt', $gL10n->get('PLG_FINANCE_BOOKING_NO_RECEIPT'), SecurityUtils::encodeHTML($entry->noReceipt ?? ''), array('maxLength' => 200, 'helpTextId' => 'PLG_FINANCE_BOOKING_NO_RECEIPT_DESC'));
@@ -370,7 +371,14 @@ final class CashEntryPresenter
                 financeShowLines();
                 $("#line_amount_" + financeLines).trigger("focus");
             });
-            financeShowLines();', true);
+            financeShowLines();' . ($entry !== null || !isset($centers[$centerUuid]) ? '' : '
+            // an additional part gets the cost center when it is used, because an empty part is ignored
+            $("[id^=line_category_]").on("change", function() {
+                const center = $("#" + this.id.replace("category", "center"));
+                if (this.value !== "" && center.val() === "") {
+                    center.val(' . json_encode($centerUuid) . ');
+                }
+            });'), true);
         $form->addToHtmlPage();
         $GLOBALS['gCurrentSession']->addFormObject($form);
 

@@ -1440,6 +1440,8 @@
   <string name="PLG_FINANCE_USE_CASH">Nur eigene Barkassen</string>
   <string name="PLG_FINANCE_USE_CASH_DESC">Nur eigene Barkassen: Die Unterorganisation führt Barkassen und rechnet sie mit der Hauptorganisation ab. Beiträge gibt es dort nicht.</string>
   <string name="PLG_FINANCE_USE_CASH_HINT">Diese Unterorganisation führt nur eigene Barkassen. Diese Seite gibt es hier nicht.</string>
+  <string name="PLG_FINANCE_USE_CENTER">Vorgeschlagene Kostenstelle</string>
+  <string name="PLG_FINANCE_USE_CENTER_DESC">Sie ist bei neuen Buchungen aus dieser Unterorganisation und bei ihren Kassenabrechnungen schon ausgewählt und lässt sich dort ändern.</string>
   <string name="PLG_FINANCE_USE_DETAILS">Einzelbuchungen und Belege zeigen</string>
   <string name="PLG_FINANCE_USE_DETAILS_DESC">Ohne Haken sieht die Hauptorganisation bei Kassenabrechnungen nur Summen je Kategorie.</string>
   <string name="PLG_FINANCE_USE_JOINT">Gemeinsam</string>

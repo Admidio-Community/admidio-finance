@@ -247,6 +247,7 @@ Nur nötig, wenn es Unterorganisationen gibt.
 - [ ] In der Hauptorganisation unter Finanzen → Zahnrad → Unterorganisationen die Möglichkeit „Gemeinsam“ wählen und in der Unterorganisation das Plugin einschalten.
 - [ ] In der Unterorganisation anmelden und Finanzen öffnen. Oben steht der Name der Hauptorganisation, und zu sehen sind deren Zahlen.
 - [ ] Bei einem Konto eine Rolle der Unterorganisation unter „Buchen“ auswählen. Jemand mit dieser Rolle sieht in der Unterorganisation nur dieses Konto.
+- [ ] Ab 0.4.75: Bei „Gemeinsam“ eine Kostenstelle vorschlagen. Sie ist bei einer neuen Buchung aus der Unterorganisation schon ausgewählt und lässt sich ändern. In der Hauptorganisation ist weiterhin nichts ausgewählt.
 - [ ] „Keine Nutzung“ wählen. Der Menüpunkt verschwindet in der Unterorganisation, und die Seite lässt sich nicht öffnen.
 
 ## 29. Kassenabrechnung einer Unterorganisation (0.4.60)
@@ -257,6 +258,7 @@ Nur nötig, wenn eine Unterorganisation eigene Barkassen führen soll.
 - [ ] In der Unterorganisation eine Barkasse, Kategorien und zwei Buchungen in einem vergangenen Monat anlegen. Beiträge und Bankkonten gibt es dort nicht.
 - [ ] Den Monat unter „Abschluss und Prüfung“ abschließen und unter „Kassenabrechnungen“ abrechnen.
 - [ ] In der Hauptorganisation steht die Abrechnung unter „Zu erledigen“. Zu sehen sind nur Summen. Zurückgeben und in der Unterorganisation neu abrechnen.
+- [ ] Ab 0.4.75: Für die Unterorganisation eine Kostenstelle vorschlagen. Sie ist beim Bestätigen der Abrechnung schon ausgewählt.
 - [ ] Bestätigen. Die Barkasse der Hauptorganisation hat danach denselben Bestand wie die der Unterorganisation.
 - [ ] „Einzelbuchungen und Belege zeigen“ einschalten. Die Hauptorganisation kann jetzt auch die Belege öffnen.
 
