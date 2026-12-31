@@ -1509,7 +1509,7 @@
   <string name="PLG_FINANCE_WIZARD_REMOVAL">Finanzen: Der Umstieg von Mitgliedsbeitrag ist noch nicht abgeschlossen in: #VAR1#. Beim Entfernen geht auch der bisherige Stand des Umstiegs verloren.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL_OLD">Finanzen: Der Umstieg ist noch nicht umgeschaltet in: #VAR1#. Dort fehlen danach Daten für den Umstieg.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVE">Entferne Mitgliedsbeitrag jetzt unter Administration → Erweiterungen. Die installierte Version behält Bankdaten und Mandate für Finanzen. Danach geht es hier weiter.</string>
-  <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Entferne die alte Version von Mitgliedsbeitrag nur unter Administration → Erweiterungen. Benutze nicht ihre eigene Seite „Deinstallation“, denn sie löscht Bankdaten und Mandate.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Entferne die alte Version von Mitgliedsbeitrag nur unter Administration → Erweiterungen.</string>
   <string name="PLG_FINANCE_WIZARD_RESTART">bitte prüfen, mit dem bisherigen Format beginnt die Zählung wieder bei 1</string>
   <string name="PLG_FINANCE_WIZARD_ROLE">Gemeinsame Rolle anlegen</string>
   <string name="PLG_FINANCE_WIZARD_ROLE_CREATE">Rolle und Tarif anlegen</string>
@@ -1527,6 +1527,7 @@
   <string name="PLG_FINANCE_WIZARD_SWITCH_DESC">Beiträge in Finanzen speichern, bezahlte übernehmen und Mitgliedsbeitrag deaktivieren. Danach ist der Einzug in Finanzen frei.</string>
   <string name="PLG_FINANCE_WIZARD_TARIFFS">Tarife und Familien</string>
   <string name="PLG_FINANCE_WIZARD_TARIFFS_DESC">Aus den Rollen von Mitgliedsbeitrag werden Tarife. Bestätige zuerst, wer für welche Familie bezahlt.</string>
+  <string name="PLG_FINANCE_WIZARD_UNINSTALL_PAGE">Benutze nicht die eigene Seite „Deinstallation“ von Mitgliedsbeitrag. Sie löscht Bankdaten und Mandate, die Finanzen braucht.</string>
   <string name="PLG_FINANCE_WIZARD_USABLE">Finanzen ist jetzt zuständig und lässt sich ganz normal benutzen. Dieser letzte Schritt hat Zeit.</string>
   <string name="PLG_FINANCE_WIZARD_WAITING">Diese Organisationen brauchen Mitgliedsbeitrag noch: #VAR1#. Entferne es erst, wenn dort umgeschaltet ist.</string>
   <string name="PLG_FINANCE_YEARS">Jahre</string>

@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.78-dev.1 (31.12.2026)
+
+- Umstieg von Mitgliedsbeitrag: Der Assistent warnt jetzt auch bei Version 7 vor der Seite „Deinstallation“ von Mitgliedsbeitrag, in den Schritten „Umschalten“ und „Umstieg abschließen“. Diese Seite löscht Bankdaten und Mandate, die Finanzen braucht
+
 ## 0.4.77-dev.1 (31.12.2026)
 
 - Verbände: Der Hilfetext zu „Bei Eintritt oder Austritt im Jahr“ sagt jetzt, dass sich die Auswahl nach der Beitragsordnung des Dachverbands richtet. Voreingestellt bleibt der volle Jahresbeitrag

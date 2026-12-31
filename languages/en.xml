@@ -1509,7 +1509,7 @@
   <string name="PLG_FINANCE_WIZARD_REMOVAL">Finance: The change from Mitgliedsbeitrag is not completed in: #VAR1#. Removing the plugin also deletes the progress of the change.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL_OLD">Finance: The change has not been switched over in: #VAR1#. Data for the change would be missing there afterwards.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVE">Now remove Mitgliedsbeitrag in Administration → Extensions. The installed version keeps bank accounts and mandates for Finance. Then continue here.</string>
-  <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Remove the old version of Mitgliedsbeitrag only in Administration → Extensions. Do not use its own page for the removal, because that one deletes bank accounts and mandates.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Remove the old version of Mitgliedsbeitrag only in Administration → Extensions.</string>
   <string name="PLG_FINANCE_WIZARD_RESTART">please check, with the previous format the numbers would begin with 1 again</string>
   <string name="PLG_FINANCE_WIZARD_ROLE">Create a common role</string>
   <string name="PLG_FINANCE_WIZARD_ROLE_CREATE">Create role and tariff</string>
@@ -1527,6 +1527,7 @@
   <string name="PLG_FINANCE_WIZARD_SWITCH_DESC">Store the fees in Finance, take over the paid ones and disable Mitgliedsbeitrag. Afterwards Finance can collect.</string>
   <string name="PLG_FINANCE_WIZARD_TARIFFS">Tariffs and families</string>
   <string name="PLG_FINANCE_WIZARD_TARIFFS_DESC">The roles of Mitgliedsbeitrag become tariffs. First confirm who pays for which family.</string>
+  <string name="PLG_FINANCE_WIZARD_UNINSTALL_PAGE">Do not use the page “Uninstall” of Mitgliedsbeitrag itself. It deletes bank accounts and mandates that Finance needs.</string>
   <string name="PLG_FINANCE_WIZARD_USABLE">Finance is responsible now and can be used normally. There is no hurry with this last step.</string>
   <string name="PLG_FINANCE_WIZARD_WAITING">These organizations still need Mitgliedsbeitrag: #VAR1#. Do not remove it before they have switched over as well.</string>
   <string name="PLG_FINANCE_YEARS">Years</string>

@@ -324,6 +324,7 @@ final class AssistantPresenter
         }
         if ($progress->isOldEnabled) {
             $note('PLG_FINANCE_WIZARD_DISABLE');
+            $note('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
             $link($gL10n->get('PLG_FINANCE_WIZARD_PLUGINS'), $this->getPluginsUrl(), 'bi-puzzle');
         }
     }
@@ -342,6 +343,10 @@ final class AssistantPresenter
 
         $old = $this->assistant->old;
         $note('PLG_FINANCE_WIZARD_USABLE', array(), false);
+        // both versions have this page, and it deletes the data even if Finance needs them
+        if ($progress->isOldPresent) {
+            $note('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
+        }
         // the removal affects every organization at once
         if ($progress->openOrganizations > 0) {
             $note('PLG_FINANCE_WIZARD_WAITING', array(implode(', ', $this->assistant->progress->getWaitingFor())));

@@ -131,7 +131,7 @@ Dieser Schritt hat Zeit. Finanzen lässt sich schon normal benutzen.
 | Schritt 6 | Unter Administration → Erweiterungen entfernen. Admidio 6 löscht dabei nur den Ordner, auch wenn die Rückfrage alle Daten nennt. | Deaktiviert installiert lassen, bis der Assistent das Entfernen empfiehlt |
 | **Nie benutzen** | Die eigene Seite „Deinstallation“ | Die eigene Seite „Deinstallation“ |
 
-**Was die Seite „Deinstallation“ löscht:** In 6.1.0 und 7.0.0-beta.5 löscht sie die Profilfelder mit Mandaten, Mitgliedsnummer und Beitrittsdatum der Organisation und alle Einstellungen dort. IBAN, BIC, Bank und Kontoinhaber löscht sie auch, sobald keine andere Organisation das Plugin mehr eingerichtet hat. Vor dieser Seite warnt der Assistent bisher nur bei Version 6.
+**Was die Seite „Deinstallation“ löscht:** In 6.1.0 und 7.0.0-beta.5 löscht sie die Profilfelder mit Mandaten, Mitgliedsnummer und Beitrittsdatum der Organisation und alle Einstellungen dort. IBAN, BIC, Bank und Kontoinhaber löscht sie auch, sobald keine andere Organisation das Plugin mehr eingerichtet hat. Vor dieser Seite warnt der Assistent bei beiden Versionen, bei Version 7 seit 0.4.78-dev.1.
 
 **Was das Entfernen von Version 7 heute löscht:** 7.0.0-beta.5 löscht unter Administration → Erweiterungen Einstellungen, E-Mail-Texte und Zugriffsrollen **aller** Organisationen und dazu dieselben Profilfelder. Die Felder behält es nur, wenn das Plugin `cashbook` installiert ist, Finanzen steht noch nicht auf dieser Liste. Der Assistent prüft die installierte Version und zeigt so lange: „Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert.“ Schritt 6 lässt sich deshalb mit 7.0.0-beta.5 noch nicht abschließen. Das schadet nicht.
 
