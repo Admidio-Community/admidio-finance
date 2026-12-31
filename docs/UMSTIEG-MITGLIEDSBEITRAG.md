@@ -30,6 +30,22 @@ Stand 31.12.2026, Finanzen 0.4.76-dev.1. Verglichen mit dem Quellcode von Mitgli
 
 Auch Mitgliedsnummern vergibt Finanzen so lange nicht automatisch. Beides gilt nur, wo es Daten von Mitgliedsbeitrag gibt. Wird Version 7 vor dem Ende von Schritt 6 wieder aktiviert, greift die Sperre erneut.
 
+### Vor dem ersten Schritt: frühere Beiträge sichern
+
+Mitgliedsbeitrag 6 und 7 speichert je Person nur **einen** Beitrag und **ein** Bezahlt-Datum. Neue Werte ersetzen die alten. Finanzen kann deshalb nur diesen letzten Stand übernehmen, keine früheren Jahre.
+
+- [ ] Eine Sicherung der Datenbank und der Dateien machen. Sie und alte Exporte aus Mitgliedsbeitrag aufheben.
+- [ ] Wer frühere Beiträge braucht, sieht **vor Schritt 6** in der Änderungshistorie von Admidio nach. Im Profil der Person führt „Änderungshistorie“ dorthin. Zu Beitrag und Bezahlt-Datum stehen dort Zeitpunkt, „Vorheriger Wert“ und „Neuer Wert“, aber nicht das Beitragsjahr.
+
+Grenzen der Änderungshistorie, geprüft am Code von Admidio 6.0.0 Beta 3 und 6.1-dev:
+
+- **Sind die Profilfelder gelöscht, zeigt Admidio ihre Einträge nicht mehr an**, auch Administratoren nicht. Das gilt nach Schritt 6 und nach der Seite „Deinstallation“ von Mitgliedsbeitrag. In der Datenbank bleiben die Einträge stehen.
+- Sie enthält nur Änderungen aus der Zeit, in der sie eingeschaltet war. In einer neuen Installation ist sie für Profildaten eingeschaltet. Wer von Admidio 4 kommt, behält die damalige Einstellung. Sie steht unter Administration → Einstellungen → „Änderungshistorie“.
+- Ist dort eine „Aufbewahrungsdauer der Änderungshistorie (Tage)“ eingetragen, löscht Admidio ältere Einträge.
+- War in Mitgliedsbeitrag „Änderungsprotokoll aussetzen“ eingeschaltet, fehlen zum Beispiel Neuberechnungen und eingetragene Zahlungen.
+- Die Seite zeigt zunächst nur die letzten 365 Tage, wenn der Verein das nicht geändert hat. Für ältere Einträge den Zeitraum erweitern.
+- Sehen können sie Administratoren und wer das Profil der Person bearbeiten darf. Ein Verein kann sie auf Administratoren beschränken.
+
 ### 1. Vorbereiten
 
 Zu bestätigen:
