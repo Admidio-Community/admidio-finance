@@ -27,7 +27,7 @@ Under Families and joining → Add joining dates, the suggested date is the star
 
 ### Further rules
 
-The joining date (or role start if absent) is the start; the role end is the end. Family fees use the payer's dates, tiers use each member's dates. The payer is first in a tier, followed by other family members in descending age order. Multiple tariffs in one group are all calculated, flagged and treated as provisional. Missing dates of birth where required are flagged. Percentages, one-time fees, amount times profile field and negative amounts are not assigned to a group. Ambiguous families are reported rather than estimated.
+The joining date (or role start if absent) is the start; the role end is the end. Family fees use the payer's dates, tiers use each member's dates. The payer is first in a tier, followed by other family members in descending age order. Whoever changes during the year between roles with yearly tariffs of the same group pays only one of them: depending on the preference that of the first role of the year (default) or that of the last one. The preview names the other one. Multiple tariffs in one group at the same time are all calculated, flagged and treated as provisional. Missing dates of birth where required are flagged. Percentages, one-time fees, amount times profile field and negative amounts are not assigned to a group. Ambiguous families are reported rather than estimated.
 
 ## Modules
 

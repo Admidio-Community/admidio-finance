@@ -2,6 +2,13 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.71-dev.1 (2026-12-31)
+
+- Fees: whoever changes during the year between roles with yearly tariffs of the same tariff group now pays only one of them. Before, both were charged in full. The preview names the tariff that is not charged
+- New preference “Yearly tariff after a change of the role”: start of the year (the first role of the year, default) or end of the year (the last role of the year)
+- Roles that somebody has at the same time are still all charged and reported. Other tariff groups, monthly, quarterly and half-yearly tariffs are calculated as before
+- Stored fees do not change by themselves. The next fee run of a year shows the differences first
+
 ## 0.4.70-dev.1 (2026-12-31)
 
 - Change from Mitgliedsbeitrag: every page behind the steps now shows its step and leads back and on to the next page. “Next” is highlighted as soon as nothing is left to do on the page, a step is still only completed on the overview

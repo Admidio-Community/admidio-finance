@@ -467,15 +467,17 @@ final class CalculatorTest extends TestCase
     public function testRulesFromPreferences(): void
     {
         $settings = array(
-            'finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => ' -6 ',
+            'finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => ' -6 ', 'finance_tariff_key_date' => 'year_start',
             'finance_minimum_amount' => '5', 'finance_maximum_amount' => '1.250,50', 'finance_round_down' => true
         );
         $options = Options::fromSettings(2026, $settings);
         $this->assertSame('2026-06-30', $options->ageDate()->format('Y-m-d'));
         $this->assertSame(array(5.0, 1250.5, true), array($options->minimum, $options->maximum, $options->roundDown));
+        $this->assertSame(Options::KEY_DATE_YEAR_START, $options->tariffKeyDate);
+        $this->assertSame(Options::KEY_DATE_YEAR_END, Options::fromSettings(2026, array('finance_tariff_key_date' => 'year_end') + $settings)->tariffKeyDate);
 
         foreach (array(
-            'finance_age_key_date_offset' => '13', 'finance_minimum_amount' => '-1', 'finance_maximum_amount' => '4', 'finance_age_key_date' => 'other'
+            'finance_age_key_date_offset' => '13', 'finance_minimum_amount' => '-1', 'finance_maximum_amount' => '4', 'finance_age_key_date' => 'other', 'finance_tariff_key_date' => 'birthday'
         ) as $name => $value) {
             try {
                 Options::fromSettings(2026, array($name => $value) + $settings);
@@ -607,6 +609,129 @@ final class CalculatorTest extends TestCase
 
         $this->assertSame(array(1 => 105.0), $result->charged());
         $this->assertSame(array(), $result->notices);
+    }
+
+    /**
+     * The roles are 1 with 100, 2 with 60 and 3 with 30, all of them yearly.
+     * @return array<string,array{array<int,array{?string,?string}>,array<int,int>,array<int,int>,3?:?string,4?:?string}> role ID => first and last
+     *         day, the tariffs charged at the start and at the end of the year, date of accession and exit
+     */
+    public static function roleChangeProvider(): array
+    {
+        return array(
+            'change in July' => array(array(1 => array(null, '2026-06-30'), 2 => array('2026-07-01', null)), array(1), array(2)),
+            'change on the same day' => array(array(1 => array(null, '2026-07-01'), 2 => array('2026-07-01', null)), array(1), array(2)),
+            'change on 31 December' => array(array(1 => array(null, '2026-12-30'), 2 => array('2026-12-31', null)), array(1), array(2)),
+            'two changes' => array(array(1 => array('2020-01-01', '2026-03-31'), 2 => array('2026-04-01', '2026-08-31'), 3 => array('2026-09-01', '9999-12-31')), array(1), array(3)),
+            'joined in March, then changed' => array(array(2 => array('2026-03-01', '2026-06-30'), 1 => array('2026-07-01', null)), array(2), array(1), '2026-03-01'),
+            'changed, then left' => array(array(1 => array(null, '2026-03-31'), 2 => array('2026-04-01', '2026-09-30')), array(1), array(2), null, '2026-09-30'),
+            'left, the role has no end' => array(array(1 => array(null, '2026-03-31'), 2 => array('2026-04-01', null)), array(1), array(2), null, '2026-09-30'),
+            'gap between the roles' => array(array(1 => array(null, '2026-02-28'), 2 => array('2026-10-01', null)), array(1), array(2)),
+            'left without a change' => array(array(1 => array(null, '2026-03-31')), array(1), array(1), null, '2026-03-31'),
+            'change of the previous year' => array(array(1 => array(null, '2025-12-31'), 2 => array('2026-01-01', null)), array(2), array(2))
+        );
+    }
+
+    /**
+     * @dataProvider roleChangeProvider
+     * @param array<int,array{?string,?string}> $roles
+     * @param array<int,int> $start
+     * @param array<int,int> $end
+     */
+    public function testOnlyTheYearlyTariffOfTheKeyDateAfterAChange(array $roles, array $start, array $end, ?string $entry = null, ?string $exit = null): void
+    {
+        $tariffs = array($this->fixed(100), $this->fixed(60, 2, array('roleId' => 2)), $this->fixed(30, 3, array('roleId' => 3)));
+        $people = array((new Person(1, '1980-05-05', array(), null, $entry, $exit))->withRoles($roles));
+        $inYear = array_keys(array_filter($roles, static fn (array $dates): bool => $dates[1] !== '2025-12-31'));
+
+        foreach (array(Options::KEY_DATE_YEAR_START => $start, Options::KEY_DATE_YEAR_END => $end) as $keyDate => $expected) {
+            foreach (array($tariffs, array_reverse($tariffs)) as $list) {
+                $result = $this->calculate($list, $people, array('tariffKeyDate' => $keyDate));
+                $this->assertSame($expected, array_map(static fn (LineItem $item): int => $item->tariffId, $result->fees[1]->items));
+                $this->assertSame(array(1 => 100.0, 2 => 60.0, 3 => 30.0)[$expected[0]], $result->fees[1]->amount);
+                $this->assertFalse($result->fees[1]->isProvisional);
+
+                $leftOut = array_merge(array(), ...array_map(static fn (Notice $notice): array => $notice->tariffIds, $result->notices));
+                sort($leftOut);
+                $missing = array_values(array_diff($inYear, $expected));
+                sort($missing);
+                $this->assertSame($missing, $leftOut);
+                $this->assertSame($missing === array() ? array() : array(Notice::TARIFF_CHANGED), array_column($result->notices, 'code'));
+            }
+        }
+    }
+
+    /**
+     * Only yearly tariffs of one group are compared. Everything else is added as before.
+     */
+    public function testChangeOfTheRoleOutsideTheRule(): void
+    {
+        $change = array(1 => array(null, '2026-06-30'), 2 => array('2026-07-01', null));
+        $check = function (array $more, array $roles, float $amount, array $codes): void {
+            foreach (array(Options::KEY_DATE_YEAR_START, Options::KEY_DATE_YEAR_END) as $keyDate) {
+                $tariffs = array($this->fixed(120, 1, array_diff_key($more, array('group' => true))), $this->fixed(60, 2, array('roleId' => 2) + $more));
+                $result = $this->calculate($tariffs, array((new Person(1, '1980-05-05'))->withRoles($roles)), array('tariffKeyDate' => $keyDate));
+                $this->assertSame(array(1 => $amount), $result->charged());
+                $this->assertSame($codes, array_column($result->notices, 'code'));
+            }
+        };
+
+        $check(array('group' => 'Judo'), $change, 180.0, array());
+        $check(array('period' => 12), $change, 90.0, array());
+        $check(array('period' => 4), $change, 90.0, array());
+        $check(array('period' => 2), $change, 90.0, array());
+        // roles at the same time are no change
+        $check(array(), array(1 => array(null, null), 2 => array('2026-07-01', null)), 180.0, array(Notice::TARIFF_CONFLICT));
+        $check(array(), array(1 => array(null, '2026-08-31'), 2 => array('2026-07-01', null)), 180.0, array(Notice::TARIFF_CONFLICT));
+    }
+
+    /**
+     * A discount and a one-time fee stay, whatever happens to the yearly tariffs.
+     */
+    public function testDiscountStaysAfterAChange(): void
+    {
+        $tariffs = array($this->fixed(100), $this->fixed(60, 2, array('roleId' => 2)), $this->fixed(-10, 3, array('roleId' => 2)), $this->fixed(5, 4, array('roleId' => 2, 'period' => -1)));
+        $people = array((new Person(1, '1980-05-05'))->withRoles(array(1 => array(null, '2026-06-30'), 2 => array('2026-07-01', null))));
+
+        $this->assertSame(array(1 => 95.0), $this->calculate($tariffs, $people)->charged());
+        $this->assertSame(array(1 => 55.0), $this->calculate($tariffs, $people, array('tariffKeyDate' => Options::KEY_DATE_YEAR_END))->charged());
+    }
+
+    /**
+     * Everybody changes from the tariff for members to that for families, which replaces the first one.
+     */
+    public function testChangeToAFamilyTariff(): void
+    {
+        $tariffs = array($this->fixed(48), $this->fixed(100, 2, array('roleId' => 2, 'per' => Tariff::PER_FAMILY, 'replaces' => array(1))));
+        $before = array(1 => array(null, '2026-06-30'));
+        $after = array(2 => array('2026-07-01', null));
+        $people = array((new Person(1, '1980-05-05'))->withRoles($before + $after), (new Person(2, '2012-05-05', array(), 1))->withRoles($before + $after));
+
+        $this->assertSame(array(1 => 96.0), $this->calculate($tariffs, $people)->charged());
+        $this->assertSame(array(1 => 100.0), $this->calculate($tariffs, $people, array('tariffKeyDate' => Options::KEY_DATE_YEAR_END))->charged());
+
+        // for a child who is new the family tariff counts, so it is due and replaces the others as before
+        $people[1] = (new Person(2, '2012-05-05', array(), 1))->withRoles($after);
+        $result = $this->calculate($tariffs, $people);
+        $this->assertSame(array(1 => 100.0), $result->charged());
+        $this->assertSame(array(), $result->notices);
+    }
+
+    /**
+     * Whoever does not count any more has no place in the tiers.
+     */
+    public function testNextPersonMovesUpInTheTiersAfterAChange(): void
+    {
+        $tariffs = array($this->tiers(), $this->fixed(60, 2, array('roleId' => 2)));
+        $people = array(
+            (new Person(1, '1980-05-05'))->withRoles(array(1 => array(null, '2026-06-30'), 2 => array('2026-07-01', null))),
+            $this->person(2, '2012-05-05', 1)
+        );
+
+        $this->assertSame(array(1 => 42.0), $this->calculate($tariffs, $people)->charged());
+        $result = $this->calculate($tariffs, $people, array('tariffKeyDate' => Options::KEY_DATE_YEAR_END));
+        $this->assertSame(array(1 => 90.0), $result->charged());
+        $this->assertSame(1, $this->places($result, 1)[2]);
     }
 
     public function testProfileFieldValues(): void

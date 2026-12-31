@@ -182,7 +182,7 @@ final class AssociationServiceTest extends AdministratorTestCase
         $service->save($association, $people[0], array('level' => $member->uuid, 'begin' => '2025-11-01'));
         $service->save($association, $people[1], array('level' => $family->uuid, 'begin' => '2024-01-01', 'end' => '2025-02-01'));
         $service->save($association, $people[2], array('level' => $honorary->uuid, 'begin' => '2024-01-01'));
-        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
+        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => 'year_start', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
         $fees = fn (int $year): array => array_map(static fn ($fee): float => $fee->amount, (new FeeService(new TariffService($this->getDatabase(), $this->orgId), new MemberService($this->getDatabase(), $this->orgId), $settings, $service))->calculate($year)['result']->fees);
 
         // no tariff of the club is needed, the whole year counts and a level without an amount costs nothing

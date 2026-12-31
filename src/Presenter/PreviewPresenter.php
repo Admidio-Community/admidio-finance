@@ -42,6 +42,7 @@ final class PreviewPresenter
         Notice::BIRTHDAY_MISSING => 'PLG_FINANCE_NOTICE_BIRTHDAY_MISSING',
         Notice::BIRTHDAY_PLACE => 'PLG_FINANCE_NOTICE_BIRTHDAY_MISSING',
         Notice::TARIFF_CONFLICT => 'PLG_FINANCE_NOTICE_TARIFF_CONFLICT',
+        Notice::TARIFF_CHANGED => 'PLG_FINANCE_NOTICE_TARIFF_CHANGED',
         Notice::FIELD_INVALID => 'PLG_FINANCE_NOTICE_FIELD_INVALID',
         Notice::TARIFF_INCOMPLETE => 'PLG_FINANCE_NOTICE_TARIFF_INCOMPLETE',
         Notice::NEGATIVE_TOTAL => 'PLG_FINANCE_NOTICE_NEGATIVE_TOTAL'
@@ -165,9 +166,9 @@ final class PreviewPresenter
         global $gL10n;
 
         $concerned = array_map(static fn (int $id): Tariff => $tariffs[$id], $notice->tariffIds);
-        if ($notice->code === Notice::TARIFF_CONFLICT) {
+        if (in_array($notice->code, array(Notice::TARIFF_CONFLICT, Notice::TARIFF_CHANGED), true)) {
             $list = implode(', ', array_map(static fn (Tariff $tariff): string => $tariff->name, $concerned));
-            return array($gL10n->get('PLG_FINANCE_NOTICE_CONFLICT', array(TariffPresenter::groupName($concerned[0]->group), $list)));
+            return array($gL10n->get($notice->code === Notice::TARIFF_CONFLICT ? 'PLG_FINANCE_NOTICE_CONFLICT' : 'PLG_FINANCE_NOTICE_LEFT_OUT', array(TariffPresenter::groupName($concerned[0]->group), $list)));
         }
 
         $texts = array();

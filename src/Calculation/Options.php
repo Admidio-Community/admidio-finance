@@ -31,6 +31,7 @@ final class Options
      * @param float $minimum Fees up to and including this amount are not charged.
      * @param float|null $maximum Highest fee of one payer, null without limit.
      * @param bool $roundDown Whether the fee is rounded down to whole units.
+     * @param string $tariffKeyDate Which yearly tariff counts after a change of the role: that of KEY_DATE_YEAR_START or KEY_DATE_YEAR_END.
      * @throws InvalidArgumentException if a value is not allowed
      */
     public function __construct(
@@ -39,10 +40,12 @@ final class Options
         public readonly int $keyDateOffset = 0,
         public readonly float $minimum = 0.0,
         public readonly ?float $maximum = null,
-        public readonly bool $roundDown = false
+        public readonly bool $roundDown = false,
+        public readonly string $tariffKeyDate = self::KEY_DATE_YEAR_START
     ) {
         if ($year < 1900 || $year > 9999
             || !in_array($keyDate, array(self::KEY_DATE_YEAR_START, self::KEY_DATE_YEAR_END, self::KEY_DATE_BIRTHDAY), true)
+            || !in_array($tariffKeyDate, array(self::KEY_DATE_YEAR_START, self::KEY_DATE_YEAR_END), true)
             || abs($keyDateOffset) > 12 || $minimum < 0 || ($maximum !== null && $maximum < 0)
             || ($maximum !== null && $maximum < $minimum)) {
             throw new InvalidArgumentException('Invalid rules of the calculation');
@@ -72,7 +75,8 @@ final class Options
             (int)$offset,
             $minimum === '' ? 0.0 : Decimal::parse($minimum),
             $maximum === '' ? null : Decimal::parse($maximum),
-            (bool)$settings['finance_round_down']
+            (bool)$settings['finance_round_down'],
+            (string)$settings['finance_tariff_key_date']
         );
     }
 

@@ -384,6 +384,8 @@ final class TariffPresenter
         return array('error' => false, 'items' => array(
             array('label' => $gL10n->get('PLG_FINANCE_SETTING_KEY_DATE'), 'value' => $options->keyDate === Options::KEY_DATE_BIRTHDAY
                 ? $gL10n->get('PLG_FINANCE_KEY_DATE_BIRTHDAY') : $options->ageDate()->format($gSettingsManager->getString('system_date'))),
+            array('label' => $gL10n->get('PLG_FINANCE_SETTING_TARIFF_KEY_DATE'), 'value' => $gL10n->get($options->tariffKeyDate === Options::KEY_DATE_YEAR_START
+                ? 'PLG_FINANCE_TARIFF_KEY_DATE_START' : 'PLG_FINANCE_TARIFF_KEY_DATE_END')),
             array('label' => $gL10n->get('PLG_FINANCE_SETTING_MINIMUM'), 'value' => $options->minimum > 0 ? Money::format($options->minimum) : $gL10n->get('PLG_FINANCE_NONE')),
             array('label' => $gL10n->get('PLG_FINANCE_SETTING_MAXIMUM'), 'value' => $options->maximum === null ? $gL10n->get('PLG_FINANCE_NONE') : Money::format($options->maximum)),
             array('label' => $gL10n->get('PLG_FINANCE_SETTING_ROUND_DOWN'), 'value' => $gL10n->get($options->roundDown ? 'SYS_YES' : 'SYS_NO'))
