@@ -2,6 +2,10 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.78-dev.1 (2026-12-31)
+
+- Change from Mitgliedsbeitrag: the wizard now warns about the page “Uninstall” of Mitgliedsbeitrag for version 7 as well, in the steps “Switch over” and “Complete the change”. This page deletes bank accounts and mandates that Finance needs
+
 ## 0.4.77-dev.1 (2026-12-31)
 
 - Associations: the help text of “If somebody joins or leaves during the year” now says that the choice follows the fee rules of the umbrella association. The default is still the full yearly fee

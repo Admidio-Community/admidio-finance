@@ -15,9 +15,11 @@ use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Preferences\ValueObject\SettingsManager;
+use Admidio\Session\Entity\Session;
 use Admidio\Tests\Support\AdmidioTestFixture;
 use Admidio\Tests\Support\AdministratorTestCase;
 use AdmidioPlugin\Finance\Migration\Assistant;
+use AdmidioPlugin\Finance\Migration\AssistantPresenter;
 use AdmidioPlugin\Finance\Migration\CleanupService;
 use AdmidioPlugin\Finance\Migration\CommonRoleService;
 use AdmidioPlugin\Finance\Migration\Family;
@@ -25,6 +27,7 @@ use AdmidioPlugin\Finance\Migration\MembershipFee;
 use AdmidioPlugin\Finance\Migration\Progress;
 use AdmidioPlugin\Finance\Migration\ProgressService;
 use AdmidioPlugin\Finance\Migration\SettingsTransfer;
+use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\Presenter\ComparisonPresenter;
 use AdmidioPlugin\Finance\Service\BillingService;
 use AdmidioPlugin\Finance\Service\ComparisonService;
@@ -226,6 +229,64 @@ final class AssistantTest extends AdministratorTestCase
         $this->install(true);
         $this->enable('membershipfee', $this->otherOrgId);
         $this->assertSame(array($this->otherOrgId => 'Other club'), $this->progress()->getWaitingFor());
+    }
+
+    /**
+     * @return array<int,string> Returns the notes of the current step as the page shows them.
+     */
+    private function currentNotes(): array
+    {
+        $page = (new AssistantPresenter(Plugin::read(dirname(__DIR__, 2)), $this->assistant(), Module::apply($this->settings)))->create(self::YEAR, null);
+
+        return array_merge(...array_map(static fn (array $step): array => array_column($step['notes'], 'text'), $page->getSmartyTemplate()->getTemplateVars('steps')));
+    }
+
+    public function testBothVersionsOfTheOldPluginWarnAboutTheirUninstallPage(): void
+    {
+        global $gL10n;
+
+        $warning = $gL10n->get('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
+        $path = sys_get_temp_dir() . '/finance-test-' . bin2hex(random_bytes(6));
+        mkdir($path);
+        $session = $GLOBALS['gCurrentSession'] ?? null;
+        $GLOBALS['gCurrentSession'] = $this->createStub(Session::class);
+        $GLOBALS['gCurrentSession']->method('getCsrfToken')->willReturn('token');
+        try {
+            $this->progress()->store(Progress::SWITCH, DATE_NOW);
+
+            // version 7 is only disabled
+            PluginRegistry::setPluginsPath($path);
+            $this->install(true);
+            $notes = $this->currentNotes();
+            $this->assertContains($warning, $notes);
+            $this->assertContains($gL10n->get('PLG_FINANCE_WIZARD_KEEP'), $notes);
+
+            // somebody has enabled it again, then its pages can be opened
+            $this->enable('membershipfee', $this->orgId);
+            $notes = $this->currentNotes();
+            $this->assertContains($warning, $notes);
+            $this->assertContains($gL10n->get('PLG_FINANCE_WIZARD_DISABLE'), $notes);
+            $this->enable('membershipfee', $this->orgId, false);
+
+            // of version 6 there is only the folder
+            mkdir($path . '/mitgliedsbeitrag');
+            PluginRegistry::setPluginsPath($path);
+            $this->install(false);
+            $notes = $this->currentNotes();
+            $this->assertContains($warning, $notes);
+            $this->assertContains($gL10n->get('PLG_FINANCE_WIZARD_REMOVE_LEGACY'), $notes);
+
+            rmdir($path . '/mitgliedsbeitrag');
+            PluginRegistry::setPluginsPath($path);
+            $this->assertNotContains($warning, $this->currentNotes());
+        } finally {
+            $GLOBALS['gCurrentSession'] = $session;
+            PluginRegistry::setPluginsPath(null);
+            if (is_dir($path . '/mitgliedsbeitrag')) {
+                rmdir($path . '/mitgliedsbeitrag');
+            }
+            rmdir($path);
+        }
     }
 
     public function testSettingsAreTakenOverOnlyIfTheyAreClear(): void
