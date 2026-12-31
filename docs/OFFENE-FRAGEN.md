@@ -79,7 +79,7 @@ Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht 
 | --- | --- | --- |
 | X-01 | DATEV-Datei probeweise einlesen. Bisher hat das niemand gemacht. | Steuerbüro |
 | X-02 | Zuwendungsbestätigung ansehen lassen | Finanzamt oder Steuerberatung |
-| X-03 | Lastschriftdatei mit einer Testdatei prüfen. Auch gegen das offizielle Schema ist sie nicht geprüft, dafür muss die Schemadatei heruntergeladen werden. | Bank |
+| X-03 | Lastschriftdatei mit einer Testdatei prüfen. Gegen das offizielle Schema der Deutschen Kreditwirtschaft (GBIC_5) ist sie seit dem 31.12.2026 ohne Abweichung geprüft, siehe [Tests](TESTING.md#sepa-schema). | Bank |
 | X-04 | Welche Aufbewahrungsfristen gelten für Beiträge, Buchungen und Belege? Vorgabe für Beiträge sind 10 Jahre. | Steuerberatung |
 | X-05 | Ist der Verein umsatzsteuerpflichtig oder Kleinunternehmer, und welcher Kontenrahmen gilt? | Steuerberatung |
 | X-06 | Ist der Beitrag für den Dachverband ein durchlaufender Posten? | Steuerberatung |

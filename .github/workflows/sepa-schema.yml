@@ -1,0 +1,42 @@
+# EN: Check the direct debit file against the official schema. It is separate from the plugin tests because it
+#     depends on the website that publishes the schema.
+# DE: Lastschriftdatei gegen das offizielle Schema prüfen. Getrennt von den Plugin-Tests, weil die Prüfung von
+#     der Website abhängt, die das Schema veröffentlicht.
+name: SEPA schema / SEPA-Schema
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'src/DirectDebit/**'
+      - 'tests/Schema/**'
+      - 'tools/fetch-sepa-schema.py'
+      - '.github/workflows/sepa-schema.yml'
+  schedule:
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schema:
+    name: Direct debit file / Lastschriftdatei
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          extensions: dom, mbstring, simplexml
+          tools: phpunit:9.6
+          coverage: none
+      - name: Get the official schema / Offizielles Schema holen
+        run: python3 tools/fetch-sepa-schema.py "$RUNNER_TEMP/pain.008.001.08.xsd"
+      - name: Validate the files / Dateien prüfen
+        run: |
+          export FINANCE_SEPA_XSD="$RUNNER_TEMP/pain.008.001.08.xsd"
+          phpunit --no-configuration --fail-on-warning --fail-on-risky --fail-on-skipped tests/Schema
