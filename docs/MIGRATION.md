@@ -1,31 +1,160 @@
-# Migration from Mitgliedsbeitrag to Finance
+# Change from Mitgliedsbeitrag to Finance
 
 **English** · [Deutsch](UMSTIEG-MITGLIEDSBEITRAG.md)
 
-Based on Finance 0.4.65-dev.1 and Mitgliedsbeitrag 7.0.0-beta.5 (German guide dated 28 December 2026). All data in examples must be fictional.
+As of 31 December 2026, Finance 0.4.76-dev.1. Compared with the source code of Mitgliedsbeitrag (Membership Fee) 6.1.0 and 7.0.0-beta.5. All names and amounts are invented.
 
-## First: do not switch a running club yet
+[First things first](#first-things-first) · [The assistant](#the-assistant) · [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7) · [Changing later](#changing-later) · [Role mapping](#role-mapping) · [Differences](#why-amounts-can-differ) · [Limits](#limits-of-the-suggestions)
 
-Both plugins may coexist in a test installation. Finance can calculate and save trial fees and payments without modifying Mitgliedsbeitrag data. Until migration is approved, only Mitgliedsbeitrag is authoritative for payment status and direct debit. Finance is not approved for production.
+## First things first
+
+**No club has to do anything today.** Finance is not approved for production use yet. Only try the change in a test copy.
+
+- Both plugins may be installed side by side. Mitgliedsbeitrag stays responsible until the switch, and fees are only collected there.
+- Finance does not change any data of Mitgliedsbeitrag before the last step. Only that step deletes something, and only after confirmation.
+- Nobody has to copy IBANs, account holders or mandates. Both plugins use the same profile fields. As long as Mitgliedsbeitrag collects the fees, changes made in Finance take effect there at once.
+- **Do not remove Mitgliedsbeitrag on your own** and never use its page “Uninstall”. Both can delete bank accounts and mandates, see [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7).
 
 ## The assistant
 
-Since 0.4.67-dev.1 “Change from Mitgliedsbeitrag” (Finance → gear icon, administrators only) guides through six steps: prepare, settings, tariffs and families, compare, switch over, complete. Steps without content count as done and the progress is stored per organization.
+“Change from Mitgliedsbeitrag” is behind the gear icon in Finance. The start page also points to it while the change is in progress. Only administrators can open it.
 
-- **Collecting in Finance is locked until “Switch over” is completed** and Mitgliedsbeitrag is disabled, also for administrators, but only where data of Mitgliedsbeitrag exist. Afterwards Finance is fully usable, even if the old plugin is only disabled.
-- Remove version 6 only in Administration → Extensions, never with its own uninstall page, which deletes accounts and mandates. Remove version 7 only when the assistant says so; it checks whether the installed version keeps the profile fields for Finance.
-- The last step lists and, after confirmation, deletes the settings, e-mail texts, access role and menu entry of the old plugin and the profile fields for fee, fee text, paid and due date of the current organization. Accounts, account holders, all mandate fields, member numbers and the date of accession are always kept.
-- The change is available in all releases 1.x of Finance. For 2.0 and later install 1.x first, complete the change and update afterwards.
+- The assistant has six steps. The progress is stored **per organization**, and you can stop at any time.
+- The steps open one after the other. “Complete this step” leads on, all points have to be ticked for it. Step 6 ends with the deletion.
+- Steps 2 to 4 count as done by themselves if there is nothing to do.
+- The pages behind steps 3 to 6 show for example “Step 3 of 6 · Tariffs and families” at the top and “Back” and “Next” at the bottom. “Next” is highlighted as soon as nothing is left to do on the page. It never completes a step, this is only possible on the overview. The page “Create a common role” and the deletion list only have “Back”.
 
-## Migration checklist
+**Collecting in Finance is locked until step 5 is completed and Mitgliedsbeitrag 7 is disabled**, also for administrators. New collections, SEPA files and advance notices are not possible until then. Finance shows this message:
 
-1. Back up Admidio. Run the existing plugin's checks and fix errors. Install Finance in a test copy as an administrator. Open the migration page; suggestions require confirmation before tariff creation, and settings are taken over with one click.
-2. Transfer the age reference date and offset, minimum and rounding settings. Mitgliedsbeitrag uses 31 December of the previous year; use 31 December with a −12 month offset in Finance, accounting for an existing offset.
-3. Select and create proposed tariffs. Put age roles in one group and additive roles in their own groups. For multiple family roles create the common role and its tariff on the page with the preview. Leave old fees and fee periods in place for the old plugin.
-4. Create the payer relationship under Families and joining. Open Import families, review unambiguous groups in bulk and confirm or select payers for the remaining rows. Review roles containing more than one family; multiple leaders are the only automatic indication. Undo if needed; only relationships created by that migration are removed. Retain the old family roles until migration is complete.
-5. Check dates of birth for age-based tariffs, tiers and family composition. Configure the joining-date field (type date) or use role start only when appropriate. For an empty joining date, Mitgliedsbeitrag uses the full year while Finance uses role start. Complete missing dates; if a field is not suggested, choose it after comparing amounts.
-6. In the **test copy only**, recalculate and save old fees using overwrite mode, including individual contributions. Leave selection filters empty. Never recalculate live stored fees merely for comparison. Preview Finance for the same year, resolve warnings, compare the stored old amounts against Finance and explain every justified discrepancy.
-7. Only after review and project/board approval: enable payments and direct debit in Finance and review incomplete mandates. Both use the same profile fields, so edits affect the old plugin while it remains active. Transfer the membership-number format and issue new numbers in only one plugin. Have the bank validate a test SEPA file. Transfer notification text manually; placeholders for address, phone, birth date, bank and membership number from the old plugin do not exist in Finance notification text. Only the old plugin may collect until migration, to prevent double debits. Save the current year's Finance fee run. After the final old collection, import paid fees for the year last calculated by the old plugin, reviewing mismatches individually. Reconcile outstanding totals before collecting or requesting payment. Disable the old plugin, **do not remove it**: removing it can delete bank-data/mandate profile fields.
+> Collecting with Finance is locked until the step "Switch over" of the change is completed and Mitgliedsbeitrag is disabled here. Otherwise both plugins could collect the same fees.
+
+Finance does not assign member numbers automatically during this time either. Both only applies where data of Mitgliedsbeitrag exist. If version 7 is enabled again before the end of step 6, the lock returns.
+
+### 1. Prepare
+
+To confirm:
+
+- [ ] “There is a current backup of the database and the files of Admidio.”
+- [ ] “The last collection with Mitgliedsbeitrag is completed and all payments are recorded there.”
+
+Recommended before:
+
+- Run the “Tests” under Tools in Mitgliedsbeitrag and correct the errors.
+- Update the stored fees, because step 4 compares them. It is best to use a **test copy**: run and save the “Recalculation” with the mode “Overwrite”, then the individual contributions. Leave “not paid” and the selection of roles empty, otherwise members are missing. **Do not recalculate in a running club only for the comparison**, this overwrites the stored fees.
+
+### 2. Settings
+
+The assistant shows six values: “Key date for the age”, “Move the key date by months”, “Minimum amount”, “Round down to whole amounts”, “Date of accession” and “Format of the member number”.
+
+- [ ] “Take over the values” stores everything that is clear. If everything was clear, the step is done.
+- [ ] If a value says “please check”, enter it in the settings of Finance yourself. Then confirm: “I have checked the other values and entered them in the settings of Finance.”
+
+Good to know:
+
+- Mitgliedsbeitrag determines the age on 31 December of the **previous** year. In Finance this is the key date “31 December”, moved by -12 months. The assistant includes an offset that is set in Mitgliedsbeitrag.
+- “with the previous format the numbers would begin with 1 again” means that no existing member number fits the format.
+- Missing dates of accession can be entered together under Finance → gear icon → “Families and accession”. Without a date Mitgliedsbeitrag charges the whole year, Finance uses the begin of the role.
+- Enter the date of birth of everybody who has a tariff with an age limit or tiers.
+
+### 3. Tariffs and families
+
+First “Take over families”, then “Suggested tariffs”.
+
+**Take over families**
+
+- [ ] If there is no relationship to the payer yet, first select or create the type “Fee payer”. The page leads there.
+- [ ] Look through the list under “Clear” and choose “Connect the selected families”. Watch out for roles that contain two families. The page only recognizes them by several leaders.
+- [ ] Go through “Please confirm” and “Choose the payer” one by one.
+- [ ] Under “Clarify first” the data contradict each other. Correct the roles or relationships in the profile.
+- [ ] If something is wrong, choose “Undo” under “Previous takeovers”. Only the relationships created by that takeover are deleted.
+
+Example: the role “Fam100 Muster” contains Anna (leader), Tom and Mia. The page enters Anna as payer for Tom and Mia, and nothing for Anna.
+
+**Suggested tariffs**
+
+- [ ] Tick the tariffs that fit and choose “Create the selected tariffs”. The [table below](#role-mapping) explains the types.
+- [ ] For several family roles open “Create a common role”, check the list and choose “Create role and tariff”. Only the payers become members, with the previous begin of their membership. The payer of all these families has to be confirmed first.
+
+Leave fees and periods in the old roles as they are, and keep the old family roles until the change is completed. The step can be completed as soon as there is at least one tariff. If something is still open, you confirm deliberately: “Tariffs and families are complete. Whatever is still open is not needed.”
+
+### 4. Compare
+
+- [ ] Open “Comparison with Mitgliedsbeitrag”. It compares the fees that Mitgliedsbeitrag stored in the profiles most recently with those of Finance. The overview also offers the year before and after. Choose the year that Mitgliedsbeitrag calculated last.
+- [ ] Clarify every row under “Open”. If the difference is right, enter the reason and save it. The row then moves to “Explained”.
+- [ ] Confirm: “The fees are the same or the differences are explained.”
+
+The step cannot be completed while there are differences without an explanation. The compared year also applies to step 5.
+
+| Payer | Mitgliedsbeitrag | Finance | Explanation | Group |
+| --- | --- | --- | --- | --- |
+| Muster, Anna | €260 | €260 | | Same |
+| Beispiel, Bernd | – | €24 | Left in June, see [below](#why-amounts-can-differ) | Explained |
+
+### 5. Switch over
+
+Get the approval of the board first. Then in this order:
+
+- [ ] Switch on “Payments” under Finance → gear icon → Modules, otherwise paid fees cannot be taken over.
+- [ ] Open the “Preview of the fees”, clarify the notes and choose “Next” for the “Fee run”. Choose “Store fees” there.
+- [ ] Open “Take over paid fees”. Everything under “Exact match” has to be taken over before the step can be completed. Look at “Please check” one by one. Whatever is left there and under “Not possible yet” counts as open in Finance. A takeover can be undone as long as none of its payments has a return.
+- [ ] Check under “Fees” whether the total of the open fees is right.
+- [ ] Version 7: **disable Mitgliedsbeitrag in Administration → Extensions, but do not remove it**. This does not apply to version 6.
+- [ ] Confirm: “From now on only Finance calculates and collects fees. The list of open fees has been checked.”
+
+Now Finance is responsible and can collect fees. Before the first real collection:
+
+- [ ] Switch on the module “Direct debit” and go through the group “Incomplete” under “Accounts and mandates”.
+- [ ] Have the bank check a test file. Because of the lock it can only be created now, or before in a test copy that has already been switched over. No bank has accepted a file from Finance yet.
+- [ ] Transfer the e-mail text of the advance notice by hand. Finance has no placeholders for address, phone, birthday, bank and member number.
+
+### 6. Complete the change
+
+There is no hurry with this step. Finance can already be used normally.
+
+- [ ] Remove Mitgliedsbeitrag, but only as the assistant says, see [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7). The removal applies to all organizations. If the assistant names other organizations that still need Mitgliedsbeitrag, they have to switch over first.
+- [ ] Open “Show what will be deleted” and check the list.
+- [ ] Tick “I have a backup and want to delete these data permanently.” and choose “Delete permanently”. Afterwards the data can only be restored from a backup.
+
+| Is deleted, only in this organization | Is always kept |
+| --- | --- |
+| Settings and e-mail texts of Mitgliedsbeitrag | IBAN, BIC and bank |
+| Role for the access to Mitgliedsbeitrag, unless it is still needed | Account holder with address and e-mail |
+| Menu entry of Mitgliedsbeitrag | All mandate fields |
+| Profile fields for fee, fee text, paid and due date, unless Finance uses them | Member number and date of accession |
+
+## Mitgliedsbeitrag 6 and 7
+
+| | Version 6 | Version 7 |
+| --- | --- | --- |
+| Runs with | Admidio 5. Admidio 6 only lists it and does not run it any more. | Admidio 6 |
+| Step 5 | Nothing to disable | Disable it in Administration → Extensions |
+| Step 6 | Remove it in Administration → Extensions. Admidio 6 only deletes the folder, even if the confirmation mentions all data. | Leave it installed and disabled until the assistant recommends the removal |
+| **Never use** | Its own page “Uninstall” | Its own page “Uninstall” |
+
+**What the page “Uninstall” deletes:** in 6.1.0 and 7.0.0-beta.5 it deletes the profile fields with mandates, member number and date of accession of the organization and all settings there. It also deletes IBAN, BIC, bank and account holder as soon as no other organization has the plugin set up. So far the assistant only warns about this page for version 6.
+
+**What the removal of version 7 deletes today:** in Administration → Extensions, 7.0.0-beta.5 deletes the settings, e-mail texts and access roles of **all** organizations, and the same profile fields as well. It only keeps the fields if the plugin `cashbook` is installed, Finance is not on this list yet. The assistant checks the installed version and says until then: “Leave Mitgliedsbeitrag installed and only disabled for now.” Therefore step 6 cannot be completed with 7.0.0-beta.5 yet. This does no harm.
+
+**Planned:** a change for Mitgliedsbeitrag has been [submitted](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217) but not merged yet (as of 31 December 2026). With it all data stay as long as Finance is installed. It is not decided yet which version will contain it.
+
+**Still using Admidio 5?** Finance needs Admidio 6. Complete the last collection and calculate the fees one last time while version 6 still runs. Then update Admidio and install Finance. Version 7 is not needed for the change, because the assistant reads the stored data.
+
+## Changing later
+
+**Today:** the assistant is part of Finance. There is no version 1.0 yet.
+
+**Planned:**
+
+- The assistant is available in all releases 1.x.
+- It is dropped in 2.0. Finance then only detects data of Mitgliedsbeitrag, refers to 1.x and locks collecting until the switch has been made.
+
+Whoever changes after the release of 2.0 proceeds like this:
+
+1. Install the last release 1.x of Finance.
+2. Go through the assistant in every organization concerned and complete the change.
+3. Only then update to 2.0 or later.
+
+Do not remove Mitgliedsbeitrag until then, otherwise the data for the change are missing.
 
 ## Role mapping
 
@@ -52,8 +181,14 @@ Four family members at €50 each plus an additive €60 family tariff give €2
 | Multiplier for part of year | Whole amount | Months with role membership |
 | Individual contributions | Separate calculation/minimum/rounding, not assigned to family payer | One combined calculation per payer |
 
-## Limits of the migration suggestions
+## Limits of the suggestions
 
-Tariffs and payer relationships are created only after confirmation; existing tariffs are not changed, and a common role is only created on its own page with a preview. Relationships apply installation-wide and have no start/end dates. The comparison reads stored old amounts, not a recalculation. Only active roles with fees and fee periods in the current organization are read. Age and family roles are recognized by name; an empty family prefix is flagged as ambiguous. Reconfigure role obligation and exclusion checks in Finance. Fee texts, mandates, invoices and SEPA data are not imported by the suggestion page.
+- The assistant only creates tariffs after confirmation and does not change existing ones. A common role is only created on its own page with a preview. Relationships are only created on “Take over families” and only after confirmation.
+- Relationships apply to all organizations of an installation and have no begin or end date.
+- Only active roles with a fee and a contribution period in the current organization are read.
+- Age and family roles are recognized by their name, as in Mitgliedsbeitrag. If the prefix for family roles is empty there, all roles count as families and the assistant points this out.
+- Set up the role checks (obligation and exclusion) in the settings of Finance again. Instead of single pairs there is a group of roles of which only one is allowed.
+- The comparison does not recalculate Mitgliedsbeitrag. It only shows what is stored there.
+- Fee texts, invoices and e-mail texts are not taken over. Bank accounts and mandates are already in the shared profile fields.
 
-See the [detailed German migration guide](UMSTIEG-MITGLIEDSBEITRAG.md) and [historical takeover plan](UEBERNAHMEPLAN-MITGLIEDSBEITRAG.md).
+See also the [historical takeover plan](UEBERNAHMEPLAN-MITGLIEDSBEITRAG.md) (German).
