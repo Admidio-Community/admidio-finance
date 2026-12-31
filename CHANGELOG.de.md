@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.74-dev.1 (31.12.2026)
+
+- Kassenbuch: Administratoren können einen abgeschlossenen Monat wieder öffnen, um eine vergessene Buchung am richtigen Tag nachzutragen. Ein Grund ist Pflicht und wird festgehalten. Alle abgeschlossenen Monate danach werden mit geöffnet
+- Feste Buchungen bleiben fest, es kommen nur neue dazu. Spätestens mit dem erneuten Abschluss des Monats sind auch sie fest. Eine falsche Buchung wird weiterhin storniert
+- Ein Monat bleibt abgeschlossen, wenn sein Haushaltsjahr abgeschlossen, für die Kassenprüfung freigegeben oder geprüft ist oder wenn er zu einer Kassenabrechnung gehört, die bestätigt oder noch nicht entschieden ist
+- Ein Kontoauszug aus einem Monat, der schon einmal abgeschlossen war, lässt sich auch nach dem Öffnen nicht löschen
+
 ## 0.4.73-dev.1 (31.12.2026)
 
 - Neue Einstellung „Mitgliedsnummer bei angenommener Registrierung automatisch vergeben“, standardmäßig aus. Ist sie an, bekommt die nächste Nummer, wer beim Annehmen schon eine Rolle mit Mitgliedsnummer hat. Rollen, die erst danach im Dialog gewählt werden, lösen keine Nummer aus

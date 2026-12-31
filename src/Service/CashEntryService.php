@@ -35,6 +35,9 @@ final class CashEntryService
     public const TABLE_LOG = TABLE_PREFIX . '_finance_cash_log';
     /** Most parts of an entry. */
     public const MAXIMUM_LINES = 6;
+    /** The actions in the log that decide which months are closed. */
+    public const CLOSED = 'closed';
+    public const REOPENED = 'reopened';
     /** Longest reason for a cancellation. */
     public const REASON_LENGTH = 250;
 
@@ -225,7 +228,21 @@ final class CashEntryService
      */
     public function getClosedUntil(): string
     {
-        return (string)$this->db->queryPrepared('SELECT fcg_text FROM ' . self::TABLE_LOG . ' WHERE fcg_org_id = ? AND fcg_action = ? ORDER BY fcg_id DESC LIMIT 1', array($this->accounts->organizationId, 'closed'))->fetchColumn();
+        $row = $this->db->queryPrepared('SELECT fcg_action, fcg_text FROM ' . self::TABLE_LOG . ' WHERE fcg_org_id = ? AND fcg_action IN (?, ?) ORDER BY fcg_id DESC LIMIT 1', array($this->accounts->organizationId, self::CLOSED, self::REOPENED))->fetch();
+        if ($row === false) {
+            return '';
+        }
+
+        return $row['fcg_action'] === self::CLOSED ? (string)$row['fcg_text'] : (string)json_decode((string)$row['fcg_text'], true, 512, JSON_THROW_ON_ERROR)['until'];
+    }
+
+    /**
+     * @return string Returns the last day (Y-m-d) that was ever closed, also if its month was opened again. Empty if there is none.
+     * @throws Exception
+     */
+    public function getOnceClosedUntil(): string
+    {
+        return (string)$this->db->queryPrepared('SELECT MAX(fcg_text) FROM ' . self::TABLE_LOG . ' WHERE fcg_org_id = ? AND fcg_action = ?', array($this->accounts->organizationId, self::CLOSED))->fetchColumn();
     }
 
     /**
@@ -652,7 +669,7 @@ final class CashEntryService
         foreach ($entries as $entry) {
             $this->finish($entry->uuid);
         }
-        $this->log('closed', '', $end);
+        $this->log(self::CLOSED, '', $end);
         $this->db->endTransaction();
     }
 

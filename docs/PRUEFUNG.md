@@ -125,7 +125,8 @@ Zahlen alle über dieselbe Rolle, entscheiden weiterhin Alter und Familie über 
 - [ ] Aus der Barkasse mehr ausgeben, als darin ist. Das wird abgelehnt.
 - [ ] Eine feste Buchung stornieren und den Entwurf übernehmen. Die alte Buchung bleibt stehen, eine Gegenbuchung ist dazugekommen.
 - [ ] In den Einstellungen „Beim Monatsabschluss“ wählen, buchen und die Buchung ändern. Der Verlauf zeigt den alten und den neuen Wert.
-- [ ] Unter Abschluss und Prüfung einen vergangenen Monat abschließen. In ihm lässt sich nichts mehr buchen. **Nur in der Testinstallation ausprobieren, das Abschließen lässt sich noch nicht zurücknehmen.**
+- [ ] Unter Abschluss und Prüfung einen vergangenen Monat abschließen. In ihm lässt sich nichts mehr buchen.
+- [ ] Ab 0.4.74: Als Administrator den Monat dort mit einem Grund wieder öffnen, eine Buchung nachtragen und den Monat erneut abschließen. Die alten Buchungen lassen sich dabei nicht ändern, und die Prüfung der Buchungen meldet keinen Fehler. Ohne Administratorrechte fehlt der Knopf. Ist das Jahr abgeschlossen oder für die Kassenprüfung freigegeben oder gehört der Monat zu einer eingereichten oder bestätigten Kassenabrechnung, nennt die Seite den Grund, warum er geschlossen bleibt.
 - [ ] Mit einer Person anmelden, die nur Rechte an der Barkasse hat. Sie sieht nur diese Buchungen und sonst nichts von Finanzen.
 
 ## 15. Belege im Kassenbuch (0.4.44)

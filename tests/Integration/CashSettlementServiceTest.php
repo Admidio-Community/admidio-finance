@@ -21,6 +21,7 @@ use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashEntryService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
 use AdmidioPlugin\Finance\Service\CashReceiptService;
+use AdmidioPlugin\Finance\Service\CashReopenService;
 use AdmidioPlugin\Finance\Service\CashSettlementService;
 
 require_once dirname(__DIR__) . '/autoload.php';
@@ -183,6 +184,37 @@ final class CashSettlementServiceTest extends AdministratorTestCase
         $this->sides['club']['settlements']->return($this->submit(), 'One receipt is missing');
         $this->assertSame(array(Settlement::RETURNED, 'One receipt is missing'), array($this->sides['youth']['settlements']->getAll(array($this->youthId))[0]->status, $this->sides['youth']['settlements']->getAll(array($this->youthId))[0]->reason));
         $this->assertSame($this->year . '-01-01', $this->submit()->begin);
+    }
+
+    public function testReportedMonthsAreNotOpened(): void
+    {
+        $youth = $this->sides['youth'];
+        $reopening = new CashReopenService($this->getDatabase(), $this->youthId, $youth['entries'], $youth['settlements'], 1, true);
+        $this->add('youth', '01-05', 700, 'Party');
+        $youth['entries']->close($this->year . '-01');
+        $settlement = $this->submit();
+        $this->assertRefused('PLG_FINANCE_REOPEN_SETTLEMENT_OPEN', fn () => $reopening->open($this->year . '-01', 'Forgotten'));
+
+        // a returned settlement can be corrected
+        $this->sides['club']['settlements']->return($settlement, 'Something is missing');
+        $reopening->open($this->year . '-01', 'Forgotten');
+        $this->add('youth', '01-06', 300, 'Party');
+        $youth['entries']->close($this->year . '-01');
+        $settlement = $this->submit();
+        $this->assertSame(6000, $settlement->getSums()['closing']);
+        $this->confirm($settlement);
+        $this->assertRefused('PLG_FINANCE_REOPEN_SETTLEMENT', fn () => $reopening->open($this->year . '-01', 'Forgotten'));
+
+        // later months are not reported yet
+        $youth['entries']->close($this->year . '-03');
+        $this->assertRefused('PLG_FINANCE_REOPEN_SETTLEMENT', fn () => $reopening->open($this->year . '-01', 'Forgotten'));
+        $reopening->open($this->year . '-02', 'Forgotten');
+        $this->assertSame($this->year . '-01-31', $youth['entries']->getClosedUntil());
+        $this->assertNull($youth['settlements']->getNextPeriod());
+        // the settlement of the youth does not lock the months of the club
+        $this->sides['club']['entries']->close($this->year . '-01');
+        (new CashReopenService($this->getDatabase(), (int)$GLOBALS['gCurrentOrgId'], $this->sides['club']['entries'], $this->sides['club']['settlements'], 1, true))->open($this->year . '-01', 'Forgotten');
+        $this->assertSame(($this->year - 1) . '-12-31', $this->sides['club']['entries']->getClosedUntil());
     }
 
     public function testChangesBehindTheBackAreNoticed(): void

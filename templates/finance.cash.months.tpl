@@ -19,6 +19,37 @@
                 </div>
             </form>
         {/if}
+        {if $closed !== ''}
+            {if !$isAdministrator}
+                <p class="text-body-secondary mt-3 mb-0">{$l10n->get('PLG_FINANCE_REOPEN_ADMIN')}</p>
+            {else}
+                <details class="mt-3">
+                    <summary class="focus-ring rounded py-2">{$l10n->get('PLG_FINANCE_REOPEN')}</summary>
+                    <p>{$l10n->get('PLG_FINANCE_REOPEN_DESC')}</p>
+                    {if $lock !== ''}<p class="text-break"><i class="bi bi-lock" aria-hidden="true"></i> {$lock|escape}</p>{/if}
+                    {if count($closedMonths) > 0}
+                        <form action="{$urlReopen}" method="post">
+                            <input type="hidden" name="adm_csrf_token" value="{$csrfToken}">
+                            <label class="form-label" for="adm_finance_reopen_month">{$l10n->get('PLG_FINANCE_REOPEN_FROM')}</label>
+                            <select class="form-select mb-3" id="adm_finance_reopen_month" name="month">
+                                {foreach $closedMonths as $name}<option value="{$name@key}">{$name|escape}</option>{/foreach}
+                            </select>
+                            <label class="form-label" for="adm_finance_reopen_reason">{$l10n->get('PLG_FINANCE_REOPEN_REASON')}</label>
+                            <textarea class="form-control mb-3" id="adm_finance_reopen_reason" name="reason" rows="2" maxlength="{$reasonLength}" required></textarea>
+                            <button class="btn btn-danger" type="submit"><i class="bi bi-unlock" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_REOPEN')}</button>
+                        </form>
+                    {/if}
+                </details>
+            {/if}
+        {/if}
+        {if count($reopenings) > 0}
+            <details class="mt-2">
+                <summary class="focus-ring rounded py-2">{$l10n->get('PLG_FINANCE_REOPEN_HISTORY')}</summary>
+                {foreach $reopenings as $event}
+                    <p class="border-top py-2 mb-0 text-break">{$event.text|escape}<br><span class="text-body-secondary">{$event.reason|escape}</span></p>
+                {/foreach}
+            </details>
+        {/if}
     </div>
 </section>
 {include 'finance.years.tpl'}
