@@ -35,16 +35,24 @@ final class CashPackageService
     }
 
     /**
-     * @param int $number Number of the entry.
+     * The names of the files in a ZIP file can be read without the password. Therefore they contain nothing of the original name.
+     * @param CashEntry $entry The entry.
      * @param int $index Position of the receipt, beginning with 1.
      * @param CashReceipt $receipt The receipt.
-     * @return string Returns the name in the package, e.g. "0033-1 Invoice.pdf".
+     * @return string Returns the name in the package, e.g. "2026-0033-1.pdf".
      */
-    public static function getName(int $number, int $index, CashReceipt $receipt): string
+    public static function getName(CashEntry $entry, int $index, CashReceipt $receipt): string
     {
-        $name = trim(preg_replace('/[^\p{L}\p{N} ._-]+/u', '_', pathinfo($receipt->name, PATHINFO_FILENAME)), ' .');
+        return sprintf('%d-%04d-%d.%s', $entry->year, $entry->number, $index, self::EXTENSIONS[$receipt->type] ?? 'bin');
+    }
 
-        return sprintf('%04d-%d %s.%s', $number, $index, $name === '' ? 'receipt' : $name, self::EXTENSIONS[$receipt->type] ?? 'bin');
+    /**
+     * @param CashEntry $entry An entry that is no draft.
+     * @return string Returns the names of its receipts in the package, each with the original name, e.g. "2026-0033-1.pdf: Invoice.pdf". Only for the encrypted list.
+     */
+    public static function describeReceipts(CashEntry $entry): string
+    {
+        return implode(' | ', array_map(static fn (int $index, CashReceipt $receipt): string => self::getName($entry, $index + 1, $receipt) . ': ' . $receipt->name, array_keys($entry->receipts), $entry->receipts));
     }
 
     /**
@@ -71,7 +79,7 @@ final class CashPackageService
         $hashes = '';
         foreach ($entries as $entry) {
             foreach ($entry->status === CashEntry::DRAFT ? array() : $entry->receipts as $index => $receipt) {
-                $name = self::getName($entry->number, $index + 1, $receipt);
+                $name = self::getName($entry, $index + 1, $receipt);
                 if (!$this->receipts->isUnchanged($receipt)) {
                     $missing[] = $name;
                     continue;

@@ -12,6 +12,7 @@
 namespace AdmidioPlugin\Finance\Tests\Integration;
 
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Tests\Support\AdministratorTestCase;
 use Admidio\Tests\Support\AdmidioTestFixture;
 use Admidio\Infrastructure\Utils\FileSystemUtils;
@@ -20,6 +21,8 @@ use AdmidioPlugin\Finance\CashBook\CashAccount;
 use AdmidioPlugin\Finance\CashBook\CashAudit;
 use AdmidioPlugin\Finance\CashBook\CashEntry;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
+use AdmidioPlugin\Finance\Export\Table;
+use AdmidioPlugin\Finance\Presenter\CashEntryPresenter;
 use AdmidioPlugin\Finance\Service\BillingService;
 use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashMailer;
@@ -34,6 +37,7 @@ use AdmidioPlugin\Finance\Service\CashYearService;
 use AdmidioPlugin\Finance\Service\MailService;
 use AdmidioPlugin\Finance\Service\MemberService;
 use AdmidioPlugin\Finance\Tests\ReceiptPhotos;
+use ZipArchive;
 
 require_once dirname(__DIR__) . '/autoload.php';
 require_once __DIR__ . '/PluginTables.php';
@@ -353,6 +357,42 @@ final class CashEntryServiceTest extends AdministratorTestCase
         $path = sys_get_temp_dir() . '/finance-package-test.zip';
         $this->assertRefused('PLG_FINANCE_PACKAGE_PASSWORD_SHORT', fn () => (new CashPackageService(new CashReceiptService($this->getDatabase(), sys_get_temp_dir())))->create($path, 'too short', array(), array(), 'x'));
         $this->assertFileDoesNotExist($path);
+    }
+
+    public function testPackageShowsWhichReceiptBelongsToWhichEntry(): void
+    {
+        if (!class_exists(ZipArchive::class) || !ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256)) {
+            $this->markTestSkipped('This PHP cannot encrypt ZIP files.');
+        }
+        $first = $this->book();
+        $this->entries->attach($first->uuid, $this->file('%PDF-1.4 one', 'Invoice Erika Muster.pdf'));
+        $this->entries->attach($first->uuid, $this->file('%PDF-1.4 two', 'Letter Muster GmbH.pdf'));
+        $second = $this->book(array('partner' => 'Max'));
+        $this->entries->attach($second->uuid, $this->file('%PDF-1.4 three', 'Invoice Max.pdf'));
+        $this->draft();
+
+        $year = new FinancialYear($this->year - 1, 1);
+        $entries = $this->entries->getEntriesOfYear($year->year);
+        $pages = new CashEntryPresenter(Plugin::read(dirname(__DIR__, 2)), $this->accounts, $this->labels, $this->entries, true);
+        $table = $pages->createPackageList($year, $entries);
+        $name = static fn (CashEntry $entry, int $index): string => sprintf('%d-%04d-%d.pdf', $year->year, $entry->number, $index);
+        $this->assertSame(array(
+            array($first->number, $name($first, 1) . ': Invoice Erika Muster.pdf | ' . $name($first, 2) . ': Letter Muster GmbH.pdf'),
+            array($second->number, $name($second, 1) . ': Invoice Max.pdf')
+        ), array_map(static fn (array $row): array => array($row[0], $row[count($row) - 1]), $table->rows));
+        $this->assertCount(count($table->columns), $table->rows[0]);
+        // the normal download has no column for the package
+        $export = $pages->createExport($year, '', '');
+        $this->assertSame(array(count($table->columns) - 1, 2), array(count($export->columns), count($export->rows)));
+
+        $path = $this->directory . '/package.zip';
+        $this->assertSame(array(), (new CashPackageService($this->receipts))->create($path, 'long password', array($table->name . '.xlsx' => $table->create(Table::XLSX, 'en', 'Y-m-d')), $entries, 'Receipts'));
+        $zip = new ZipArchive();
+        $zip->open($path);
+        $names = array_map(static fn (int $index): string => (string)$zip->getNameIndex($index), range(0, $zip->numFiles - 1));
+        $zip->close();
+        $this->assertSame(array('Receipts/' . $name($first, 1), 'Receipts/' . $name($first, 2), 'Receipts/' . $name($second, 1), $table->name . '.xlsx', 'SHA256.txt'), $names);
+        $this->assertDoesNotMatchRegularExpression('/Erika|Muster|Invoice/', (string)file_get_contents($path));
     }
 
     public function testDeputy(): void

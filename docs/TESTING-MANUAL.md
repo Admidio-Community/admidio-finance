@@ -232,7 +232,8 @@ Testing requires a past financial year containing some entries, e.g. 2025. Accou
 ## 26. Auditor package (0.4.56)
 
 - [ ] Enter a password under Closing and audit and download the package.
-- [ ] Open it with a program such as 7-Zip. Nothing can be read without the password. It contains entries and receipts; each receipt filename begins with its entry number.
+- [ ] Open it with a program such as 7-Zip. Nothing can be read without the password. It contains entries and receipts.
+- [ ] Since 0.4.69: before the password is entered, only neutral names such as `2026-0042-1.pdf` are visible. The column "Files in the package" of the list of entries names the files of each entry and their original names.
 
 ## 27. New start page (0.4.58)
 
