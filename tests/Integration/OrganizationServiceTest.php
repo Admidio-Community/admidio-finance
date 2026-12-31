@@ -14,7 +14,9 @@ namespace AdmidioPlugin\Finance\Tests\Integration;
 use Admidio\Infrastructure\Exception;
 use Admidio\Tests\Support\AdmidioTestFixture;
 use Admidio\Tests\Support\AdministratorTestCase;
+use Admidio\Preferences\ValueObject\SettingsManager;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
+use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\OrganizationContext;
 use AdmidioPlugin\Finance\OrganizationUse;
 use AdmidioPlugin\Finance\Service\CashLabelService;
@@ -102,6 +104,19 @@ final class OrganizationServiceTest extends AdministratorTestCase
         $this->assertSame($uuids['Youth work'], $get()[0]);
         $labels->delete($uuids['Youth work']);
         $this->assertSame(array('', ''), $get());
+    }
+
+    public function testUsesTax(): void
+    {
+        $settings = new SettingsManager($this->getDatabase(), $this->sailId);
+        $this->assertFalse($this->organizations->usesTax($this->sailId));
+        $settings->set(Module::CashTax->value, '1');
+        // the module needs the cash book
+        $settings->set(Module::CashBook->value, '0');
+        $this->assertFalse($this->organizations->usesTax($this->sailId));
+        $settings->set(Module::CashBook->value, '1');
+        $this->assertTrue($this->organizations->usesTax($this->sailId));
+        $this->assertFalse($this->organizations->usesTax($this->youthId));
     }
 
     public function testJointRoles(): void

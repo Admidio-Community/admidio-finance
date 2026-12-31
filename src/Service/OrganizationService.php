@@ -15,6 +15,7 @@ use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
 use Admidio\Preferences\ValueObject\SettingsManager;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
+use AdmidioPlugin\Finance\Module;
 use AdmidioPlugin\Finance\OrganizationUse;
 
 /**
@@ -64,6 +65,18 @@ final class OrganizationService
     public function showsDetails(int $organizationId): bool
     {
         return (string)$this->db->queryPrepared('SELECT prf_value FROM ' . TBL_PREFERENCES . ' WHERE prf_org_id = ? AND prf_name = ?', array($organizationId, self::DETAILS))->fetchColumn() === '1';
+    }
+
+    /**
+     * @param int $organizationId ID of any organization.
+     * @return bool Returns true if it uses the cash book with value added tax.
+     * @throws Exception
+     */
+    public function usesTax(int $organizationId): bool
+    {
+        $rows = $this->db->queryPrepared('SELECT prf_name, prf_value FROM ' . TBL_PREFERENCES . ' WHERE prf_org_id = ? AND prf_name IN (?, ?)', array($organizationId, Module::CashBook->value, Module::CashTax->value))->fetchAll();
+
+        return Module::apply(array_column($rows, 'prf_value', 'prf_name'))[Module::CashTax->value];
     }
 
     /**

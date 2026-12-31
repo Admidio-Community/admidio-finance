@@ -17,6 +17,7 @@ use AdmidioPlugin\Finance\CashBook\CashAccount;
 use AdmidioPlugin\Finance\CashBook\CashLabel;
 use AdmidioPlugin\Finance\CashBook\CashLine;
 use AdmidioPlugin\Finance\CashBook\Settlement;
+use AdmidioPlugin\Finance\CashBook\TaxReport;
 use AdmidioPlugin\Finance\Service\CashAccountService;
 use AdmidioPlugin\Finance\Service\CashEntryService;
 use AdmidioPlugin\Finance\Service\CashLabelService;
@@ -127,6 +128,24 @@ final class CashSettlementServiceTest extends AdministratorTestCase
         // not twice
         $this->assertNull($youth['settlements']->getNextPeriod());
         $this->assertRefused('PLG_FINANCE_BOOKING_CHANGED', fn () => $this->confirm($settlement));
+    }
+
+    public function testTwoTaxRates(): void
+    {
+        $club = $this->sides['club'];
+        $club['labels']->save($this->category('club', 'Party'), CashLabel::CATEGORY, array('name' => 'Party', 'kind' => 'income', 'tax' => '7'));
+        $club['labels']->save('', CashLabel::CATEGORY, array('name' => 'Bar', 'kind' => 'income', 'tax' => '19'));
+        $this->sides['youth']['labels']->save('', CashLabel::CATEGORY, array('name' => 'Bar', 'kind' => 'income'));
+        $this->add('youth', '01-10', 10700, 'Party');
+        $this->add('youth', '01-11', 11900, 'Bar');
+        $this->add('youth', '01-12', -2000, 'Drinks');
+        $this->sides['youth']['entries']->close($this->year . '-01');
+        $this->confirm($this->submit());
+
+        // each sum gets the rate of its category in the club, and what has no rate contains no tax
+        $report = new TaxReport($club['entries']->getEntries($this->year . '-01-01', $this->year . '-01-31'), $club['labels']->getAll());
+        $this->assertEquals(array('19' => array('income' => 11900, 'expense' => 0), '7' => array('income' => 10700, 'expense' => 0)), $report->rates);
+        $this->assertSame(array(1900, 700), array(TaxReport::getTax(11900, 19.0), TaxReport::getTax(10700, 7.0)));
     }
 
     public function testNextPeriodBeginsAfterTheLastOne(): void

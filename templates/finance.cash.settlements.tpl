@@ -2,6 +2,7 @@
     <p>{$l10n->get('PLG_FINANCE_SETTLEMENTS_PARENT')}</p>
 {else}
     <p>{$l10n->get('PLG_FINANCE_SETTLEMENTS_CHILD')} {if $withDetails}{$l10n->get('PLG_FINANCE_SETTLEMENT_WITH_DETAILS')}{else}{$l10n->get('PLG_FINANCE_SETTLEMENT_ONLY_SUMS')}{/if}</p>
+    {if $withTax}<p><i class="bi bi-percent" aria-hidden="true"></i> {$l10n->get('PLG_FINANCE_SETTLEMENT_TAX_HINT')}</p>{/if}
     {if $period !== null}
         <form class="mb-4" action="{$urlSubmit}" method="post">
             <input type="hidden" name="adm_csrf_token" value="{$csrfToken}">

@@ -2,6 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.76-dev.1 (2026-12-31)
+
+- Cash settlements with value added tax: the form shows the tax rate next to each category and the resulting tax for each rate before the settlement is confirmed
+- If the main organization uses value added tax, the page of the sub-organization reminds it to keep amounts with different rates in separate categories. Without value added tax nothing changes
+
 ## 0.4.75-dev.1 (2026-12-31)
 
 - Sub-organizations: the main organization can choose a cost center for each sub-organization with joint finances or its own cash boxes. It is already selected for new entries from there and for its settlements, and can still be changed

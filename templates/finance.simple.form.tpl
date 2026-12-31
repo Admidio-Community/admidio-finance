@@ -18,6 +18,11 @@
                         <label class="form-label fw-bold" for="adm_finance_receipts">{$l10n->get('PLG_FINANCE_RECEIPT_ADD')}</label>
                         {include 'finance.cash.upload.tpl'}
                     </div>
+                {elseif $kind === 'taxes'}
+                    <div class="mb-3">
+                        <div class="fw-bold mb-1" id="adm_finance_taxes_title">{$l10n->get('PLG_FINANCE_TAX_PART')}</div>
+                        <div id="adm_finance_taxes" role="status" aria-labelledby="adm_finance_taxes_title"></div>
+                    </div>
                 {else}{include "sys-template-parts/form.{$kind}.tpl" data=$elements[$kind@key]}{/if}
             {/foreach}
         </div>
