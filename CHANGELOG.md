@@ -2,6 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.69-dev.1 (2026-12-31)
+
+- Package for the auditors: receipts are now named by financial year, number of the entry and a counter, for example `2026-0042-1.pdf`. Before, the original names could be read without the password
+- The original names are in a new column of the encrypted list of the entries. `SHA256.txt` and `MISSING.txt` use the new names
+
 ## 0.4.68-dev.1 (2026-12-31)
 
 - Receipts: the server now removes the place and other metadata from JPEG, PNG and WebP images before they are stored, also if the browser could not do it. Photos are stored upright

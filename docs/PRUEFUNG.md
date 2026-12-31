@@ -231,7 +231,8 @@ Zum Ausprobieren braucht es ein Haushaltsjahr, das vorbei ist, mit ein paar Buch
 ## 26. Prüfer-Paket (0.4.56)
 
 - [ ] Unter „Abschluss und Prüfung“ ein Passwort eingeben und das Paket herunterladen.
-- [ ] Die Datei mit einem Programm wie 7-Zip öffnen. Ohne Passwort lässt sich nichts lesen. Buchungsliste und Belege sind enthalten, die Belege beginnen mit der Nummer der Buchung.
+- [ ] Die Datei mit einem Programm wie 7-Zip öffnen. Ohne Passwort lässt sich nichts lesen. Buchungsliste und Belege sind enthalten.
+- [ ] Ab 0.4.69: Vor der Eingabe des Passworts sind nur neutrale Namen wie `2026-0042-1.pdf` zu sehen. Die Spalte „Dateien im Paket“ der Buchungsliste nennt zu jeder Buchung die Dateien und ihre ursprünglichen Namen.
 
 ## 27. Neue Startseite (0.4.58)
 

@@ -954,11 +954,12 @@
   <string name="PLG_FINANCE_OVERVIEW_TASKS">Zu erledigen</string>
   <string name="PLG_FINANCE_PACKAGE">Prüfer-Paket #VAR1#</string>
   <string name="PLG_FINANCE_PACKAGE_CREATE">Paket herunterladen</string>
-  <string name="PLG_FINANCE_PACKAGE_DESC">Verschlüsselte ZIP-Datei mit der Buchungsliste und allen Belegen, für eine Prüfung ohne Zugang zu Admidio und für das Archiv. Die Berichte kommen als PDF aus der Druckansicht dazu. Das Passwort wird nicht gespeichert und gehört nicht in dieselbe Nachricht wie die Datei. Zum Öffnen braucht Windows ein Programm wie 7-Zip.</string>
+  <string name="PLG_FINANCE_PACKAGE_DESC">Verschlüsselte ZIP-Datei mit der Buchungsliste und allen Belegen, für eine Prüfung ohne Zugang zu Admidio und für das Archiv. Die Dateinamen sind auch ohne Passwort sichtbar. Deshalb enthalten sie nur Haushaltsjahr, Buchungsnummer und laufende Nummer, die ursprünglichen Namen stehen in der Buchungsliste. Die Berichte kommen als PDF aus der Druckansicht dazu. Das Passwort wird nicht gespeichert und gehört nicht in dieselbe Nachricht wie die Datei. Zum Öffnen braucht Windows ein Programm wie 7-Zip.</string>
   <string name="PLG_FINANCE_PACKAGE_FAILED">Das Paket konnte nicht erstellt werden.</string>
   <string name="PLG_FINANCE_PACKAGE_FILE">Pruefer-Paket</string>
   <string name="PLG_FINANCE_PACKAGE_PASSWORD">Passwort für die Datei (mindestens #VAR1# Zeichen)</string>
   <string name="PLG_FINANCE_PACKAGE_PASSWORD_SHORT">Das Passwort braucht mindestens #VAR1# Zeichen.</string>
+  <string name="PLG_FINANCE_PACKAGE_RECEIPTS">Dateien im Paket</string>
   <string name="PLG_FINANCE_PACKAGE_UNSUPPORTED">Der Server kann keine verschlüsselten ZIP-Dateien erstellen. Dafür fehlt die PHP-Erweiterung zip mit AES.</string>
   <string name="PLG_FINANCE_PAID">Bezahlt</string>
   <string name="PLG_FINANCE_PAID_ADDED">Zahler mit übernommenen Zahlungen: #VAR1#</string>

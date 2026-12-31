@@ -1106,10 +1106,12 @@ try {
         case 'cash_months_package':
             SecurityUtils::validateCsrfToken($_POST['adm_csrf_token'] ?? '');
 
-            $table = (new CashEntryPresenter($plugin, $cashAccounts, $cashLabels, $cashEntries, true))->createExport($financialYear, '', '');
+            // the list and the files have to come from the same entries
+            $yearEntries = $cashEntries->getEntriesOfYear($financialYear->year);
+            $table = (new CashEntryPresenter($plugin, $cashAccounts, $cashLabels, $cashEntries, true))->createPackageList($financialYear, $yearEntries);
             $path = (string)tempnam(sys_get_temp_dir(), 'fin');
             try {
-                (new CashPackageService($cashReceipts))->create($path, is_string($_POST['password'] ?? null) ? $_POST['password'] : '', array($table->name . '.xlsx' => $table->create(Table::XLSX, $gL10n->getLanguage(), $gSettingsManager->getString('system_date'))), $cashEntries->getEntriesOfYear($financialYear->year), $gL10n->get('PLG_FINANCE_RECEIPTS'));
+                (new CashPackageService($cashReceipts))->create($path, is_string($_POST['password'] ?? null) ? $_POST['password'] : '', array($table->name . '.xlsx' => $table->create(Table::XLSX, $gL10n->getLanguage(), $gSettingsManager->getString('system_date'))), $yearEntries, $gL10n->get('PLG_FINANCE_RECEIPTS'));
                 header('Content-Type: application/zip');
                 header('Content-Disposition: attachment; filename="' . $gL10n->get('PLG_FINANCE_PACKAGE_FILE') . '-' . $financialYear->getName() . '.zip"');
                 header('Content-Length: ' . filesize($path));

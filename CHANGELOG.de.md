@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.69-dev.1 (31.12.2026)
+
+- Prüfer-Paket: Belege heißen jetzt nach Haushaltsjahr, Buchungsnummer und laufender Nummer, zum Beispiel `2026-0042-1.pdf`. Bisher waren die ursprünglichen Namen auch ohne Passwort lesbar
+- Die ursprünglichen Namen stehen in einer neuen Spalte der verschlüsselten Buchungsliste. `SHA256.txt` und `MISSING.txt` verwenden die neuen Namen
+
 ## 0.4.68-dev.1 (31.12.2026)
 
 - Belege: Der Server entfernt jetzt den Aufnahmeort und andere Metadaten aus Bildern (JPEG, PNG und WebP), bevor er sie speichert, auch wenn der Browser das nicht konnte. Fotos werden aufrecht gespeichert

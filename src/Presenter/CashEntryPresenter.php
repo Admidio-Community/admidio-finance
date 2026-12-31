@@ -154,20 +154,46 @@ final class CashEntryPresenter
      */
     public function createExport(FinancialYear $year, string $accountUuid, string $month): Table
     {
+        [$month, $begin, $end] = $year->getPeriod($month);
+
+        return $this->createTable(array_reverse($this->entries->getEntries($begin, $end, array_column($this->getAccounts(), 'id', 'uuid')[$accountUuid] ?? 0)), $month === '' ? $year->getName() : $month, false);
+    }
+
+    /**
+     * Create the list of the entries for the package for the auditors. It also shows which file belongs to which entry.
+     * @param FinancialYear $year The financial year.
+     * @param array<int,CashEntry> $entries The entries whose receipts are in the package.
+     * @return Table Returns the list.
+     * @throws Exception
+     */
+    public function createPackageList(FinancialYear $year, array $entries): Table
+    {
+        return $this->createTable($entries, $year->getName(), true);
+    }
+
+    /**
+     * @param array<int,CashEntry> $entries The entries.
+     * @param string $period The year or month for the name of the file.
+     * @param bool $withFiles True for a column with the files of the package and the original names of the receipts.
+     * @return Table Returns the list.
+     * @throws Exception
+     */
+    private function createTable(array $entries, string $period, bool $withFiles): Table
+    {
         global $gL10n;
 
-        [$month, $begin, $end] = $year->getPeriod($month);
-        $accounts = $this->getAccounts();
+        $accounts = $this->accounts->getAll();
         $labels = array_map(static fn (CashLabel $label): string => $label->name, $this->labels->getAll());
         $withTax = $this->plugin->getSettingValues()[Module::CashTax->value];
         $rows = array();
-        foreach (array_reverse($this->entries->getEntries($begin, $end, array_column($accounts, 'id', 'uuid')[$accountUuid] ?? 0)) as $entry) {
+        foreach ($entries as $entry) {
             foreach ($entry->status === CashEntry::DRAFT ? array() : $entry->lines as $line) {
                 $rows[] = array(
                     $entry->number, $line->number, $entry->date, $accounts[$entry->accountId]->name, $entry->partner, $entry->purpose,
                     $entry->transfer === '' ? $labels[$line->category] ?? '' : $gL10n->get('PLG_FINANCE_TRANSFER'), $labels[$line->center] ?? '', $line->text,
                     $entry->status === CashEntry::VOIDED ? '' : $line->cents / 100, count($entry->receipts), $entry->noReceipt, $this->describe($entry)['badge'], $entry->bookedBy,
-                    ...($withTax ? array((float)$line->tax === 0.0 ? '' : (float)$line->tax, (float)$line->tax === 0.0 || $entry->status === CashEntry::VOIDED ? '' : TaxReport::getTax($line->cents, (float)$line->tax) / 100) : array())
+                    ...($withTax ? array((float)$line->tax === 0.0 ? '' : (float)$line->tax, (float)$line->tax === 0.0 || $entry->status === CashEntry::VOIDED ? '' : TaxReport::getTax($line->cents, (float)$line->tax) / 100) : array()),
+                    ...($withFiles ? array(CashPackageService::describeReceipts($entry)) : array())
                 );
             }
         }
@@ -175,10 +201,10 @@ final class CashEntryPresenter
             'PLG_FINANCE_BOOKING_NR' => Table::NUMBER, 'PLG_FINANCE_RECEIPT_NUMBER' => Table::TEXT, 'SYS_DATE' => Table::DATE, 'PLG_FINANCE_CASH_ACCOUNT' => Table::TEXT, 'PLG_FINANCE_BOOKING_PARTNER' => Table::TEXT, 'PLG_FINANCE_BOOKING_PURPOSE' => Table::TEXT,
             'PLG_FINANCE_CATEGORY' => Table::TEXT, 'PLG_FINANCE_CENTER' => Table::TEXT, 'PLG_FINANCE_BOOKING_LINE_TEXT' => Table::TEXT, 'PLG_FINANCE_EXPORT_AMOUNT' => Table::AMOUNT,
             'PLG_FINANCE_RECEIPTS' => Table::NUMBER, 'PLG_FINANCE_BOOKING_NO_RECEIPT' => Table::TEXT, 'PLG_FINANCE_BOOKING_STATUS' => Table::TEXT, 'PLG_FINANCE_BOOKING_BY' => Table::TEXT
-        ) + ($withTax ? array('PLG_FINANCE_LABEL_TAX' => Table::AMOUNT, 'PLG_FINANCE_TAX_PART' => Table::AMOUNT) : array());
+        ) + ($withTax ? array('PLG_FINANCE_LABEL_TAX' => Table::AMOUNT, 'PLG_FINANCE_TAX_PART' => Table::AMOUNT) : array()) + ($withFiles ? array('PLG_FINANCE_PACKAGE_RECEIPTS' => Table::TEXT) : array());
 
         return new Table(
-            $gL10n->get('PLG_FINANCE_EXPORT_FILE_BOOKINGS') . '-' . preg_replace('/[^0-9]+/', '-', $month === '' ? $year->getName() : $month),
+            $gL10n->get('PLG_FINANCE_EXPORT_FILE_BOOKINGS') . '-' . preg_replace('/[^0-9]+/', '-', $period),
             array_combine(array_map(static fn (string $id): string => $gL10n->get($id), array_keys($columns)), $columns),
             $rows
         );

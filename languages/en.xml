@@ -954,11 +954,12 @@
   <string name="PLG_FINANCE_OVERVIEW_TASKS">To do</string>
   <string name="PLG_FINANCE_PACKAGE">Package for the auditors #VAR1#</string>
   <string name="PLG_FINANCE_PACKAGE_CREATE">Download package</string>
-  <string name="PLG_FINANCE_PACKAGE_DESC">Encrypted ZIP file with the list of the entries and all receipts, for an audit without access to Admidio and for the archive. Add the reports as PDF from the print view. The password is not stored and does not belong into the same message as the file. Windows needs a program like 7-Zip to open it.</string>
+  <string name="PLG_FINANCE_PACKAGE_DESC">Encrypted ZIP file with the list of the entries and all receipts, for an audit without access to Admidio and for the archive. The names of the files can be seen without the password. Therefore they only contain financial year, number of the entry and a counter, the original names are in the list. Add the reports as PDF from the print view. The password is not stored and does not belong into the same message as the file. Windows needs a program like 7-Zip to open it.</string>
   <string name="PLG_FINANCE_PACKAGE_FAILED">The package could not be created.</string>
   <string name="PLG_FINANCE_PACKAGE_FILE">audit-package</string>
   <string name="PLG_FINANCE_PACKAGE_PASSWORD">Password for the file (at least #VAR1# characters)</string>
   <string name="PLG_FINANCE_PACKAGE_PASSWORD_SHORT">The password needs at least #VAR1# characters.</string>
+  <string name="PLG_FINANCE_PACKAGE_RECEIPTS">Files in the package</string>
   <string name="PLG_FINANCE_PACKAGE_UNSUPPORTED">The server cannot create encrypted ZIP files. The PHP extension zip with AES is missing.</string>
   <string name="PLG_FINANCE_PAID">Paid</string>
   <string name="PLG_FINANCE_PAID_ADDED">Payers whose payments were taken over: #VAR1#</string>
