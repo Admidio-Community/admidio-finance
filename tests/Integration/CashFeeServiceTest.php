@@ -70,7 +70,7 @@ final class CashFeeServiceTest extends AdministratorTestCase
         $this->associations = new AssociationService($db, $this->orgId);
         $members = new MemberService($db, $this->orgId);
         $years = new YearService($db, $this->orgId);
-        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
+        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => 'year_start', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
         $this->billing = new BillingService($db, $this->orgId, new FeeService(new TariffService($db, $this->orgId), $members, $settings), $members, $years);
         $this->payments = new PaymentService($db, $this->orgId, $this->billing, $years);
         $this->accounts->save('', array('name' => 'Bank', 'kind' => CashAccount::BANK, 'opening' => '0', 'opening_date' => $this->year . '-01-01', 'default' => '1'), array());

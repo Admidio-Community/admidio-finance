@@ -60,10 +60,10 @@ final class BillingServiceTest extends DatabaseTestCase
         return new TariffService($this->getDatabase(), $this->orgId);
     }
 
-    private function service(int $orgId = 0): BillingService
+    private function service(int $orgId = 0, string $tariffKeyDate = 'year_start'): BillingService
     {
         $members = new MemberService($this->getDatabase(), $orgId ?: $this->orgId);
-        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
+        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => $tariffKeyDate, 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
 
         return new BillingService($this->getDatabase(), $orgId ?: $this->orgId, new FeeService(new TariffService($this->getDatabase(), $orgId ?: $this->orgId), $members, $settings), $members, new YearService($this->getDatabase(), $orgId ?: $this->orgId));
     }
@@ -117,6 +117,35 @@ final class BillingServiceTest extends DatabaseTestCase
             return;
         }
         $this->fail('Not refused: ' . $message);
+    }
+
+    /**
+     * The fee run stores only the tariff that counts on the key date, and nothing has to be checked first.
+     */
+    public function testFeeAfterAChangeOfTheRole(): void
+    {
+        $passive = (int)$this->fixture->createAndSaveRole('Passive', $this->orgId)['rol_id'];
+        $this->fixture->setRoleValidity($passive, true);
+        $this->tariffs()->save('', array('ftr_name' => 'Passiv', 'ftr_rol_id' => (string)$passive, 'ftr_type' => 'fixed', 'ftr_amount' => '20', 'ftr_per' => 'member', 'ftr_period' => '1', 'ftr_group' => ''));
+        $user = (int)$this->fixture->createAndSaveUser('change', 'change@example.org', $this->orgId)['usr_id'];
+        $this->fixture->assignUserToRolePeriod($user, $this->roleId, '2015-01-01', '2026-06-30');
+        $this->fixture->assignUserToRolePeriod($user, $passive, '2026-07-01', '9999-12-31');
+
+        foreach (array('year_start' => array(48.0, 'Mitgliedsbeitrag'), 'year_end' => array(20.0, 'Passiv')) as $keyDate => [$amount, $tariff]) {
+            $service = $this->service(0, $keyDate);
+            $plan = $service->plan(2026);
+            $this->assertSame(0, $plan->openNotices);
+            $service->save(2026, $plan->getFingerprint());
+            $fee = $this->feeOf($user);
+            $this->assertSame($amount, $fee->amount);
+            $this->assertStringContainsString($tariff, $fee->items);
+            $this->assertStringNotContainsString($tariff === 'Passiv' ? 'Mitgliedsbeitrag' : 'Passiv', $fee->items);
+        }
+
+        // before and after the year of the change there is only one role
+        $this->store(2025);
+        $this->store(2027);
+        $this->assertSame(array(48.0, 20.0), array($this->feeOf($user, 2025)->amount, $this->feeOf($user, 2027)->amount));
     }
 
     public function testAnalysisOfStoredFees(): void

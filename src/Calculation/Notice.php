@@ -38,6 +38,8 @@ final class Notice
     public const BIRTHDAY_PLACE = 'birthday_place';
     /** More than one tariff of a group applies to somebody. */
     public const TARIFF_CONFLICT = 'tariff_conflict';
+    /** Somebody changed between roles with yearly tariffs. These tariffs are not charged, because another one counts. */
+    public const TARIFF_CHANGED = 'tariff_changed';
     /** The profile field does not contain a number. */
     public const FIELD_INVALID = 'field_invalid';
     /** The role or the profile field of the tariff does not exist any more. */
@@ -66,6 +68,6 @@ final class Notice
      */
     public function isProvisional(): bool
     {
-        return !in_array($this->code, array(self::PAYER_LEAVES, self::ROLE_GAP, self::NEGATIVE_TOTAL), true);
+        return !in_array($this->code, array(self::PAYER_LEAVES, self::ROLE_GAP, self::TARIFF_CHANGED, self::NEGATIVE_TOTAL), true);
     }
 }

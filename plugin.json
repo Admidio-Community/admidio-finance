@@ -2,7 +2,7 @@
     "id": "finance",
     "name": "PLG_FINANCE_NAME",
     "description": "PLG_FINANCE_DESCRIPTION",
-    "version": "0.4.70-dev.1",
+    "version": "0.4.71-dev.1",
     "author": "Fritze1974",
     "url": "https://github.com/Admidio-Community/admidio-finance",
     "icon": "bi-cash-coin",
@@ -37,6 +37,16 @@
             "default": "0",
             "label": "PLG_FINANCE_SETTING_KEY_DATE_OFFSET",
             "description": "PLG_FINANCE_SETTING_KEY_DATE_OFFSET_DESC"
+        },
+        "finance_tariff_key_date": {
+            "type": "enum",
+            "values": {
+                "year_start": "PLG_FINANCE_TARIFF_KEY_DATE_START",
+                "year_end": "PLG_FINANCE_TARIFF_KEY_DATE_END"
+            },
+            "default": "year_start",
+            "label": "PLG_FINANCE_SETTING_TARIFF_KEY_DATE",
+            "description": "PLG_FINANCE_SETTING_TARIFF_KEY_DATE_DESC"
         },
         "finance_payer_relation_type": {
             "type": "string",

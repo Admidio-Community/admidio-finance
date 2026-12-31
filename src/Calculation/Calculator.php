@@ -19,9 +19,10 @@ use DateTimeImmutable;
  * The class neither reads nor writes the database. The year is calculated month by month, because an
  * age, a role or a family tariff may change during the year. Order of the calculation:
  * 1. fixed amounts, amounts per unit and tiers, each with its share of the year,
- * 2. tariffs that a family tariff replaces are left out,
- * 3. percentages,
- * 4. maximum, rounding, rounding down and minimum, once per payer.
+ * 2. after a change between roles only the yearly tariff of the key date is kept,
+ * 3. tariffs that a family tariff replaces are left out,
+ * 4. percentages,
+ * 5. maximum, rounding, rounding down and minimum, once per payer.
  *
  * Whatever is unclear is reported as a notice. The people concerned get no fee instead of a guessed one.
  */
@@ -37,6 +38,8 @@ final class Calculator
     private array $withoutBirthday = array();
     /** @var array<int,array<string,array<int,true>>> Person ID => group => IDs of tariffs that applied in the same month. */
     private array $conflicts = array();
+    /** @var array<int,array<string,array<int,true>>> Person ID => group => IDs of yearly tariffs that do not count because of a change of the role. */
+    private array $changed = array();
 
     /**
      * @param Options $options The rules of the calculation.
@@ -57,6 +60,7 @@ final class Calculator
         $this->ages = array();
         $this->withoutBirthday = array();
         $this->conflicts = array();
+        $this->changed = array();
         $this->people = $this->withoutUnclearFamilies($people);
 
         $tariffs = array_filter($tariffs, fn (Tariff $tariff): bool => $this->isUsable($tariff));
@@ -148,8 +152,14 @@ final class Calculator
         $replaced = array();
         $replacing = array_column(array_filter($tariffs, static fn (Tariff $tariff): bool => $tariff->replaces !== array()), 'id');
 
+        $groups = array();
         foreach ($tariffs as $tariff) {
-            foreach ($this->groups($tariff, $month) as $groupId => $group) {
+            $groups[$tariff->id] = $this->groups($tariff, $month);
+        }
+        $groups = $this->withoutChangedRoles($tariffs, $groups);
+
+        foreach ($tariffs as $tariff) {
+            foreach ($groups[$tariff->id] as $groupId => $group) {
                 $isCharged = false;
                 foreach ($this->units($tariff, $groupId, $group, $month) as $unit) {
                     if ($unit['twelfths'] > 0) {
@@ -174,6 +184,93 @@ final class Calculator
         $this->findConflicts($tariffs, $units);
 
         return $units;
+    }
+
+    /**
+     * Whoever changes between roles with yearly tariffs of the same group pays only the tariff that applies on
+     * the key date. If nobody has one of the roles on this day, the first or the last role of the year counts.
+     * Roles that somebody has at the same time are no change, they stay and are reported as a conflict.
+     * @param array<int,Tariff> $tariffs The tariffs, but no percentages.
+     * @param array<int,array<int,array<int,Person>>> $groups Tariff ID => the result of groups() for one month.
+     * @return array<int,array<int,array<int,Person>>> Returns the groups without the tariffs that do not count.
+     */
+    private function withoutChangedRoles(array $tariffs, array $groups): array
+    {
+        $byId = array_column(array_filter($tariffs, static fn (Tariff $tariff): bool => $tariff->period === 1 && $tariff->isExclusive()), null, 'id');
+        /** @var array<int,array<string,array<int,array{string,string}>>> $periods person ID => group => tariff ID => first and last day */
+        $periods = array();
+        foreach ($byId as $id => $tariff) {
+            foreach (array_merge(...array_values($groups[$id])) as $person) {
+                $periods[$person->id][$tariff->groupKey()][$id] = $this->rolePeriod($person, $tariff);
+            }
+        }
+
+        /** @var array<int,array<int,true>> $leftOut tariff ID => person IDs */
+        $leftOut = array();
+        foreach ($periods as $personId => $personGroups) {
+            foreach ($personGroups as $tariffPeriods) {
+                foreach ($this->beyondKeyDate($tariffPeriods) as $id) {
+                    $leftOut[$id][$personId] = true;
+                }
+            }
+        }
+
+        foreach ($leftOut as $id => $personIds) {
+            foreach ($groups[$id] as $groupId => $group) {
+                $staying = array_values(array_filter($group, static fn (Person $person): bool => !isset($personIds[$person->id])));
+                // one amount for the whole family is still due as long as it counts for somebody
+                if (count($staying) === count($group) || ($staying !== array() && $byId[$id]->type !== Tariff::TYPE_TIERS)) {
+                    continue;
+                }
+                foreach ($group as $person) {
+                    if (isset($personIds[$person->id])) {
+                        $this->changed[$person->id][$byId[$id]->groupKey()][$id] = true;
+                    }
+                }
+                $groups[$id][$groupId] = $staying;
+            }
+            $groups[$id] = array_filter($groups[$id], static fn (array $group): bool => $group !== array());
+        }
+
+        return $groups;
+    }
+
+    /**
+     * Find the tariffs of one person and group whose role does not count on the key date.
+     * @param array<int,array{string,string}> $periods Tariff ID => first and last day of the role within the year.
+     * @return array<int,int> Returns the IDs of the tariffs.
+     */
+    private function beyondKeyDate(array $periods): array
+    {
+        $isStart = $this->options->tariffKeyDate === Options::KEY_DATE_YEAR_START;
+        $day = $isStart ? min(array_column($periods, 0)) : max(array_column($periods, 1));
+        $counting = array_filter($periods, static fn (array $period): bool => $period[$isStart ? 0 : 1] === $day);
+
+        return array_keys(array_filter($periods, static function (array $period) use ($counting): bool {
+            foreach ($counting as $other) {
+                // the last day of one role may be the first day of the next one
+                if ($period === $other || ($period[0] < $other[1] && $other[0] < $period[1])) {
+                    return false;
+                }
+            }
+            return true;
+        }));
+    }
+
+    /**
+     * @param Person $person A person who has the role of the tariff in the year.
+     * @param Tariff $tariff The tariff.
+     * @return array{string,string} Returns the first and the last day of the role within the year. The date of
+     *         accession does not matter, because it is the same for all roles.
+     */
+    private function rolePeriod(Person $person, Tariff $tariff): array
+    {
+        $end = $this->options->year . '-12-31';
+
+        return array(
+            max($person->roles[$tariff->roleId] ?? '', $this->options->year . '-01-01'),
+            min($person->exit ?? $end, $person->roleEnds[$tariff->roleId] ?? $end, $end)
+        );
     }
 
     /**
@@ -219,6 +316,12 @@ final class Calculator
         foreach ($this->conflicts as $personId => $groups) {
             foreach ($groups as $tariffIds) {
                 $this->notices[] = new Notice(Notice::TARIFF_CONFLICT, array($personId), null, array(), array_keys($tariffIds));
+            }
+        }
+        ksort($this->changed);
+        foreach ($this->changed as $personId => $groups) {
+            foreach ($groups as $tariffIds) {
+                $this->notices[] = new Notice(Notice::TARIFF_CHANGED, array($personId), null, array(), array_keys($tariffIds));
             }
         }
     }

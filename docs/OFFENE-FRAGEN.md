@@ -23,7 +23,6 @@ Diese Liste ist die Grundlage für die Weiterentwicklung. Alles Erledigte steht 
 | --- | --- | --- | --- |
 | E-01 | Soll in einer Tarifgruppe automatisch ein Tarif gewinnen, wenn zwei gelten? | Beide werden berechnet und als vorläufig gemeldet. | So lassen. Zwei Tarife sind meist ein Fehler bei den Rollen. |
 | E-02 | Ab wann gilt der Familientarif, wenn die zweite Person erst im Juli dazukommt? | Ab Januar. | Einstellung am Tarif: ab Januar oder ab dem Monat. |
-| E-03 | Was gilt beim Wechsel zwischen zwei Rollen mit jährlichen Tarifen? | Beide Tarife werden voll berechnet. | Nur den Tarif berechnen, der am Stichtag gilt. |
 | E-04 | Braucht ein einzelner Tarif einen Höchstbetrag? | Es gibt nur den Höchstbetrag je Zahler. | Erst bauen, wenn ein Verein es braucht. |
 | E-05 | Welches Datum zählt für eine Abteilung, in die jemand später eintritt? | Das Beitrittsdatum des Vereins. | Am Tarif wählbar: Beitritt zum Verein oder Beginn der Rolle. |
 | E-06 | Was gilt, wenn jemand eine Rolle verlässt und im selben Jahr zurückkommt? | Die Lücke wird mitberechnet, die Vorschau weist darauf hin. | So lassen. |
@@ -135,6 +134,12 @@ Alle Punkte dieser Tabelle wurden am 28.12.2026 entschieden. Das ist keine Freig
 | 11 | Einmalige Beiträge | Nur im Eintrittsjahr. | Ist kein Eintritt bekannt, wird nichts berechnet. |
 | 12 | Einzelne und der Familientarif | Einstellung am Familientarif, ab Werk aus. | „Gilt erst ab 2 Personen“. |
 | 13 | Mehrere Tarife für eine Person | Tarifgruppen. Innerhalb einer Gruppe soll je Person nur ein Tarif gelten, zwischen Gruppen wird addiert. | Feld „Tarifgruppe“, Standard „Verein“. Überlappungen und Lücken werden gemeldet, nicht gesperrt. |
+
+### Wechsel zwischen Jahrestarifen (30.12.2026)
+
+- E-03: Wechselt jemand im Jahr zwischen Rollen mit Jahrestarifen derselben Tarifgruppe, wird nur der Tarif berechnet, der am Stichtag gilt. Seit 0.4.71-dev.1 gebaut.
+- Der Stichtag ist eine eigene Einstellung und hängt nicht am Stichtag für das Alter: Jahresanfang (die erste Rolle des Jahres, auch bei Eintritt im Jahr, Voreinstellung) oder Jahresende (die Rolle am 31. Dezember, bei Austritt die letzte).
+- Rollen, die jemand gleichzeitig hat, sind kein Wechsel. Dafür gilt weiter E-01: Alle werden berechnet und gemeldet.
 
 ### Jahresabschluss und Aufbewahrung (28.12.2026)
 

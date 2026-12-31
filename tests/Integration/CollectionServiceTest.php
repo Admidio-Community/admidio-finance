@@ -92,7 +92,7 @@ final class CollectionServiceTest extends AdministratorTestCase
     private function billing(int $orgId = 0): BillingService
     {
         $orgId = $orgId ?: $this->orgId;
-        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
+        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => 'year_start', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
         $members = new MemberService($this->getDatabase(), $orgId);
 
         return new BillingService($this->getDatabase(), $orgId, new FeeService(new TariffService($this->getDatabase(), $orgId), $members, $settings), $members, new YearService($this->getDatabase(), $orgId));

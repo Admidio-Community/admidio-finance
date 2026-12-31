@@ -43,7 +43,7 @@ Ausführliche Anleitung zum Plugin `finance` für Admidio 6.0 und 6.1. Überblic
 - Zahlungen, Lastschrift, Zahlungsaufforderungen und Verbände einzeln als Module ein- und ausschalten
 - Aufbewahrungsfrist je Verein einstellen (Einstellungen, Erweiterungen, Finanzen). Gelöscht wird nur nach Bestätigung. Die Frist gilt nur für Beiträge und Zahlungen in Finanzen, nicht für Profile in Admidio
 - Assistent für den Umstieg von Mitgliedsbeitrag: Einstellungen übernehmen, Vorschläge für Tarife, Familienrollen in Beitragszahler umwandeln, Beiträge alt gegen neu vergleichen, bezahlte Beiträge übernehmen, alte Daten aufräumen, siehe [docs/UMSTIEG-MITGLIEDSBEITRAG.md](UMSTIEG-MITGLIEDSBEITRAG.md)
-- Regeln für alle Tarife: Stichtag oder Geburtstag, Mindestbetrag, Höchstbetrag, Abrunden
+- Regeln für alle Tarife: Stichtag oder Geburtstag, Jahrestarif nach einem Rollenwechsel, Mindestbetrag, Höchstbetrag, Abrunden
 - Rechenkern mit automatisierten Tests
 - Deutsch (Du und Sie) und Englisch
 
@@ -68,7 +68,7 @@ Für alle vorhandenen Mitglieder trägst du das Datum unter „Familien und Beit
 
 ### Weitere Regeln
 
-Beginn ist das Beitrittsdatum, ohne diese Angabe der Beginn der Rolle. Ende ist das Ende der Rolle. Bei einem Familienbeitrag zählen die Daten des Beitragszahlers, bei der Staffel die Daten jeder Person. In der Staffel steht der Beitragszahler zuerst, danach die übrigen nach Alter, Ältere zuerst. Gelten für eine Person mehrere Tarife einer Gruppe, werden alle berechnet, gemeldet und die Summe als vorläufig gekennzeichnet. Dasselbe gilt, wenn ein nötiges Geburtsdatum fehlt. Prozentsätze, einmalige Beiträge, Beträge × Profilfeld und negative Beträge gehören zu keiner Gruppe. Unklare Familien werden nicht geschätzt, sondern gemeldet und nicht berechnet.
+Beginn ist das Beitrittsdatum, ohne diese Angabe der Beginn der Rolle. Ende ist das Ende der Rolle. Bei einem Familienbeitrag zählen die Daten des Beitragszahlers, bei der Staffel die Daten jeder Person. In der Staffel steht der Beitragszahler zuerst, danach die übrigen nach Alter, Ältere zuerst. Wechselt jemand im Jahr zwischen Rollen mit Jahrestarifen derselben Gruppe, wird nur einer davon berechnet: je nach Einstellung der der ersten Rolle des Jahres (Voreinstellung) oder der der letzten. Die Vorschau nennt den anderen. Gelten für eine Person gleichzeitig mehrere Tarife einer Gruppe, werden alle berechnet, gemeldet und die Summe als vorläufig gekennzeichnet. Dasselbe gilt, wenn ein nötiges Geburtsdatum fehlt. Prozentsätze, einmalige Beiträge, Beträge × Profilfeld und negative Beträge gehören zu keiner Gruppe. Unklare Familien werden nicht geschätzt, sondern gemeldet und nicht berechnet.
 
 ### Module
 

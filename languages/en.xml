@@ -861,6 +861,7 @@
   <string name="PLG_FINANCE_NOTICE_CONFLICT">group "#VAR1#": #VAR2#</string>
   <string name="PLG_FINANCE_NOTICE_ENTERED_PAYERS">entered payers:</string>
   <string name="PLG_FINANCE_NOTICE_FIELD_INVALID">The profile field does not contain a number and counts as 0.</string>
+  <string name="PLG_FINANCE_NOTICE_LEFT_OUT">group "#VAR1#", not charged: #VAR2#</string>
   <string name="PLG_FINANCE_NOTICE_NEGATIVE_TOTAL">The discounts are higher than the fees. Nothing is charged.</string>
   <string name="PLG_FINANCE_NOTICE_NO_PAYER">no payer entered, pays for themselves</string>
   <string name="PLG_FINANCE_NOTICE_PAYER_AMBIGUOUS">Somebody has more than one payer, therefore the family is not calculated. Please leave exactly one payer for everybody who does not pay for themselves, and none for the payer. Delete the other relationships in the profile.</string>
@@ -872,6 +873,7 @@
   <string name="PLG_FINANCE_NOTICE_RELATION">Payers come from the relationship:</string>
   <string name="PLG_FINANCE_NOTICE_RELATION_MISSING">The selected relationship to the payer does not exist any more. Therefore everybody pays for themselves. Please select it again under "Families and accession".</string>
   <string name="PLG_FINANCE_NOTICE_ROLE_GAP">Somebody left a role and came back in the same year. The gap is charged as well.</string>
+  <string name="PLG_FINANCE_NOTICE_TARIFF_CHANGED">Somebody changed between roles with yearly tariffs of the same group. Only the tariff that applies on the key date is charged. The key date is set in the preferences.</string>
   <string name="PLG_FINANCE_NOTICE_TARIFF_CONFLICT">More than one tariff of a group applies to somebody. All of them are charged, therefore the fee is provisional. Please check the age limits, the roles and "Replaces tariffs", or enter different tariff groups.</string>
   <string name="PLG_FINANCE_NOTICE_TARIFF_INCOMPLETE">The role or the profile field of the tariff was deleted. The tariff is not calculated.</string>
   <string name="PLG_FINANCE_NOTIFY">Inform the payers</string>
@@ -1282,6 +1284,8 @@
   <string name="PLG_FINANCE_SETTING_ROUND_DOWN_DESC">The total of a payer is rounded down once at the end.</string>
   <string name="PLG_FINANCE_SETTING_STATEMENTS">Keep names of bank statements (months)</string>
   <string name="PLG_FINANCE_SETTING_STATEMENTS_DESC">After that, names, IBANs and purposes can be removed from completed transactions. Nothing is removed automatically. The entries do not change. 0 means no limit.</string>
+  <string name="PLG_FINANCE_SETTING_TARIFF_KEY_DATE">Yearly tariff after a change of the role</string>
+  <string name="PLG_FINANCE_SETTING_TARIFF_KEY_DATE_DESC">Decides which tariff counts if somebody changes during the year between two roles with yearly tariffs of the same tariff group. Start of the year: the first role of the year counts, also for people who join during the year. End of the year: the role on 31 December counts, for people who leave the last one. Roles that somebody has at the same time are still all charged and reported.</string>
   <string name="PLG_FINANCE_SETTING_TAX_BEFORE">Small business: limit of the previous year</string>
   <string name="PLG_FINANCE_SETTING_TAX_BEFORE_DESC">Turnover of the previous year up to which no tax is due. In Germany since 2025: 25,000 €. (default: 25000)</string>
   <string name="PLG_FINANCE_SETTING_TAX_NOW">Small business: limit of the current year</string>
@@ -1370,6 +1374,8 @@
   <string name="PLG_FINANCE_TARIFF_ADD">Add tariff</string>
   <string name="PLG_FINANCE_TARIFF_EDIT">Edit tariff</string>
   <string name="PLG_FINANCE_TARIFF_IN_USE">The tariff #VAR1_BOLD# refers to this tariff. Please change it first.</string>
+  <string name="PLG_FINANCE_TARIFF_KEY_DATE_END">End of the year</string>
+  <string name="PLG_FINANCE_TARIFF_KEY_DATE_START">Start of the year</string>
   <string name="PLG_FINANCE_TARIFF_NOT_FOUND">The tariff does not exist in this organization.</string>
   <string name="PLG_FINANCE_TAX">Value added tax</string>
   <string name="PLG_FINANCE_TAX_ABOVE">above the limit</string>

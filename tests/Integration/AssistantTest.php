@@ -59,7 +59,7 @@ final class AssistantTest extends AdministratorTestCase
     private int $fields = 0;
     private int $users = 0;
     /** @var array<string,mixed> */
-    private array $settings = array('finance_age_key_date' => 'year_start', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false, 'finance_member_number_format' => '#', 'finance_roles_manage' => array());
+    private array $settings = array('finance_age_key_date' => 'year_start', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => 'year_start', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false, 'finance_member_number_format' => '#', 'finance_roles_manage' => array());
 
     public static function setUpBeforeClass(): void
     {

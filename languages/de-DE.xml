@@ -861,6 +861,7 @@
   <string name="PLG_FINANCE_NOTICE_CONFLICT">Gruppe „#VAR1#“: #VAR2#</string>
   <string name="PLG_FINANCE_NOTICE_ENTERED_PAYERS">eingetragene Zahler:</string>
   <string name="PLG_FINANCE_NOTICE_FIELD_INVALID">Das Profilfeld enthält keine Zahl und zählt als 0.</string>
+  <string name="PLG_FINANCE_NOTICE_LEFT_OUT">Gruppe „#VAR1#“, nicht berechnet: #VAR2#</string>
   <string name="PLG_FINANCE_NOTICE_NEGATIVE_TOTAL">Die Ermäßigungen sind höher als die Beiträge. Es wird nichts berechnet.</string>
   <string name="PLG_FINANCE_NOTICE_NO_PAYER">kein Zahler eingetragen, zahlt selbst</string>
   <string name="PLG_FINANCE_NOTICE_PAYER_AMBIGUOUS">Jemand hat mehr als einen Zahler, deshalb wird die Familie nicht berechnet. Bitte lassen Sie bei jeder Person, die nicht selbst zahlt, genau einen Zahler stehen und beim Zahler keinen. Die übrigen Beziehungen löschen Sie im Profil.</string>
@@ -872,6 +873,7 @@
   <string name="PLG_FINANCE_NOTICE_RELATION">Die Zahler kommen aus der Beziehung:</string>
   <string name="PLG_FINANCE_NOTICE_RELATION_MISSING">Die gewählte Beziehung zum Zahler gibt es nicht mehr. Deshalb zahlt jeder für sich. Bitte wählen Sie sie unter „Familien und Beitritt“ neu aus.</string>
   <string name="PLG_FINANCE_NOTICE_ROLE_GAP">Jemand hat eine Rolle verlassen und ist im selben Jahr zurückgekommen. Die Lücke wird mitberechnet.</string>
+  <string name="PLG_FINANCE_NOTICE_TARIFF_CHANGED">Jemand hat zwischen Rollen mit Jahrestarifen derselben Gruppe gewechselt. Berechnet wird nur der Tarif, der am Stichtag gilt. Der Stichtag steht in den Einstellungen.</string>
   <string name="PLG_FINANCE_NOTICE_TARIFF_CONFLICT">Für jemanden gelten mehrere Tarife einer Gruppe. Alle werden berechnet, deshalb ist der Beitrag vorläufig. Bitte prüfen Sie Altersgrenzen, Rollen und „Ersetzt Tarife“ oder tragen Sie verschiedene Tarifgruppen ein.</string>
   <string name="PLG_FINANCE_NOTICE_TARIFF_INCOMPLETE">Die Rolle oder das Profilfeld des Tarifs wurde gelöscht. Der Tarif wird nicht berechnet.</string>
   <string name="PLG_FINANCE_NOTIFY">Zahler informieren</string>
@@ -1282,6 +1284,8 @@
   <string name="PLG_FINANCE_SETTING_ROUND_DOWN_DESC">Die Summe eines Zahlers wird einmal am Ende abgerundet.</string>
   <string name="PLG_FINANCE_SETTING_STATEMENTS">Namen aus Kontoauszügen behalten (Monate)</string>
   <string name="PLG_FINANCE_SETTING_STATEMENTS_DESC">Danach bietet Finanzen an, Namen, IBANs und Verwendungszwecke aus erledigten Umsätzen zu entfernen. Es entfernt nichts automatisch. Die Buchungen bleiben unverändert. 0 heißt ohne Frist.</string>
+  <string name="PLG_FINANCE_SETTING_TARIFF_KEY_DATE">Jahrestarif nach einem Rollenwechsel</string>
+  <string name="PLG_FINANCE_SETTING_TARIFF_KEY_DATE_DESC">Bestimmt, welcher Tarif zählt, wenn jemand im Jahr zwischen zwei Rollen mit Jahrestarifen derselben Tarifgruppe wechselt. Jahresanfang: Die erste Rolle des Jahres zählt, auch bei Eintritt im Jahr. Jahresende: Die Rolle am 31. Dezember zählt, bei Austritt die letzte. Rollen, die jemand gleichzeitig hat, werden weiterhin alle berechnet und gemeldet.</string>
   <string name="PLG_FINANCE_SETTING_TAX_BEFORE">Kleinunternehmer: Grenze im Vorjahr</string>
   <string name="PLG_FINANCE_SETTING_TAX_BEFORE_DESC">Umsatz im Vorjahr, bis zu dem keine Umsatzsteuer anfällt. In Deutschland seit 2025: 25.000 €. (Voreinstellung: 25000)</string>
   <string name="PLG_FINANCE_SETTING_TAX_NOW">Kleinunternehmer: Grenze im laufenden Jahr</string>
@@ -1370,6 +1374,8 @@
   <string name="PLG_FINANCE_TARIFF_ADD">Tarif anlegen</string>
   <string name="PLG_FINANCE_TARIFF_EDIT">Tarif bearbeiten</string>
   <string name="PLG_FINANCE_TARIFF_IN_USE">Der Tarif #VAR1_BOLD# bezieht sich auf diesen Tarif. Bitte ändern Sie ihn zuerst.</string>
+  <string name="PLG_FINANCE_TARIFF_KEY_DATE_END">Jahresende</string>
+  <string name="PLG_FINANCE_TARIFF_KEY_DATE_START">Jahresanfang</string>
   <string name="PLG_FINANCE_TARIFF_NOT_FOUND">Den Tarif gibt es in dieser Organisation nicht.</string>
   <string name="PLG_FINANCE_TAX">Umsatzsteuer</string>
   <string name="PLG_FINANCE_TAX_ABOVE">über der Grenze</string>

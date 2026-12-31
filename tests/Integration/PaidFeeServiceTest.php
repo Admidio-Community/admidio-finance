@@ -57,7 +57,7 @@ final class PaidFeeServiceTest extends DatabaseTestCase
 
     private function billing(): BillingService
     {
-        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
+        $settings = array('finance_age_key_date' => 'year_end', 'finance_age_key_date_offset' => '0', 'finance_tariff_key_date' => 'year_start', 'finance_payer_relation_type' => '', 'finance_entry_field' => '', 'finance_minimum_amount' => '0', 'finance_maximum_amount' => '', 'finance_round_down' => false);
         $members = new MemberService($this->getDatabase(), $this->orgId);
 
         return new BillingService($this->getDatabase(), $this->orgId, new FeeService($this->tariffs(), $members, $settings), $members, $this->years());

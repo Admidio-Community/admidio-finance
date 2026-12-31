@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.71-dev.1 (31.12.2026)
+
+- Beiträge: Wer im Jahr zwischen Rollen mit Jahrestarifen derselben Tarifgruppe wechselt, zahlt jetzt nur einen davon. Bisher wurden beide voll berechnet. Die Vorschau nennt den Tarif, der nicht berechnet wird
+- Neue Einstellung „Jahrestarif nach einem Rollenwechsel“: Jahresanfang (die erste Rolle des Jahres, Voreinstellung) oder Jahresende (die letzte Rolle des Jahres)
+- Rollen, die jemand gleichzeitig hat, werden weiterhin alle berechnet und gemeldet. Andere Tarifgruppen sowie monatliche, vierteljährliche und halbjährliche Tarife werden wie bisher berechnet
+- Gespeicherte Beiträge ändern sich nicht von selbst. Der nächste Beitragslauf eines Jahres zeigt die Unterschiede zuerst an
+
 ## 0.4.70-dev.1 (31.12.2026)
 
 - Umstieg von Mitgliedsbeitrag: Jede Seite hinter den Schritten zeigt jetzt ihren Schritt und führt zurück und weiter zur nächsten Seite. „Weiter“ wird hervorgehoben, sobald auf der Seite nichts mehr offen ist. Abgeschlossen wird ein Schritt weiterhin nur auf der Übersicht
