@@ -337,7 +337,7 @@ Nur nötig, wenn eine Unterorganisation eigene Barkassen führen soll.
 
 - echte Mitgliederdaten, das eigene Theme und der Betrieb auf dem eigenen Server
 - die Zuwendungsbestätigung durch ein Finanzamt oder eine Steuerberatung
-- die SEPA-Datei gegen das offizielle Schema und bei einer Bank
+- die SEPA-Datei bei einer Bank (gegen das offizielle Schema ist sie automatisch geprüft, siehe [Tests](TESTING.md#sepa-schema))
 - der Mitgliedsantrag im Browser auf MariaDB und das Antragsformular mit Bestätigung per E-Mail
 - die Auswahl der Mitgliedschaft bei einem abgeschickten Papierantrag und im Kioskmodus
 - die Seiten zu Verbänden und zur Auswahl im Antrag in der dunklen Ansicht

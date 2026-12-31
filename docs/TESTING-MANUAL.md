@@ -336,7 +336,7 @@ Historical results as reported in the German source as of 29 December 2026:
 
 - Real member data, the user's own theme and operation on the user's own server.
 - Donation certificate validation by the tax office or a tax adviser.
-- SEPA file validation against the official schema and at a bank.
+- SEPA file at a bank (it is validated automatically against the official schema, see [testing](TESTING.md#sepa-schema)).
 - Membership application in the browser on MariaDB and application form with email confirmation.
 - Membership selection for a submitted paper application and in kiosk mode.
 - Umbrella organization pages and membership choices in the application in dark mode.

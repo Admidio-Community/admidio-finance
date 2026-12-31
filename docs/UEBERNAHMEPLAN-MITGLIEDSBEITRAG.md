@@ -95,7 +95,7 @@ Der Export war schon für Schritt 5 vorgesehen, weil die Kontrolldatei zur SEPA-
 - Jeder Kontowechsel wird mit „SMNDA“ gemeldet, auch bei derselben Bank.
 - Fälligkeiten aus Mitgliedsbeitrag werden nicht übernommen, sie gelten je Einzug.
 - Den letzten Einzug aus Mitgliedsbeitrag kennt Finanzen nicht. Bei Mandaten, die älter als 36 Monate sind, warnt es deshalb beim ersten Einzug.
-- **Noch offen:** Prüfung der Datei gegen das offizielle Schema und bei einer Bank.
+- Gegen das offizielle Schema ist die Datei geprüft, siehe [Tests](TESTING.md#sepa-schema). **Noch offen:** Prüfung bei einer Bank.
 
 **So arbeitet Schritt 5, Teil 2 (0.4.10-dev.1)**
 
@@ -229,7 +229,7 @@ Der Vergleich alt gegen neu nennt mögliche Gründe, wenn sie an den Daten erken
 | 2 | Lauf wiederholen, ohne Beiträge doppelt anzulegen; von Hand geänderter Beitrag bleibt erhalten |
 | 3 | Teilzahlung, Überzahlung, Rückbuchung, Korrektur des Datums nach einem Bankwechsel |
 | 4 | gültige und ungültige IBAN, Bankwechsel, zwei Organisationen |
-| 5 | Aufbau und Reihenfolge der SEPA-Datei, 36-Monats-Grenze, Schaltjahr, doppelter Einzug (erledigt); Datei gegen das offizielle Schema prüfen und mit der Ausgabe von Mitgliedsbeitrag vergleichen (offen) |
+| 5 | Aufbau und Reihenfolge der SEPA-Datei, 36-Monats-Grenze, Schaltjahr, doppelter Einzug, Datei gegen das offizielle Schema (erledigt); mit der Ausgabe von Mitgliedsbeitrag vergleichen (offen) |
 | 6 | Umlaute und lange Texte in CSV und Excel |
 
 Alle Schritte laufen auf PostgreSQL und MariaDB, nur mit erfundenen Daten.

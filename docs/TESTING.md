@@ -19,6 +19,25 @@ vendor/bin/phpunit plugins/finance/tests/Integration --fail-on-warning --fail-on
 
 Repeat integration for each database backend with its own credentials, never the production environment. View results in the repository's [Actions](https://github.com/Admidio-Community/admidio-finance/actions). An individual successful syntax or security check does not replace the complete test suite.
 
+## SEPA schema
+
+Finance writes `pain.008.001.08`. The files are checked against `pain.008.001.08_GBIC_5.xsd`, the schema of the German Banking Industry Committee for Appendix 3 of the DFÜ agreement. It allows less than the general ISO 20022 schema of the same version. The publisher reserves all rights, therefore the schema is not part of this repository. The script gets it from [ebics.de](https://www.ebics.de/de/datenformate/ergaenzende-dokumente) and compares its checksum:
+
+```bash
+python tools/fetch-sepa-schema.py /tmp/pain.008.001.08.xsd
+FINANCE_SEPA_XSD=/tmp/pain.008.001.08.xsd vendor/bin/phpunit --no-configuration plugins/finance/tests/Schema
+```
+
+| Case | Result on 2026-12-31 |
+| --- | --- |
+| Single direct debit, several direct debits | valid |
+| Debtor address, complete or only city and country (accounts outside of the European Economic Area, e.g. Switzerland) | valid |
+| New mandate reference, new account at the same or another bank, both together | valid |
+| With and without BIC, without purpose, replaced letters, longest possible texts | valid |
+| Files with a deliberate mistake (5 cases) | rejected as expected |
+
+Several sequence types do not occur: Finance marks every direct debit as recurring (RCUR). Accounts outside of the SEPA area are refused before a file is created. The schema only covers structure, lengths and permitted values. Whether a bank accepts the file needs a separate test with that bank.
+
 ## Manual acceptance scope
 
 The detailed manual checklist is available in [English](TESTING-MANUAL.md) and [German](PRUEFUNG.md). This index and the translation do not claim that those steps have been executed. Record expected vs observed behavior and evidence for each category.
