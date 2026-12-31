@@ -2,6 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.72-dev.1 (2026-12-31)
+
+- Membership application: whoever is accepted into a role without a tariff now gets a member number as well, also if only an association was chosen. Before, the number was only assigned with a tariff
+- If “Roles with member number” are selected in the settings, still only members of these roles get a number. Existing numbers are not changed
+
 ## 0.4.71-dev.1 (2026-12-31)
 
 - Fees: whoever changes during the year between roles with yearly tariffs of the same tariff group now pays only one of them. Before, both were charged in full. The preview names the tariff that is not charged

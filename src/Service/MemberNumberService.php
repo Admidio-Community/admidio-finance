@@ -137,6 +137,33 @@ final class MemberNumberService
     }
 
     /**
+     * Give the next number to one person who should have a number and has none. Otherwise nothing changes.
+     * @param int $userId ID of the person.
+     * @return void
+     * @throws Exception if the user has no right to do it
+     */
+    public function assignNext(int $userId): void
+    {
+        if (!$this->canAssign) {
+            throw new Exception('SYS_NO_RIGHTS');
+        }
+        if (!$this->canCreateNumbers() || !isset($this->getOwners()[$userId])) {
+            return;
+        }
+
+        $this->db->startTransaction();
+        $this->lock();
+        // the person is read behind the lock, because somebody else may have assigned a number in the meantime
+        $user = $this->fields->loadUser($userId);
+        $field = $this->members->getMemberNumberField();
+        if (trim((string)$user->getValue($field, 'database')) === '') {
+            $user->setValue($field, $this->takeNext());
+            $user->save();
+        }
+        $this->db->endTransaction();
+    }
+
+    /**
      * Find out who gets which number. Who has been a member for longer gets the lower number.
      * @return array<int,array{id:int,name:string,number:string}> Returns the new numbers in their order.
      * @throws Exception

@@ -80,10 +80,10 @@ final class AcceptanceServiceTest extends AdministratorTestCase
     /**
      * @return array{0:int,1:string} Returns ID and UUID of a new member.
      */
-    private function member(string $name, string $begin, string $birthday): array
+    private function member(string $name, string $begin, string $birthday, ?int $roleId = null): array
     {
         $user = $this->fixture->createAndSaveUser($name, $name . '@example.org', $this->orgId);
-        $this->fixture->assignUserToRolePeriod((int)$user['usr_id'], $this->roleId, $begin, '9999-12-31');
+        $this->fixture->assignUserToRolePeriod((int)$user['usr_id'], $roleId ?? $this->roleId, $begin, '9999-12-31');
         $this->getDatabase()->queryPrepared('INSERT INTO ' . TBL_USER_DATA . ' (usd_usr_id, usd_usf_id, usd_value) SELECT ?, usf_id, ? FROM ' . TBL_USER_FIELDS . ' WHERE usf_name_intern = ?', array((int)$user['usr_id'], $birthday, 'BIRTHDAY'));
 
         return array((int)$user['usr_id'], (string)$this->getDatabase()->queryPrepared('SELECT usr_uuid FROM ' . TBL_USERS . ' WHERE usr_id = ?', array((int)$user['usr_id']))->fetchColumn());
@@ -168,9 +168,85 @@ final class AcceptanceServiceTest extends AdministratorTestCase
         }
         $this->assertSame(array('', '', array()), $this->read($userId));
 
-        // a role without tariff has nothing to do with this plugin
+        // whoever does not have the role gets no number either
         $this->service()->complete($userId, $this->roleId + 1000, DATE_NOW, '', $child);
         $this->assertSame(array('', '', array()), $this->read($userId));
+    }
+
+    public function testNumberIsAssignedWithoutTariff(): void
+    {
+        $free = (int)$this->fixture->createAndSaveRole('Free of charge', $this->orgId)['rol_id'];
+        [$parentId, $parent] = $this->member('parent', '2010-01-01', '1980-01-01');
+        [$first] = $this->member('first', DATE_NOW, '1980-01-01', $free);
+        [$second] = $this->member('second', DATE_NOW, '1980-01-01', $free);
+        [$third] = $this->member('third', DATE_NOW, '1980-01-01', $free);
+        $settings = array('finance_member_number_format' => 'M-###');
+
+        // the person who accepts may have no right to edit profiles
+        $administrator = $GLOBALS['gCurrentUser'];
+        $GLOBALS['gCurrentUser'] = new User($this->getDatabase(), $GLOBALS['gProfileFields'], $parentId);
+        try {
+            $this->assertFalse($GLOBALS['gCurrentUser']->isAdministratorUsers());
+            $this->service($settings)->complete($first, $free, DATE_NOW);
+        } finally {
+            $GLOBALS['gCurrentUser'] = $administrator;
+        }
+        // payer and date of accession belong to the fee
+        $this->assertSame(array('M-001', '', array()), $this->read($first));
+        $this->service($settings)->complete($second, $free, DATE_NOW, '', $parent);
+        $this->assertSame(array('M-002', '', array()), $this->read($second));
+
+        // an existing number stays and none is used up
+        $this->service($settings)->complete($first, $free, DATE_NOW);
+        $this->assertSame('M-001', $this->read($first)[0]);
+        $this->service($settings)->complete($third, $free, DATE_NOW);
+        $this->assertSame('M-003', $this->read($third)[0]);
+    }
+
+    public function testNumberWithoutTariffFollowsTheSettings(): void
+    {
+        $free = (int)$this->fixture->createAndSaveRole('Free of charge', $this->orgId)['rol_id'];
+        [$userId] = $this->member('first', DATE_NOW, '1980-01-01', $free);
+
+        // another plugin assigns the numbers, the club has selected other roles, or the format is wrong
+        $this->service(array(), false)->complete($userId, $free, DATE_NOW);
+        $this->service(array('finance_roles_numbers' => array($this->roleId)))->complete($userId, $free, DATE_NOW);
+        $this->service(array('finance_member_number_format' => 'M'))->complete($userId, $free, DATE_NOW);
+        $this->assertSame('', $this->read($userId)[0]);
+
+        $this->service(array('finance_roles_numbers' => array($free)))->complete($userId, $free, DATE_NOW);
+        $this->assertSame('1', $this->read($userId)[0]);
+    }
+
+    public function testAssociationWithoutTariffIsStoredWithANumber(): void
+    {
+        $free = (int)$this->fixture->createAndSaveRole('Free of charge', $this->orgId)['rol_id'];
+        $associations = new AssociationService($this->getDatabase(), $this->orgId);
+        $associations->save('', array('name' => 'Invented League'));
+        $associations->saveLevel(array_values($associations->getAll())[0], '', array('name' => 'Single', 'main' => '', 'offered' => '1'));
+        [$first] = $this->member('first', DATE_NOW, '1980-01-01', $free);
+        [$second] = $this->member('second', DATE_NOW, '1980-01-01', $free);
+        $league = $this->options();
+        $choices = array($league['id'] => array('option' => $league['Single'], 'consent_date' => DATE_NOW, 'consent_text' => 'I agree'));
+        $memberships = function (): array {
+            $associations = new AssociationService($this->getDatabase(), $this->orgId);
+            $members = new AssociationMemberService($this->getDatabase(), $associations, new MemberService($this->getDatabase(), $this->orgId), false);
+
+            return $members->getMemberships(array_values($associations->getAll())[0]);
+        };
+
+        $this->service()->complete($first, $free, DATE_NOW, '', '', $choices);
+        $this->assertSame('1', $this->read($first)[0]);
+        $this->assertSame(DATE_NOW, $memberships()[$first]->begin);
+
+        // if the association can not be stored, there is no number either
+        try {
+            $this->service()->complete($second, $free, DATE_NOW, '', '', array($league['id'] => array('option' => 'unknown')));
+            $this->fail('An exception was expected');
+        } catch (Exception) {
+            $this->assertSame('', $this->read($second)[0]);
+        }
+        $this->assertArrayNotHasKey($second, $memberships());
     }
 
     /**

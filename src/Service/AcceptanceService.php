@@ -106,6 +106,7 @@ final class AcceptanceService
 
     /**
      * Enter payer, member number and date of accession. Existing values stay as they are, so a second call changes nothing.
+     * Without a tariff only the member number is entered, and the associations that the club has confirmed.
      * @param int $userId ID of the accepted person, who already is a member of the role.
      * @param int $roleId ID of the role the person got.
      * @param string $accepted The day of the acceptance (Y-m-d).
@@ -119,9 +120,6 @@ final class AcceptanceService
     {
         $offer = (string)($choices[ApplicationOfferService::CLUB]['option'] ?? '');
         $hasFee = $offer !== '' || $this->hasTariff($roleId);
-        if (!$hasFee && $choices === array()) {
-            return;
-        }
         $payerId = null;
         if ($payerUuid !== '') {
             $payerId = (int)$this->db->queryPrepared('SELECT usr_id FROM ' . TBL_USERS . ' WHERE usr_uuid = ? AND usr_valid = true', array($payerUuid))->fetchColumn();
@@ -141,6 +139,9 @@ final class AcceptanceService
                 $this->createAdmissions()->complete($userId, $payerId, $entry, $this->withNumbers);
             }
             $this->offers->applyAssociations($userId, $entry, $choices);
+            if (!$hasFee && $this->withNumbers) {
+                $this->createNumbers(array($roleId))->assignNext($userId);
+            }
             $this->db->endTransaction();
         } catch (Throwable $exception) {
             // the acceptance itself is already stored, the caller goes on after the error
@@ -177,10 +178,19 @@ final class AcceptanceService
      */
     private function createAdmissions(): AdmissionService
     {
-        $roleIds = array_map('intval', (array)($this->settings['finance_roles_numbers'] ?? array()))
-            ?: array_values(array_unique(array_filter(array_map(static fn (Tariff $tariff): ?int => $tariff->roleId, $this->tariffs))));
-        $numbers = new MemberNumberService($this->db, $this->organizationId, $this->members, $roleIds, (string)($this->settings['finance_member_number_format'] ?? '#'), true);
+        $numbers = $this->createNumbers(array_values(array_unique(array_filter(array_map(static fn (Tariff $tariff): ?int => $tariff->roleId, $this->tariffs)))));
 
         return new AdmissionService($this->db, $this->organizationId, $this->members, $numbers, $this->tariffs, $this->settings, true);
+    }
+
+    /**
+     * @param array<int,int> $defaultRoleIds IDs of the roles whose members get a number if the club has not selected any.
+     * @return MemberNumberService Returns the service for the member numbers.
+     */
+    private function createNumbers(array $defaultRoleIds): MemberNumberService
+    {
+        $roleIds = array_map('intval', (array)($this->settings['finance_roles_numbers'] ?? array())) ?: $defaultRoleIds;
+
+        return new MemberNumberService($this->db, $this->organizationId, $this->members, $roleIds, (string)($this->settings['finance_member_number_format'] ?? '#'), true);
     }
 }
