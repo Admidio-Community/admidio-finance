@@ -10,6 +10,8 @@ on:
       - 'templates/**'
       - 'languages/**'
       - 'tools/screenshot-routes.json'
+    paths-ignore:
+      - 'docs/images/**'
 
 permissions:
   contents: write
@@ -19,3 +21,4 @@ jobs:
     uses: Admidio-Community/admidio-plugin-workflows/.github/workflows/docs.yml@main
     with:
       plugin-folder: finance
+      routes-file: tools/screenshot-routes.json
