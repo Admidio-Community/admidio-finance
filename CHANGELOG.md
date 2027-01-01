@@ -2,6 +2,10 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.79-dev.1 (2027-01-01)
+
+- Comparison with Mitgliedsbeitrag: the page now says that Mitgliedsbeitrag stores one fee per person without a year and that the selected year must be the year of its last calculation. If the selected year is not the current year, a warning is shown. The hints for joining and leaving also name another year as a possible reason. The comparison stays available for every year
+
 ## 0.4.78-dev.1 (2026-12-31)
 
 - Change from Mitgliedsbeitrag: the wizard now warns about the page “Uninstall” of Mitgliedsbeitrag for version 7 as well, in the steps “Switch over” and “Complete the change”. This page deletes bank accounts and mandates that Finance needs

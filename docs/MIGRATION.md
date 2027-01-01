@@ -95,7 +95,7 @@ Leave fees and periods in the old roles as they are, and keep the old family rol
 
 ### 4. Compare
 
-- [ ] Open “Comparison with Mitgliedsbeitrag”. It compares the fees that Mitgliedsbeitrag stored in the profiles most recently with those of Finance. The overview also offers the year before and after. Choose the year that Mitgliedsbeitrag calculated last.
+- [ ] Open “Comparison with Mitgliedsbeitrag”. It compares the fees that Mitgliedsbeitrag stored in the profiles most recently with those of Finance. The overview also offers the year before and after. Choose the year that Mitgliedsbeitrag calculated last. Mitgliedsbeitrag stores the fee without a year, so the page cannot check this. It warns if the year is not the current one.
 - [ ] Clarify every row under “Open”. If the difference is right, enter the reason and save it. The row then moves to “Explained”.
 - [ ] Confirm: “The fees are the same or the differences are explained.”
 

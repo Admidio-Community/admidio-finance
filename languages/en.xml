@@ -374,8 +374,8 @@
   <string name="PLG_FINANCE_COMPARE_CHANGED">The data have changed. Please reload the comparison.</string>
   <string name="PLG_FINANCE_COMPARE_DESC">The first amount is the fee that Mitgliedsbeitrag stored in the profile most recently, the second one is the fee of Finance. No fee is changed. Calculate the fees in Mitgliedsbeitrag again first, best in a test copy, otherwise you compare with old numbers.</string>
   <string name="PLG_FINANCE_COMPARE_DISCOUNT">Possible reason: a discount belongs to another member of the family than the payer. Mitgliedsbeitrag ignores it then.</string>
-  <string name="PLG_FINANCE_COMPARE_ENTRY">Possible reason: somebody joined in this year. Both plugins may reduce the fee differently.</string>
-  <string name="PLG_FINANCE_COMPARE_EXIT">Possible reason: a membership ends in this year. Both plugins may reduce the fee differently.</string>
+  <string name="PLG_FINANCE_COMPARE_ENTRY">Possible reason: somebody joined in this year. Both plugins may reduce the fee differently, or the stored fee was calculated for another year.</string>
+  <string name="PLG_FINANCE_COMPARE_EXIT">Possible reason: a membership ends in this year. Both plugins may reduce the fee differently, or the stored fee was calculated for another year.</string>
   <string name="PLG_FINANCE_COMPARE_EXPLAINED">Explained</string>
   <string name="PLG_FINANCE_COMPARE_FORMER">Not compared: #VAR1# stored fees of people who are in no role with a tariff in this year.</string>
   <string name="PLG_FINANCE_COMPARE_NEW">Finance</string>
@@ -384,12 +384,14 @@
   <string name="PLG_FINANCE_COMPARE_OLD">Mitgliedsbeitrag</string>
   <string name="PLG_FINANCE_COMPARE_OPEN">Open</string>
   <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">The previous fee is stored with another member of the family than the new payer.</string>
+  <string name="PLG_FINANCE_COMPARE_OTHER_YEAR">#VAR1# is not the current year #VAR2#. Check that Mitgliedsbeitrag calculated the stored fees for #VAR1#. Otherwise the differences come from different years and not from the calculation.</string>
   <string name="PLG_FINANCE_COMPARE_PROVISIONAL">The new amount is provisional. The fee preview names the reason.</string>
   <string name="PLG_FINANCE_COMPARE_REASON">Why is the difference right? (empty = open)</string>
   <string name="PLG_FINANCE_COMPARE_SAME">Same</string>
   <string name="PLG_FINANCE_COMPARE_TOO_LONG">The explanation must not have more than #VAR1# characters.</string>
   <string name="PLG_FINANCE_COMPARE_TOTAL">Total</string>
   <string name="PLG_FINANCE_COMPARE_UNREADABLE">The stored fee is no unambiguous number. Please check it in the profile.</string>
+  <string name="PLG_FINANCE_COMPARE_YEAR">Mitgliedsbeitrag stores one fee per person, without a year. Finance calculates the selected year and always compares it with this stored fee. Select the year for which Mitgliedsbeitrag calculated the fees last.</string>
   <string name="PLG_FINANCE_COMPOSITION">Composition of the family</string>
   <string name="PLG_FINANCE_COMPOSITION_DESC">Optional. One age group per line with the allowed number of people, for example 18-59: 2 and 0-17: 1-6. Every line has to be fulfilled.</string>
   <string name="PLG_FINANCE_CONDITIONS">Conditions and text</string>

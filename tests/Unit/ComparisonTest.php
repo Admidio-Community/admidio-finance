@@ -15,6 +15,7 @@ use AdmidioPlugin\Finance\Calculation\Fee;
 use AdmidioPlugin\Finance\Calculation\LineItem;
 use AdmidioPlugin\Finance\Calculation\Person;
 use AdmidioPlugin\Finance\Migration\Comparison;
+use AdmidioPlugin\Finance\Presenter\ComparisonPresenter;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__) . '/autoload.php';
@@ -79,5 +80,13 @@ final class ComparisonTest extends TestCase
 
         $this->assertSame(array(Comparison::NOTE_ENTRY, Comparison::NOTE_EXIT, Comparison::NOTE_DISCOUNT), $rows[1]->notes);
         $this->assertSame(array(), $rows[4]->notes);
+    }
+
+    public function testOnlyTheCurrentYearIsWithoutWarning(): void
+    {
+        // In January the fees were usually stored for the previous year, the page still warns and offers it.
+        $this->assertFalse(ComparisonPresenter::isOtherYear(2027, 2027));
+        $this->assertTrue(ComparisonPresenter::isOtherYear(2026, 2027));
+        $this->assertTrue(ComparisonPresenter::isOtherYear(2028, 2027));
     }
 }

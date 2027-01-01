@@ -1,7 +1,10 @@
 {include 'finance.wizard.step.tpl'}
 <div class="alert alert-info d-flex gap-2" role="note">
     <i class="bi bi-info-circle-fill flex-shrink-0" aria-hidden="true"></i>
-    <div>{$l10n->get('PLG_FINANCE_COMPARE_DESC')}</div>
+    <div>
+        <p class="mb-2">{$l10n->get('PLG_FINANCE_COMPARE_DESC')}</p>
+        <p class="mb-0">{$l10n->get('PLG_FINANCE_COMPARE_YEAR')}</p>
+    </div>
 </div>
 
 <nav class="d-flex justify-content-between align-items-center gap-2 mb-3" aria-label="{$l10n->get('PLG_FINANCE_YEARS')}">
@@ -18,6 +21,12 @@
 {elseif !$found}
     <p>{$l10n->get('PLG_FINANCE_COMPARE_NO_FIELD')}</p>
 {else}
+    {if $isOtherYear}
+        <div class="alert alert-warning d-flex gap-2" role="note">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
+            <div>{$l10n->get('PLG_FINANCE_COMPARE_OTHER_YEAR', array($year, $currentYear))}</div>
+        </div>
+    {/if}
     <section class="card admidio-card mb-3" style="min-height: 0" aria-label="{$l10n->get('PLG_FINANCE_COMPARE_TOTAL')}">
         <div class="card-body">
             <dl class="row mb-0">

@@ -86,15 +86,31 @@ final class ComparisonPresenter
     }
 
     /**
+     * Whether the comparison year is not the current year. Mitgliedsbeitrag stores one fee per person without a year,
+     * so the page cannot know the year of the stored fees. It only warns, because in January the previous year can be
+     * the right one.
+     * @param int $year The calendar year of the comparison.
+     * @param int $currentYear The current calendar year.
+     * @return bool Returns true if the page should warn.
+     */
+    public static function isOtherYear(int $year, int $currentYear): bool
+    {
+        return $year !== $currentYear;
+    }
+
+    /**
      * Create the page.
      * @param int $year The calendar year.
      * @param string $status The group to show, empty for the first one with rows.
+     * @param int|null $currentYear The current year, only for tests.
      * @return PagePresenter Returns the page.
      * @throws Exception
      */
-    public function create(int $year, string $status = ''): PagePresenter
+    public function create(int $year, string $status = '', ?int $currentYear = null): PagePresenter
     {
         global $gL10n, $gCurrentSession;
+
+        $currentYear ??= (int)date('Y');
 
         $isInvalid = false;
         $data = array('rows' => array(), 'former' => 0, 'found' => true);
@@ -123,6 +139,8 @@ final class ComparisonPresenter
         $page->assignSmartyVariable('found', $data['found']);
         $page->assignSmartyVariable('former', $data['former']);
         $page->assignSmartyVariable('year', $year);
+        $page->assignSmartyVariable('currentYear', $currentYear);
+        $page->assignSmartyVariable('isOtherYear', self::isOtherYear($year, $currentYear));
         $page->assignSmartyVariable('urlPrevious', $this->url('compare', array('year' => $year - 1)));
         $page->assignSmartyVariable('urlNext', $this->url('compare', array('year' => $year + 1)));
         $page->assignSmartyVariable('urlPreview', $this->url('preview', array('year' => $year)));

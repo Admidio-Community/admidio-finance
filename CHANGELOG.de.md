@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.79-dev.1 (01.01.2027)
+
+- Vergleich mit Mitgliedsbeitrag: Die Seite sagt jetzt, dass Mitgliedsbeitrag je Person einen Beitrag ohne Jahr speichert und das gewählte Jahr das Jahr seiner letzten Berechnung sein muss. Ist das gewählte Jahr nicht das laufende, erscheint eine Warnung. Die Hinweise zu Eintritt und Austritt nennen auch ein anderes Jahr als möglichen Grund. Der Vergleich bleibt für jedes Jahr möglich
+
 ## 0.4.78-dev.1 (31.12.2026)
 
 - Umstieg von Mitgliedsbeitrag: Der Assistent warnt jetzt auch bei Version 7 vor der Seite „Deinstallation“ von Mitgliedsbeitrag, in den Schritten „Umschalten“ und „Umstieg abschließen“. Diese Seite löscht Bankdaten und Mandate, die Finanzen braucht

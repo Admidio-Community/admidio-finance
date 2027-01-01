@@ -374,8 +374,8 @@
   <string name="PLG_FINANCE_COMPARE_CHANGED">Die Daten haben sich geändert. Bitte laden Sie den Vergleich neu.</string>
   <string name="PLG_FINANCE_COMPARE_DESC">Zuerst steht der Beitrag, den Mitgliedsbeitrag zuletzt im Profil gespeichert hat, danach der Beitrag aus Finanzen. An den Beiträgen wird nichts geändert. Berechnen Sie die Beiträge in Mitgliedsbeitrag vorher neu, am besten in einer Testkopie, sonst vergleichen Sie mit alten Zahlen.</string>
   <string name="PLG_FINANCE_COMPARE_DISCOUNT">Möglicher Grund: Eine Ermäßigung gilt nicht für den Zahler, sondern für ein anderes Familienmitglied. Mitgliedsbeitrag berücksichtigt sie dann nicht.</string>
-  <string name="PLG_FINANCE_COMPARE_ENTRY">Möglicher Grund: Jemand ist in diesem Jahr eingetreten. Beide Plugins kürzen dann unter Umständen verschieden.</string>
-  <string name="PLG_FINANCE_COMPARE_EXIT">Möglicher Grund: Eine Mitgliedschaft endet in diesem Jahr. Beide Plugins kürzen dann unter Umständen verschieden.</string>
+  <string name="PLG_FINANCE_COMPARE_ENTRY">Möglicher Grund: Jemand ist in diesem Jahr eingetreten. Beide Plugins kürzen dann unter Umständen verschieden, oder der gespeicherte Beitrag wurde für ein anderes Jahr berechnet.</string>
+  <string name="PLG_FINANCE_COMPARE_EXIT">Möglicher Grund: Eine Mitgliedschaft endet in diesem Jahr. Beide Plugins kürzen dann unter Umständen verschieden, oder der gespeicherte Beitrag wurde für ein anderes Jahr berechnet.</string>
   <string name="PLG_FINANCE_COMPARE_EXPLAINED">Erklärt</string>
   <string name="PLG_FINANCE_COMPARE_FORMER">Nicht verglichen: #VAR1# gespeicherte Beiträge von Personen, die in diesem Jahr in keiner Rolle mit Tarif sind.</string>
   <string name="PLG_FINANCE_COMPARE_NEW">Finanzen</string>
@@ -384,12 +384,14 @@
   <string name="PLG_FINANCE_COMPARE_OLD">Mitgliedsbeitrag</string>
   <string name="PLG_FINANCE_COMPARE_OPEN">Offen</string>
   <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">Der bisherige Beitrag steht bei einem anderen Familienmitglied als dem neuen Zahler.</string>
+  <string name="PLG_FINANCE_COMPARE_OTHER_YEAR">#VAR1# ist nicht das laufende Jahr #VAR2#. Prüfen Sie, ob Mitgliedsbeitrag die gespeicherten Beiträge für #VAR1# berechnet hat. Sonst kommen die Unterschiede von verschiedenen Jahren und nicht aus der Berechnung.</string>
   <string name="PLG_FINANCE_COMPARE_PROVISIONAL">Der neue Betrag ist vorläufig. Den Grund nennt die Beitragsvorschau.</string>
   <string name="PLG_FINANCE_COMPARE_REASON">Warum ist der Unterschied richtig? (leer = offen)</string>
   <string name="PLG_FINANCE_COMPARE_SAME">Gleich</string>
   <string name="PLG_FINANCE_COMPARE_TOO_LONG">Die Erklärung darf höchstens #VAR1# Zeichen haben.</string>
   <string name="PLG_FINANCE_COMPARE_TOTAL">Summe</string>
   <string name="PLG_FINANCE_COMPARE_UNREADABLE">Der gespeicherte Beitrag ist keine eindeutige Zahl. Bitte prüfen Sie ihn im Profil.</string>
+  <string name="PLG_FINANCE_COMPARE_YEAR">Mitgliedsbeitrag speichert je Person einen Beitrag ohne Jahr. Finanzen berechnet das gewählte Jahr und vergleicht es immer mit diesem gespeicherten Beitrag. Wählen Sie das Jahr, für das Mitgliedsbeitrag die Beiträge zuletzt berechnet hat.</string>
   <string name="PLG_FINANCE_COMPOSITION">Zusammensetzung der Familie</string>
   <string name="PLG_FINANCE_COMPOSITION_DESC">Freiwillig. Je Zeile eine Altersgruppe mit der erlaubten Anzahl, zum Beispiel 18-59: 2 und 0-17: 1-6. Alle Zeilen müssen erfüllt sein.</string>
   <string name="PLG_FINANCE_CONDITIONS">Bedingungen und Text</string>
