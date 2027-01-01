@@ -377,13 +377,14 @@
   <string name="PLG_FINANCE_COMPARE_ENTRY">Possible reason: somebody joined in this year. Both plugins may reduce the fee differently, or the stored fee was calculated for another year.</string>
   <string name="PLG_FINANCE_COMPARE_EXIT">Possible reason: a membership ends in this year. Both plugins may reduce the fee differently, or the stored fee was calculated for another year.</string>
   <string name="PLG_FINANCE_COMPARE_EXPLAINED">Explained</string>
+  <string name="PLG_FINANCE_COMPARE_FAMILY_EXIT">Possible reason: Before version 7.0.0 Mitgliedsbeitrag reduced the fee of a family role by the leaving date of the last member instead of the payer. This concerns fees with a monthly, quarterly or half-yearly period. The difference disappears after a recalculation with version 7.0.0.</string>
   <string name="PLG_FINANCE_COMPARE_FORMER">Not compared: #VAR1# stored fees of people who are in no role with a tariff in this year.</string>
   <string name="PLG_FINANCE_COMPARE_NEW">Finance</string>
   <string name="PLG_FINANCE_COMPARE_NONE">There are no entries in this group.</string>
   <string name="PLG_FINANCE_COMPARE_NO_FIELD">The profile field with the fee of Mitgliedsbeitrag does not exist in this organization.</string>
   <string name="PLG_FINANCE_COMPARE_OLD">Mitgliedsbeitrag</string>
   <string name="PLG_FINANCE_COMPARE_OPEN">Open</string>
-  <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">The previous fee is stored with another member of the family than the new payer.</string>
+  <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">The previous fee is stored with another member of the family than the new payer. Without a leader and without an IBAN the last member of the role paid before version 7.0.0 of Mitgliedsbeitrag, since then the first one.</string>
   <string name="PLG_FINANCE_COMPARE_OTHER_YEAR">#VAR1# is not the current year #VAR2#. Check that Mitgliedsbeitrag calculated the stored fees for #VAR1#. Otherwise the differences come from different years and not from the calculation.</string>
   <string name="PLG_FINANCE_COMPARE_PROVISIONAL">The new amount is provisional. The fee preview names the reason.</string>
   <string name="PLG_FINANCE_COMPARE_REASON">Why is the difference right? (empty = open)</string>
@@ -1106,7 +1107,7 @@
   <string name="PLG_FINANCE_RELATION_PAID_FOR">Fee is paid for</string>
   <string name="PLG_FINANCE_RELATION_PAYER">Fee payer</string>
   <string name="PLG_FINANCE_REMOVAL_WARNING">Finance: Removing the plugin deletes the tariff lists and all stored fees, payments and collections of all organizations. If you want to keep them, only deactivate the plugin.</string>
-  <string name="PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE">Finance: When Mitgliedsbeitrag is removed, it deletes profile fields that Finance needs as well, for example IBAN and mandates. Please only disable Mitgliedsbeitrag.</string>
+  <string name="PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE">Finance: When this version of Mitgliedsbeitrag is removed, it deletes profile fields that Finance needs as well, for example IBAN and mandates. Please only disable Mitgliedsbeitrag or update it to version 7.0.0 first.</string>
   <string name="PLG_FINANCE_REOPEN">Open a month again</string>
   <string name="PLG_FINANCE_REOPEN_ADMIN">Only administrators can open a closed month again.</string>
   <string name="PLG_FINANCE_REOPEN_AUDIT">The financial year was released for the audit or is already audited.</string>
@@ -1491,7 +1492,7 @@
   <string name="PLG_FINANCE_WIZARD_FINISH">Complete the change</string>
   <string name="PLG_FINANCE_WIZARD_FINISH_DESC">Remove Mitgliedsbeitrag and delete what nobody needs any more. Bank accounts and mandates are kept.</string>
   <string name="PLG_FINANCE_WIZARD_HINT">The change from Mitgliedsbeitrag is not completed yet.</string>
-  <string name="PLG_FINANCE_WIZARD_KEEP">Leave Mitgliedsbeitrag installed and only disabled for now. This version would delete bank accounts and mandates when it is removed. As soon as a version is installed that keeps them for Finance, you can continue here.</string>
+  <string name="PLG_FINANCE_WIZARD_KEEP">Leave Mitgliedsbeitrag installed and only disabled for now. This version would delete bank accounts and mandates when it is removed. Update it to version 7.0.0, which keeps all data for Finance. Then you can continue here.</string>
   <string name="PLG_FINANCE_WIZARD_LOCKED">Collecting with Finance is locked until the step "Switch over" of the change is completed and Mitgliedsbeitrag is disabled here. Otherwise both plugins could collect the same fees.</string>
   <string name="PLG_FINANCE_WIZARD_NEXT">Next:</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CALCULATED">The fees can not be calculated. Please check the settings of Finance.</string>
@@ -1509,8 +1510,9 @@
   <string name="PLG_FINANCE_WIZARD_PREPARE_DESC">Mitgliedsbeitrag stays responsible until the switch. It is best to try the change in a test copy first.</string>
   <string name="PLG_FINANCE_WIZARD_PROGRESS">#VAR1# of #VAR2# steps done</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL">Finance: The change from Mitgliedsbeitrag is not completed in: #VAR1#. Removing the plugin also deletes the progress of the change.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVAL_KEPT">Finance: The change has not been switched over in: #VAR1#. The data are kept. After the removal no fees can be collected there until the step “Switch over” is completed.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL_OLD">Finance: The change has not been switched over in: #VAR1#. Data for the change would be missing there afterwards.</string>
-  <string name="PLG_FINANCE_WIZARD_REMOVE">Now remove Mitgliedsbeitrag in Administration → Extensions. The installed version keeps bank accounts and mandates for Finance. Then continue here.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVE">Now remove Mitgliedsbeitrag in Administration → Extensions. The installed version leaves all data for Finance. Then continue here.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Remove the old version of Mitgliedsbeitrag only in Administration → Extensions.</string>
   <string name="PLG_FINANCE_WIZARD_RESTART">please check, with the previous format the numbers would begin with 1 again</string>
   <string name="PLG_FINANCE_WIZARD_ROLE">Create a common role</string>

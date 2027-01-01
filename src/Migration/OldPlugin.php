@@ -75,12 +75,13 @@ final class OldPlugin
     }
 
     /**
-     * Mitgliedsbeitrag keeps its profile fields only if a plugin of its list is installed. Without Finance in this list
-     * its removal would delete accounts and mandates.
-     * @return bool Returns true if the installed version keeps them for Finance.
+     * Mitgliedsbeitrag 7.0.0 keeps all of its data if Finance is installed, both when it is removed and on its own page
+     * for the uninstallation. Older versions do not know Finance and delete accounts and mandates. The code is checked
+     * and not the version number, because the last beta exists with and without this change.
+     * @return bool Returns true if the installed version keeps its data for Finance.
      * @throws Exception
      */
-    public function keepsFields(): bool
+    public function keepsData(): bool
     {
         $file = (PluginRegistry::get(self::ID)?->path ?? '') . '/src/Service/Installation.php';
 
@@ -90,7 +91,7 @@ final class OldPlugin
 
     /**
      * @param string $code The code that removes Mitgliedsbeitrag.
-     * @return bool Returns true if the list of plugins that need the profile fields contains Finance.
+     * @return bool Returns true if the list of plugins that need the data contains Finance.
      */
     public static function isProtected(string $code): bool
     {

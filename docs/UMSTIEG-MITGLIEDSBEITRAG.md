@@ -2,7 +2,7 @@
 
 [English](MIGRATION.md) · **Deutsch**
 
-Stand 31.12.2026, Finanzen 0.4.76-dev.1. Verglichen mit dem Quellcode von Mitgliedsbeitrag 6.1.0 und 7.0.0-beta.5. Alle Namen und Beträge sind erfunden.
+Stand 01.01.2027, Finanzen 0.4.80-dev.1. Verglichen mit dem Quellcode von Mitgliedsbeitrag 6.1.0, 7.0.0-beta.5 und dem Stand für 7.0.0 vom 01.01.2027, der noch nicht veröffentlicht ist. Alle Namen und Beträge sind erfunden.
 
 [Das Wichtigste zuerst](#das-wichtigste-zuerst) · [Der Assistent](#der-assistent) · [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7) · [Später umsteigen](#später-umsteigen) · [Welche Rolle wird was?](#was-wird-aus-welcher-rolle) · [Abweichungen](#warum-beträge-abweichen-können) · [Grenzen](#grenzen-der-vorschläge)
 
@@ -13,7 +13,7 @@ Stand 31.12.2026, Finanzen 0.4.76-dev.1. Verglichen mit dem Quellcode von Mitgli
 - Beide Plugins dürfen nebeneinander installiert sein. Bis zum Umschalten bleibt Mitgliedsbeitrag zuständig, nur dort wird eingezogen.
 - Finanzen ändert bis zum letzten Schritt keine Daten von Mitgliedsbeitrag. Erst dort wird etwas gelöscht, und nur nach Bestätigung.
 - IBAN, Kontoinhaber und Mandate muss niemand kopieren. Beide Plugins benutzen dieselben Profilfelder. Solange Mitgliedsbeitrag einzieht, wirken Änderungen in Finanzen dort sofort mit.
-- **Entferne Mitgliedsbeitrag nicht von dir aus** und benutze nie seine Seite „Deinstallation“. Beides kann Bankdaten und Mandate löschen, siehe [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7).
+- **Entferne Mitgliedsbeitrag erst, wenn der Assistent es empfiehlt**, und benutze nicht seine Seite „Deinstallation“. Vor Version 7.0.0 kann beides Bankdaten und Mandate löschen, siehe [Mitgliedsbeitrag 6 und 7](#mitgliedsbeitrag-6-und-7).
 
 ## Der Assistent
 
@@ -114,7 +114,7 @@ Lass vorher den Vorstand zustimmen. Dann der Reihe nach:
 - [ ] Die „Beitragsvorschau“ öffnen, Hinweise klären und mit „Weiter“ zum „Beitragslauf“. Dort „Beiträge speichern“.
 - [ ] „Bezahlte Beiträge übernehmen“ öffnen. Alles unter „Passt genau“ muss übernommen sein, bevor sich der Schritt abschließen lässt. „Bitte prüfen“ einzeln ansehen. Was dort und unter „Noch nicht möglich“ übrig bleibt, gilt in Finanzen als offen. Eine Übernahme lässt sich zurücknehmen, solange es zu keiner ihrer Zahlungen eine Rückbuchung gibt.
 - [ ] Unter „Beiträge“ prüfen, ob die Summe der offenen Beiträge stimmt.
-- [ ] Version 7: Mitgliedsbeitrag unter Administration → Erweiterungen **deaktivieren, aber nicht entfernen**. Bei Version 6 entfällt das.
+- [ ] Version 7: Mitgliedsbeitrag unter Administration → Erweiterungen **deaktivieren, aber noch nicht entfernen**. Bei Version 6 entfällt das.
 - [ ] Bestätigen: „Ab jetzt berechnet und kassiert nur noch Finanzen. Die Liste der offenen Beiträge ist geprüft.“
 
 Danach ist Finanzen zuständig und der Einzug frei. Vor dem ersten echten Einzug:
@@ -144,14 +144,14 @@ Dieser Schritt hat Zeit. Finanzen lässt sich schon normal benutzen.
 | --- | --- | --- |
 | Läuft mit | Admidio 5. Unter Admidio 6 wird sie nur noch aufgelistet und nicht mehr ausgeführt. | Admidio 6 |
 | Schritt 5 | Nichts zu deaktivieren | Unter Administration → Erweiterungen deaktivieren |
-| Schritt 6 | Unter Administration → Erweiterungen entfernen. Admidio 6 löscht dabei nur den Ordner, auch wenn die Rückfrage alle Daten nennt. | Deaktiviert installiert lassen, bis der Assistent das Entfernen empfiehlt |
-| **Nie benutzen** | Die eigene Seite „Deinstallation“ | Die eigene Seite „Deinstallation“ |
+| Schritt 6 | Unter Administration → Erweiterungen entfernen. Admidio 6 löscht dabei nur den Ordner, auch wenn die Rückfrage alle Daten nennt. | Wenn nötig auf 7.0.0 aktualisieren. Entfernen, sobald der Assistent es empfiehlt |
+| Seite „Deinstallation“ | **Nie benutzen**, sie löscht Bankdaten und Mandate | Vor 7.0.0 **nie benutzen**. Ab 7.0.0 deaktiviert sie nur, wird aber nicht gebraucht |
 
-**Was die Seite „Deinstallation“ löscht:** In 6.1.0 und 7.0.0-beta.5 löscht sie die Profilfelder mit Mandaten, Mitgliedsnummer und Beitrittsdatum der Organisation und alle Einstellungen dort. IBAN, BIC, Bank und Kontoinhaber löscht sie auch, sobald keine andere Organisation das Plugin mehr eingerichtet hat. Vor dieser Seite warnt der Assistent bei beiden Versionen, bei Version 7 seit 0.4.78-dev.1.
+**Was die Seite „Deinstallation“ löscht:** In 6.1.0 und 7.0.0-beta.5 löscht sie die Profilfelder mit Mandaten, Mitgliedsnummer und Beitrittsdatum der Organisation und alle Einstellungen dort. IBAN, BIC, Bank und Kontoinhaber löscht sie auch, sobald keine andere Organisation das Plugin mehr eingerichtet hat. Vor dieser Seite warnt der Assistent bei jeder Version, die noch löscht.
 
-**Was das Entfernen von Version 7 heute löscht:** 7.0.0-beta.5 löscht unter Administration → Erweiterungen Einstellungen, E-Mail-Texte und Zugriffsrollen **aller** Organisationen und dazu dieselben Profilfelder. Die Felder behält es nur, wenn das Plugin `cashbook` installiert ist, Finanzen steht noch nicht auf dieser Liste. Der Assistent prüft die installierte Version und zeigt so lange: „Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert.“ Schritt 6 lässt sich deshalb mit 7.0.0-beta.5 noch nicht abschließen. Das schadet nicht.
+**Was das Entfernen von Version 7 löscht:** Ab 7.0.0 nichts, solange Finanzen installiert ist. Profilfelder, Einstellungen, E-Mail-Texte und Zugriffsrollen bleiben in allen Organisationen stehen, bis Schritt 6 aufräumt ([PR 217](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217)). 7.0.0-beta.5 löscht das alles noch. Ohne Finanzen löscht jede Version 7 alles.
 
-**Geplant:** Eine Änderung für Mitgliedsbeitrag ist [eingereicht](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217), aber noch nicht übernommen (Stand 31.12.2026). Damit bleiben alle Daten stehen, solange Finanzen installiert ist. In welcher Version sie kommt, steht noch nicht fest.
+**Du hast noch eine Beta von Version 7?** Aktualisiere sie vor dem Entfernen auf 7.0.0. Der Assistent prüft den Programmcode der installierten Version. Solange sie Daten löschen würde, zeigt er „Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert.“ Schritt 6 wartet dann, Finanzen ist trotzdem normal nutzbar.
 
 **Du benutzt noch Admidio 5?** Finanzen braucht Admidio 6. Schließe den letzten Einzug ab und berechne die Beiträge ein letztes Mal, solange Version 6 noch läuft. Danach Admidio aktualisieren und Finanzen installieren. Version 7 ist für den Umstieg nicht nötig, weil der Assistent die gespeicherten Daten liest.
 
@@ -195,6 +195,8 @@ Beide Plugins kommen hier auf dieselben Beträge.
 | Fall | Mitgliedsbeitrag | Finanzen |
 | --- | --- | --- |
 | Im Jahr ausgetreten | Berechnet nur, wer am Tag der Berechnung Mitglied ist. | Berechnet das ganze Jahr, also auch die Monate vor dem Austritt. |
+| Jemand aus einer Familienrolle tritt im Jahr aus, Beitrag monatlich, vierteljährlich oder halbjährlich | Ab 7.0.0 zählt der Austritt des Zahlers, vorher der des letzten Mitglieds der Rolle ([PR 218](https://github.com/rmbinder/Mitgliedsbeitrag/pull/218)). | Jeder Tarif zählt für die Monate, in denen er gilt. |
+| Familie ohne Leiter und ohne IBAN | Ab 7.0.0 zahlt das erste Mitglied der Rolle, vorher das letzte. | Du wählst den Zahler unter „Familien übernehmen“. |
 | Eintritt später im Jahr | Erscheint erst ab dem Eintritt. | Steht schon vorher in der Vorschau. |
 | Einmaliger Beitrag | Bei jeder Neuberechnung, solange die Person in der Rolle ist. | Nur im Eintrittsjahr. |
 | Kein Beitrittsdatum | Volles Jahr. | Beginn der Rolle. |

@@ -377,13 +377,14 @@
   <string name="PLG_FINANCE_COMPARE_ENTRY">Möglicher Grund: Jemand ist in diesem Jahr eingetreten. Beide Plugins kürzen dann unter Umständen verschieden, oder der gespeicherte Beitrag wurde für ein anderes Jahr berechnet.</string>
   <string name="PLG_FINANCE_COMPARE_EXIT">Möglicher Grund: Eine Mitgliedschaft endet in diesem Jahr. Beide Plugins kürzen dann unter Umständen verschieden, oder der gespeicherte Beitrag wurde für ein anderes Jahr berechnet.</string>
   <string name="PLG_FINANCE_COMPARE_EXPLAINED">Erklärt</string>
+  <string name="PLG_FINANCE_COMPARE_FAMILY_EXIT">Möglicher Grund: Vor Version 7.0.0 kürzte Mitgliedsbeitrag den Beitrag einer Familienrolle nach dem Austritt des letzten Mitglieds statt nach dem des Zahlers. Betroffen sind Beiträge, die monatlich, vierteljährlich oder halbjährlich berechnet werden. Mit Version 7.0.0 neu berechnet, entfällt dieser Unterschied.</string>
   <string name="PLG_FINANCE_COMPARE_FORMER">Nicht verglichen: #VAR1# gespeicherte Beiträge von Personen, die in diesem Jahr in keiner Rolle mit Tarif sind.</string>
   <string name="PLG_FINANCE_COMPARE_NEW">Finanzen</string>
   <string name="PLG_FINANCE_COMPARE_NONE">In dieser Gruppe gibt es keine Einträge.</string>
   <string name="PLG_FINANCE_COMPARE_NO_FIELD">Das Profilfeld mit dem Beitrag aus Mitgliedsbeitrag gibt es in dieser Organisation nicht.</string>
   <string name="PLG_FINANCE_COMPARE_OLD">Mitgliedsbeitrag</string>
   <string name="PLG_FINANCE_COMPARE_OPEN">Offen</string>
-  <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">Der bisherige Beitrag steht bei einem anderen Familienmitglied als dem neuen Zahler.</string>
+  <string name="PLG_FINANCE_COMPARE_OTHER_PAYER">Der bisherige Beitrag steht bei einem anderen Familienmitglied als dem neuen Zahler. Ohne Leiter und ohne IBAN zahlte vor Version 7.0.0 von Mitgliedsbeitrag das letzte Mitglied der Rolle, seitdem das erste.</string>
   <string name="PLG_FINANCE_COMPARE_OTHER_YEAR">#VAR1# ist nicht das laufende Jahr #VAR2#. Prüfe, ob Mitgliedsbeitrag die gespeicherten Beiträge für #VAR1# berechnet hat. Sonst kommen die Unterschiede von verschiedenen Jahren und nicht aus der Berechnung.</string>
   <string name="PLG_FINANCE_COMPARE_PROVISIONAL">Der neue Betrag ist vorläufig. Den Grund nennt die Beitragsvorschau.</string>
   <string name="PLG_FINANCE_COMPARE_REASON">Warum ist der Unterschied richtig? (leer = offen)</string>
@@ -1106,7 +1107,7 @@
   <string name="PLG_FINANCE_RELATION_PAID_FOR">Beitrag wird mitgezahlt</string>
   <string name="PLG_FINANCE_RELATION_PAYER">Beitragszahler</string>
   <string name="PLG_FINANCE_REMOVAL_WARNING">Finanzen: Beim Entfernen werden die Tariflisten und alle gespeicherten Beiträge, Zahlungen und Einzüge aller Organisationen gelöscht. Wenn du sie behalten willst, deaktiviere das Plugin nur.</string>
-  <string name="PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE">Finanzen: Beim Entfernen löscht Mitgliedsbeitrag Profilfelder, die auch Finanzen braucht, zum Beispiel IBAN und Mandate. Bitte deaktiviere Mitgliedsbeitrag nur.</string>
+  <string name="PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE">Finanzen: Diese Version von Mitgliedsbeitrag löscht beim Entfernen Profilfelder, die auch Finanzen braucht, zum Beispiel IBAN und Mandate. Bitte deaktiviere Mitgliedsbeitrag nur oder aktualisiere es vorher auf Version 7.0.0.</string>
   <string name="PLG_FINANCE_REOPEN">Monat wieder öffnen</string>
   <string name="PLG_FINANCE_REOPEN_ADMIN">Nur Administratoren können einen abgeschlossenen Monat wieder öffnen.</string>
   <string name="PLG_FINANCE_REOPEN_AUDIT">Das Haushaltsjahr ist für die Kassenprüfung freigegeben oder schon geprüft.</string>
@@ -1491,7 +1492,7 @@
   <string name="PLG_FINANCE_WIZARD_FINISH">Umstieg abschließen</string>
   <string name="PLG_FINANCE_WIZARD_FINISH_DESC">Mitgliedsbeitrag entfernen und löschen, was niemand mehr braucht. Bankdaten und Mandate bleiben erhalten.</string>
   <string name="PLG_FINANCE_WIZARD_HINT">Der Umstieg von Mitgliedsbeitrag ist noch nicht abgeschlossen.</string>
-  <string name="PLG_FINANCE_WIZARD_KEEP">Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert. Diese Version würde beim Entfernen Bankdaten und Mandate löschen. Sobald eine Version installiert ist, die sie für Finanzen behält, geht es hier weiter.</string>
+  <string name="PLG_FINANCE_WIZARD_KEEP">Lass Mitgliedsbeitrag vorerst installiert und nur deaktiviert. Diese Version würde beim Entfernen Bankdaten und Mandate löschen. Aktualisiere es auf Version 7.0.0, sie behält alle Daten für Finanzen. Danach geht es hier weiter.</string>
   <string name="PLG_FINANCE_WIZARD_LOCKED">Der Einzug mit Finanzen ist gesperrt, bis im Umstieg der Schritt „Umschalten“ abgeschlossen und Mitgliedsbeitrag hier deaktiviert ist. Sonst könnten beide Plugins dieselben Beiträge einziehen.</string>
   <string name="PLG_FINANCE_WIZARD_NEXT">Weiter:</string>
   <string name="PLG_FINANCE_WIZARD_NOT_CALCULATED">Die Beiträge lassen sich nicht berechnen. Bitte prüfe die Einstellungen von Finanzen.</string>
@@ -1509,8 +1510,9 @@
   <string name="PLG_FINANCE_WIZARD_PREPARE_DESC">Bis zum Umschalten bleibt Mitgliedsbeitrag zuständig. Probiere den Umstieg am besten zuerst in einer Testkopie aus.</string>
   <string name="PLG_FINANCE_WIZARD_PROGRESS">#VAR1# von #VAR2# Schritten erledigt</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL">Finanzen: Der Umstieg von Mitgliedsbeitrag ist noch nicht abgeschlossen in: #VAR1#. Beim Entfernen geht auch der bisherige Stand des Umstiegs verloren.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVAL_KEPT">Finanzen: Der Umstieg ist noch nicht umgeschaltet in: #VAR1#. Die Daten bleiben erhalten. Nach dem Entfernen lassen sich dort aber keine Beiträge einziehen, bis der Schritt „Umschalten“ abgeschlossen ist.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVAL_OLD">Finanzen: Der Umstieg ist noch nicht umgeschaltet in: #VAR1#. Dort fehlen danach Daten für den Umstieg.</string>
-  <string name="PLG_FINANCE_WIZARD_REMOVE">Entferne Mitgliedsbeitrag jetzt unter Administration → Erweiterungen. Die installierte Version behält Bankdaten und Mandate für Finanzen. Danach geht es hier weiter.</string>
+  <string name="PLG_FINANCE_WIZARD_REMOVE">Entferne Mitgliedsbeitrag jetzt unter Administration → Erweiterungen. Die installierte Version lässt dabei alle Daten für Finanzen stehen. Danach geht es hier weiter.</string>
   <string name="PLG_FINANCE_WIZARD_REMOVE_LEGACY">Entferne die alte Version von Mitgliedsbeitrag nur unter Administration → Erweiterungen.</string>
   <string name="PLG_FINANCE_WIZARD_RESTART">bitte prüfen, mit dem bisherigen Format beginnt die Zählung wieder bei 1</string>
   <string name="PLG_FINANCE_WIZARD_ROLE">Gemeinsame Rolle anlegen</string>

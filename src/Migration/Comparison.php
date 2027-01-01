@@ -30,6 +30,8 @@ final class Comparison
     public const NOTE_ENTRY = 'entry';
     /** Somebody leaves in this year. */
     public const NOTE_EXIT = 'exit';
+    /** Somebody leaves a family in this year. Before 7.0.0 Mitgliedsbeitrag did not use the date of the payer. */
+    public const NOTE_FAMILY_EXIT = 'family_exit';
     /** Somebody else than the payer has a discount, which Mitgliedsbeitrag ignores. */
     public const NOTE_DISCOUNT = 'discount';
 
@@ -74,6 +76,9 @@ final class Comparison
                 }
                 if (self::leaves($people[$id], $year)) {
                     $notes[] = self::NOTE_EXIT;
+                    if (count($ids) > 1) {
+                        $notes[] = self::NOTE_FAMILY_EXIT;
+                    }
                 }
             }
             foreach ($fee->items ?? array() as $item) {

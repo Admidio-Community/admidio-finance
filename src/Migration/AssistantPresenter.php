@@ -324,7 +324,9 @@ final class AssistantPresenter
         }
         if ($progress->isOldEnabled) {
             $note('PLG_FINANCE_WIZARD_DISABLE');
-            $note('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
+            if (!$this->assistant->old->keepsData()) {
+                $note('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
+            }
             $link($gL10n->get('PLG_FINANCE_WIZARD_PLUGINS'), $this->getPluginsUrl(), 'bi-puzzle');
         }
     }
@@ -343,8 +345,8 @@ final class AssistantPresenter
 
         $old = $this->assistant->old;
         $note('PLG_FINANCE_WIZARD_USABLE', array(), false);
-        // both versions have this page, and it deletes the data even if Finance needs them
-        if ($progress->isOldPresent) {
+        // version 6 and the older betas of version 7 have a page that deletes the data even if Finance needs them
+        if ($progress->isOldPresent && !$old->keepsData()) {
             $note('PLG_FINANCE_WIZARD_UNINSTALL_PAGE');
         }
         // the removal affects every organization at once
@@ -355,7 +357,7 @@ final class AssistantPresenter
             if ($enabled !== array()) {
                 $note('PLG_FINANCE_WIZARD_ENABLED', array(implode(', ', $enabled)));
             }
-            $note($old->keepsFields() ? 'PLG_FINANCE_WIZARD_REMOVE' : 'PLG_FINANCE_WIZARD_KEEP');
+            $note($old->keepsData() ? 'PLG_FINANCE_WIZARD_REMOVE' : 'PLG_FINANCE_WIZARD_KEEP');
         } elseif ($old->isLegacy()) {
             $note('PLG_FINANCE_WIZARD_REMOVE_LEGACY');
         }

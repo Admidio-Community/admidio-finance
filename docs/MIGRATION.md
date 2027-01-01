@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](UMSTIEG-MITGLIEDSBEITRAG.md)
 
-As of 31 December 2026, Finance 0.4.76-dev.1. Compared with the source code of Mitgliedsbeitrag (Membership Fee) 6.1.0 and 7.0.0-beta.5. All names and amounts are invented.
+As of 1 January 2027, Finance 0.4.80-dev.1. Compared with the source code of Mitgliedsbeitrag (Membership Fee) 6.1.0, 7.0.0-beta.5 and the state for 7.0.0 of 1 January 2027, which is not released yet. All names and amounts are invented.
 
 [First things first](#first-things-first) · [The assistant](#the-assistant) · [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7) · [Changing later](#changing-later) · [Role mapping](#role-mapping) · [Differences](#why-amounts-can-differ) · [Limits](#limits-of-the-suggestions)
 
@@ -13,7 +13,7 @@ As of 31 December 2026, Finance 0.4.76-dev.1. Compared with the source code of M
 - Both plugins may be installed side by side. Mitgliedsbeitrag stays responsible until the switch, and fees are only collected there.
 - Finance does not change any data of Mitgliedsbeitrag before the last step. Only that step deletes something, and only after confirmation.
 - Nobody has to copy IBANs, account holders or mandates. Both plugins use the same profile fields. As long as Mitgliedsbeitrag collects the fees, changes made in Finance take effect there at once.
-- **Do not remove Mitgliedsbeitrag on your own** and never use its page “Uninstall”. Both can delete bank accounts and mandates, see [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7).
+- **Remove Mitgliedsbeitrag only when the assistant recommends it**, and do not use its page “Uninstall”. Before version 7.0.0 both can delete bank accounts and mandates, see [Mitgliedsbeitrag 6 and 7](#mitgliedsbeitrag-6-and-7).
 
 ## The assistant
 
@@ -114,7 +114,7 @@ Get the approval of the board first. Then in this order:
 - [ ] Open the “Preview of the fees”, clarify the notes and choose “Next” for the “Fee run”. Choose “Store fees” there.
 - [ ] Open “Take over paid fees”. Everything under “Exact match” has to be taken over before the step can be completed. Look at “Please check” one by one. Whatever is left there and under “Not possible yet” counts as open in Finance. A takeover can be undone as long as none of its payments has a return.
 - [ ] Check under “Fees” whether the total of the open fees is right.
-- [ ] Version 7: **disable Mitgliedsbeitrag in Administration → Extensions, but do not remove it**. This does not apply to version 6.
+- [ ] Version 7: **disable Mitgliedsbeitrag in Administration → Extensions, but do not remove it yet**. This does not apply to version 6.
 - [ ] Confirm: “From now on only Finance calculates and collects fees. The list of open fees has been checked.”
 
 Now Finance is responsible and can collect fees. Before the first real collection:
@@ -144,14 +144,14 @@ There is no hurry with this step. Finance can already be used normally.
 | --- | --- | --- |
 | Runs with | Admidio 5. Admidio 6 only lists it and does not run it any more. | Admidio 6 |
 | Step 5 | Nothing to disable | Disable it in Administration → Extensions |
-| Step 6 | Remove it in Administration → Extensions. Admidio 6 only deletes the folder, even if the confirmation mentions all data. | Leave it installed and disabled until the assistant recommends the removal |
-| **Never use** | Its own page “Uninstall” | Its own page “Uninstall” |
+| Step 6 | Remove it in Administration → Extensions. Admidio 6 only deletes the folder, even if the confirmation mentions all data. | Update it to 7.0.0 if necessary. Remove it as soon as the assistant recommends it |
+| Page “Uninstall” | **Never use it**, it deletes bank accounts and mandates | **Never use it** before 7.0.0. Since 7.0.0 it only disables the plugin, but it is not needed |
 
-**What the page “Uninstall” deletes:** in 6.1.0 and 7.0.0-beta.5 it deletes the profile fields with mandates, member number and date of accession of the organization and all settings there. It also deletes IBAN, BIC, bank and account holder as soon as no other organization has the plugin set up. The assistant warns about this page for both versions, for version 7 since 0.4.78-dev.1.
+**What the page “Uninstall” deletes:** in 6.1.0 and 7.0.0-beta.5 it deletes the profile fields with mandates, member number and date of accession of the organization and all settings there. It also deletes IBAN, BIC, bank and account holder as soon as no other organization has the plugin set up. The assistant warns about this page for every version that still deletes data.
 
-**What the removal of version 7 deletes today:** in Administration → Extensions, 7.0.0-beta.5 deletes the settings, e-mail texts and access roles of **all** organizations, and the same profile fields as well. It only keeps the fields if the plugin `cashbook` is installed, Finance is not on this list yet. The assistant checks the installed version and says until then: “Leave Mitgliedsbeitrag installed and only disabled for now.” Therefore step 6 cannot be completed with 7.0.0-beta.5 yet. This does no harm.
+**What the removal of version 7 deletes:** since 7.0.0 nothing as long as Finance is installed. Profile fields, settings, e-mail texts and access roles of all organizations stay until step 6 cleans up ([PR 217](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217)). 7.0.0-beta.5 still deletes all of this. Without Finance every version 7 deletes everything.
 
-**Planned:** a change for Mitgliedsbeitrag has been [submitted](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217) but not merged yet (as of 31 December 2026). With it all data stay as long as Finance is installed. It is not decided yet which version will contain it.
+**Still using a beta of version 7?** Update it to 7.0.0 before you remove it. The assistant checks the program code of the installed version. As long as it would delete data, the assistant says “Leave Mitgliedsbeitrag installed and only disabled for now.” Step 6 waits then, but Finance is fully usable.
 
 **Still using Admidio 5?** Finance needs Admidio 6. Complete the last collection and calculate the fees one last time while version 6 still runs. Then update Admidio and install Finance. Version 7 is not needed for the change, because the assistant reads the stored data.
 
@@ -190,6 +190,8 @@ Four family members at €50 each plus an additive €60 family tariff give €2
 | Case | Mitgliedsbeitrag | Finance |
 | --- | --- | --- |
 | Left during year | Current members at calculation date | Full year up to departure |
+| Somebody of a family role leaves during the year, monthly, quarterly or half-yearly fee | Since 7.0.0 the leaving date of the payer counts, before that the one of the last member of the role ([PR 218](https://github.com/rmbinder/Mitgliedsbeitrag/pull/218)) | Every tariff counts for the months in which it applies |
+| Family without a leader and without an IBAN | Since 7.0.0 the first member of the role pays, before that the last one | You choose the payer on the page for the families |
 | Joined later in year | After joining only | Already in yearly preview |
 | One-time fee | As long as role is assigned when recalculating | Joining year only |
 | Missing joining date | Full year | Role start |

@@ -2,6 +2,12 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## 0.4.80-dev.1 (2027-01-01)
+
+- Change from Mitgliedsbeitrag: since version 7.0.0 Mitgliedsbeitrag keeps all data as long as Finance is installed. The wizard then recommends the removal and no longer warns about the page “Uninstall”. All warnings stay for older versions, and the wizard advises to update them. The program code is checked, not the version number
+- The warning for the removal of Mitgliedsbeitrag now says that the data are kept, but that nobody can collect fees until the step “Switch over” is completed
+- Comparison: new hint for families with somebody leaving in the year, because Mitgliedsbeitrag uses the leaving date of the payer only since 7.0.0
+
 ## 0.4.79-dev.1 (2027-01-01)
 
 - Comparison with Mitgliedsbeitrag: the page now says that Mitgliedsbeitrag stores one fee per person without a year and that the selected year must be the year of its last calculation. If the selected year is not the current year, a warning is shown. The hints for joining and leaving also name another year as a possible reason. The comparison stays available for every year
@@ -166,7 +172,7 @@
 
 ## 0.4.47-dev.1 (2026-12-29)
 
-- Cash book: receipt numbers in your own format, as in the previous cash book. The format can contain the code of the cost center, the year and a running number, for example `{KS}-{NNN}` for 100-001. Without a format everything stays as before
+- Cash book: receipt numbers in your own format. The format can contain the code of the cost center, the year and a running number, for example `{KS}-{NNN}` for 100-001. Without a format everything stays as before
 - Cash book: cost centers have an optional code
 - Cash book: receipt numbers are shown in the entry, the list and the export and are part of the checksum. Entries without a receipt number keep their previous checksum
 - One new table and two new columns in the database

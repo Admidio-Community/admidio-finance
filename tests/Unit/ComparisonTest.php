@@ -78,8 +78,12 @@ final class ComparisonTest extends TestCase
 
         $rows = Comparison::compare(2026, $people, $fees, array(1 => 90.0));
 
-        $this->assertSame(array(Comparison::NOTE_ENTRY, Comparison::NOTE_EXIT, Comparison::NOTE_DISCOUNT), $rows[1]->notes);
+        $this->assertSame(array(Comparison::NOTE_ENTRY, Comparison::NOTE_EXIT, Comparison::NOTE_FAMILY_EXIT, Comparison::NOTE_DISCOUNT), $rows[1]->notes);
         $this->assertSame(array(), $rows[4]->notes);
+
+        // the date of the payer was always right for somebody without a family
+        $people[4] = new Person(4, roles: array(5 => '2015-01-01'), roleEnds: array(5 => '2026-06-30'));
+        $this->assertSame(array(Comparison::NOTE_EXIT), Comparison::compare(2026, $people, $fees, array())[4]->notes);
     }
 
     public function testOnlyTheCurrentYearIsWithoutWarning(): void

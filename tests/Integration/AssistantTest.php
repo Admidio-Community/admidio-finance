@@ -18,6 +18,7 @@ use Admidio\Preferences\ValueObject\SettingsManager;
 use Admidio\Session\Entity\Session;
 use Admidio\Tests\Support\AdmidioTestFixture;
 use Admidio\Tests\Support\AdministratorTestCase;
+use AdmidioPlugin\Finance\Extension;
 use AdmidioPlugin\Finance\Migration\Assistant;
 use AdmidioPlugin\Finance\Migration\AssistantPresenter;
 use AdmidioPlugin\Finance\Migration\CleanupService;
@@ -241,7 +242,7 @@ final class AssistantTest extends AdministratorTestCase
         return array_merge(...array_map(static fn (array $step): array => array_column($step['notes'], 'text'), $page->getSmartyTemplate()->getTemplateVars('steps')));
     }
 
-    public function testBothVersionsOfTheOldPluginWarnAboutTheirUninstallPage(): void
+    public function testVersionsThatDeleteTheDataWarnAboutTheirUninstallPage(): void
     {
         global $gL10n;
 
@@ -286,6 +287,68 @@ final class AssistantTest extends AdministratorTestCase
                 rmdir($path . '/mitgliedsbeitrag');
             }
             rmdir($path);
+        }
+    }
+
+    /**
+     * @return array<string,array{string,bool}>
+     */
+    public static function versionProvider(): array
+    {
+        return array('deletes the data' => array('other', false), 'keeps the data for Finance' => array('finance', true));
+    }
+
+    /**
+     * @dataProvider versionProvider
+     */
+    public function testRemovalDependsOnTheInstalledVersion(string $dependent, bool $keepsData): void
+    {
+        global $gL10n;
+
+        $path = sys_get_temp_dir() . '/finance-test-' . bin2hex(random_bytes(6));
+        $files = array(
+            $path . '/membershipfee/plugin.json' => '{"id": "membershipfee", "name": "Invented", "version": "7.0.0"}',
+            $path . '/membershipfee/src/Service/Installation.php' => "<?php\nclass Installation\n{\n    public const DEPENDENT_PLUGINS = array('" . $dependent . "');\n}\n"
+        );
+        mkdir($path . '/membershipfee/src/Service', 0777, true);
+        foreach ($files as $file => $content) {
+            file_put_contents($file, $content);
+        }
+        $session = $GLOBALS['gCurrentSession'] ?? null;
+        $GLOBALS['gCurrentSession'] = $this->createStub(Session::class);
+        $GLOBALS['gCurrentSession']->method('getCsrfToken')->willReturn('token');
+        try {
+            PluginRegistry::setPluginsPath($path);
+            $this->install(true);
+            $this->preference($this->orgId, 'PMB__Beitrag__beitrag_abrunden', '1');
+            $old = Plugin::read($path . '/membershipfee');
+
+            $warnings = Extension::addRemovalWarning(array(), $old);
+            $names = array(implode(', ', $this->progress()->getUnswitched()));
+            $this->assertSame($keepsData ? array($gL10n->get('PLG_FINANCE_WIZARD_REMOVAL_KEPT', $names)) : array($gL10n->get('PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE'), $gL10n->get('PLG_FINANCE_WIZARD_REMOVAL_OLD', $names)), $warnings);
+
+            // after the switch only a version that deletes the data needs a warning
+            foreach (array_keys($this->progress()->getUnswitched()) as $id) {
+                $this->progress($id)->store(Progress::SWITCH, DATE_NOW);
+            }
+            $this->assertSame($keepsData ? array() : array($gL10n->get('PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE')), Extension::addRemovalWarning(array(), $old));
+
+            $notes = $this->currentNotes();
+            $this->assertSame($keepsData, in_array($gL10n->get('PLG_FINANCE_WIZARD_REMOVE'), $notes, true));
+            $this->assertSame(!$keepsData, in_array($gL10n->get('PLG_FINANCE_WIZARD_KEEP'), $notes, true));
+            $this->assertSame(!$keepsData, in_array($gL10n->get('PLG_FINANCE_WIZARD_UNINSTALL_PAGE'), $notes, true));
+
+            $this->enable('membershipfee', $this->orgId);
+            $notes = $this->currentNotes();
+            $this->assertContains($gL10n->get('PLG_FINANCE_WIZARD_DISABLE'), $notes);
+            $this->assertSame(!$keepsData, in_array($gL10n->get('PLG_FINANCE_WIZARD_UNINSTALL_PAGE'), $notes, true));
+        } finally {
+            $GLOBALS['gCurrentSession'] = $session;
+            PluginRegistry::setPluginsPath(null);
+            array_map(unlink(...), array_keys($files));
+            foreach (array('/membershipfee/src/Service', '/membershipfee/src', '/membershipfee', '') as $directory) {
+                rmdir($path . $directory);
+            }
         }
     }
 
