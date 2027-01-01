@@ -94,17 +94,23 @@ final class MemberNumberFormatTest extends TestCase
 
     /**
      * The constructor keeps its messages.
+     * @dataProvider provideMessages
      */
-    public function testMessages(): void
+    public function testMessage(string $format, string $message): void
     {
-        foreach (array('' => 'Invalid format', '##-##' => 'Invalid format', '2027###' => 'Digit next to the running number', '###1' => 'Digit next to the running number') as $format => $message) {
-            try {
-                new MemberNumberFormat((string)$format);
-                $this->fail('No exception for "' . $format . '"');
-            } catch (InvalidArgumentException $exception) {
-                $this->assertSame($message, $exception->getMessage());
-            }
-        }
+        $this->expectExceptionObject(new InvalidArgumentException($message));
+        $this->assertInstanceOf(MemberNumberFormat::class, new MemberNumberFormat($format));
+    }
+
+    /**
+     * @return array<string,array{string,string}>
+     */
+    public function provideMessages(): array
+    {
+        return array(
+            'empty' => array('', 'Invalid format'), 'two groups' => array('##-##', 'Invalid format'),
+            'digit before' => array('2027###', 'Digit next to the running number'), 'digit behind' => array('###1', 'Digit next to the running number')
+        );
     }
 
     /**
