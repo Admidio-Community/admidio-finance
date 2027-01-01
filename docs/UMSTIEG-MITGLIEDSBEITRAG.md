@@ -95,7 +95,7 @@ Beiträge und Zeiträume in den alten Rollen stehen lassen, und die alten Famili
 
 ### 4. Vergleichen
 
-- [ ] „Vergleich mit Mitgliedsbeitrag“ öffnen. Verglichen werden die Beiträge, die Mitgliedsbeitrag zuletzt im Profil gespeichert hat, mit denen aus Finanzen. In der Übersicht lässt sich auch das Jahr davor oder danach wählen. Nimm das Jahr, für das Mitgliedsbeitrag zuletzt gerechnet hat.
+- [ ] „Vergleich mit Mitgliedsbeitrag“ öffnen. Verglichen werden die Beiträge, die Mitgliedsbeitrag zuletzt im Profil gespeichert hat, mit denen aus Finanzen. In der Übersicht lässt sich auch das Jahr davor oder danach wählen. Nimm das Jahr, für das Mitgliedsbeitrag zuletzt gerechnet hat. Mitgliedsbeitrag speichert den Beitrag ohne Jahr, deshalb kann die Seite das nicht prüfen. Sie warnt, wenn es nicht das laufende Jahr ist.
 - [ ] Jede Zeile unter „Offen“ klären. Ist der Unterschied richtig, den Grund eintragen und speichern. Dann steht sie unter „Erklärt“.
 - [ ] Bestätigen: „Die Beiträge stimmen überein oder die Abweichungen sind erklärt.“
 
