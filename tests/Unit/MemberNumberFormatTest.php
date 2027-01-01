@@ -61,6 +61,65 @@ final class MemberNumberFormatTest extends TestCase
     }
 
     /**
+     * @dataProvider provideValid
+     */
+    public function testIsValid(string $format): void
+    {
+        $this->assertTrue(MemberNumberFormat::isValid($format));
+    }
+
+    /**
+     * @dataProvider provideInvalid
+     */
+    public function testIsNotValid(string $format): void
+    {
+        $this->assertFalse(MemberNumberFormat::isValid($format));
+    }
+
+    /**
+     * isValid() and the constructor must always give the same answer.
+     * @dataProvider provideValid
+     * @dataProvider provideInvalid
+     */
+    public function testIsValidAgreesWithConstructor(string $format): void
+    {
+        try {
+            $this->assertInstanceOf(MemberNumberFormat::class, new MemberNumberFormat($format));
+            $accepted = true;
+        } catch (InvalidArgumentException) {
+            $accepted = false;
+        }
+        $this->assertSame($accepted, MemberNumberFormat::isValid($format));
+    }
+
+    /**
+     * The constructor keeps its messages.
+     */
+    public function testMessages(): void
+    {
+        foreach (array('' => 'Invalid format', '##-##' => 'Invalid format', '2027###' => 'Digit next to the running number', '###1' => 'Digit next to the running number') as $format => $message) {
+            try {
+                new MemberNumberFormat((string)$format);
+                $this->fail('No exception for "' . $format . '"');
+            } catch (InvalidArgumentException $exception) {
+                $this->assertSame($message, $exception->getMessage());
+            }
+        }
+    }
+
+    /**
+     * @return array<string,array{string}>
+     */
+    public function provideValid(): array
+    {
+        return array(
+            'one sign' => array('#'), 'nine signs' => array('#########'), 'text around' => array('DEU####GYM'), 'dash' => array('M-###'),
+            'special characters' => array('A/B.#'), 'umlauts' => array('Ü-#'), 'longest' => array(str_repeat('M', 29) . '#'),
+            'digit with a dash before' => array('2027-###')
+        );
+    }
+
+    /**
      * @return array<string,array{string}>
      */
     public function provideInvalid(): array
