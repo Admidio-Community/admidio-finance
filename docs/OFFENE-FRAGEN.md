@@ -108,7 +108,7 @@ Das ist so gewollt oder vorerst so vereinbart. Es steht hier, damit es bei der W
 - keine E-Mails bei offenen Posten und Auslagen
 - keine Tarife im Mitgliedsantrag einer Unterorganisation bei „Gemeinsam“
 - keine völlig getrennten Vereine in einer gemeinsamen Installation
-- keine Übernahme von Daten aus dem alten Kassenbuch
+- kein Import von Buchungen aus anderen Kassenbüchern
 - höchstens drei Menüs, alles selten Gebrauchte hinter dem Zahnrad (entschieden 29.12.2026)
 - keine Vorauswahl nach Vereinsgröße auf der Seite „Module“ (entschieden 29.12.2026)
 

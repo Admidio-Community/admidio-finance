@@ -166,7 +166,7 @@
 
 ## 0.4.47-dev.1 (29.12.2026)
 
-- Kassenbuch: Belegnummern nach eigenem Muster, wie im bisherigen Kassenbuch. Das Muster kann das Kürzel der Kostenstelle, das Jahr und eine laufende Nummer enthalten, zum Beispiel `{KS}-{NNN}` für 100-001. Ohne Muster bleibt alles wie bisher
+- Kassenbuch: Belegnummern nach eigenem Muster. Das Muster kann das Kürzel der Kostenstelle, das Jahr und eine laufende Nummer enthalten, zum Beispiel `{KS}-{NNN}` für 100-001. Ohne Muster bleibt alles wie bisher
 - Kassenbuch: Kostenstellen haben ein freiwilliges Kürzel
 - Kassenbuch: Belegnummern stehen in der Buchung, in der Liste und im Export und sind Teil der Prüfsumme. Buchungen ohne Belegnummer behalten ihre bisherige Prüfsumme
 - Eine neue Tabelle und zwei neue Spalten in der Datenbank

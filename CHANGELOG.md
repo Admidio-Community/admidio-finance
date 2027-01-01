@@ -166,7 +166,7 @@
 
 ## 0.4.47-dev.1 (2026-12-29)
 
-- Cash book: receipt numbers in your own format, as in the previous cash book. The format can contain the code of the cost center, the year and a running number, for example `{KS}-{NNN}` for 100-001. Without a format everything stays as before
+- Cash book: receipt numbers in your own format. The format can contain the code of the cost center, the year and a running number, for example `{KS}-{NNN}` for 100-001. Without a format everything stays as before
 - Cash book: cost centers have an optional code
 - Cash book: receipt numbers are shown in the entry, the list and the export and are part of the checksum. Entries without a receipt number keep their previous checksum
 - One new table and two new columns in the database
