@@ -1,0 +1,26 @@
+title: Admidio Finance Documentation
+description: Offizielles Benutzer- und Admin-Handbuch für das Admidio Finance Plugin
+remote_theme: just-the-docs/just-the-docs
+
+# Suche & Navigation
+search_enabled: true
+heading_anchors: true
+
+# Hilfreiche Links oben rechts
+aux_links:
+  "GitHub Repository":
+    - "https://github.com/Admidio-Community/admidio-finance"
+  "Admidio Projekt":
+    - "https://github.com/Admidio-Community"
+
+# Callout-Boxen für Warnungen & Tipps (z. B. SEPA / Vergleichsjahr)
+callouts:
+  warning:
+    title: Wichtig
+    color: yellow
+  note:
+    title: Hinweis
+    color: blue
+
+# Footer
+footer_content: "Admidio Finance – Lizenziert unter GPL-2.0"
