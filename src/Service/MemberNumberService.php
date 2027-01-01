@@ -15,7 +15,6 @@ use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
 use AdmidioPlugin\Finance\Calculation\MemberNumberFormat;
 use AdmidioPlugin\Finance\Calculation\Tariff;
-use InvalidArgumentException;
 
 /**
  * Gives a number to members who have none. Existing numbers are never changed. The numbers are stored in the
@@ -87,12 +86,7 @@ final class MemberNumberService
      */
     public function hasValidFormat(): bool
     {
-        try {
-            new MemberNumberFormat($this->format);
-            return true;
-        } catch (InvalidArgumentException) {
-            return false;
-        }
+        return MemberNumberFormat::isValid($this->format);
     }
 
     /**

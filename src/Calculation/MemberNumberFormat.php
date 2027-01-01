@@ -33,17 +33,44 @@ final class MemberNumberFormat
      */
     public function __construct(string $format)
     {
-        if (preg_match('/^([^#<>\p{C}]*)(#{1,9})([^#<>\p{C}]*)$/Du', $format, $match) !== 1 || mb_strlen($format) > self::LENGTH || trim($format) !== $format) {
-            throw new InvalidArgumentException('Invalid format');
-        }
-
-        // "M1####" would create numbers whose beginning looks like a part of the running number
-        if (preg_match('/\d$/D', $match[1]) === 1 || preg_match('/^\d/', $match[3]) === 1) {
-            throw new InvalidArgumentException('Digit next to the running number');
+        $match = array();
+        $error = self::findError($format, $match);
+        if ($error !== null) {
+            throw new InvalidArgumentException($error);
         }
         $this->before = $match[1];
         $this->digits = strlen($match[2]);
         $this->behind = $match[3];
+    }
+
+    /**
+     * @param string $format The format with one group of 1 to 9 signs #.
+     * @return bool Returns true if the format is allowed, with the same rules as the constructor.
+     */
+    public static function isValid(string $format): bool
+    {
+        $match = array();
+        return self::findError($format, $match) === null;
+    }
+
+    /**
+     * Check the format. The constructor and isValid() use it both, so that there is only one place for the rules.
+     * @param string $format The format with one group of 1 to 9 signs #.
+     * @param array<int,string> $match Receives the text before, the signs # and the text behind.
+     * @return string|null Returns the reason why the format is not allowed, or null if it is allowed.
+     */
+    private static function findError(string $format, array &$match): ?string
+    {
+        if (preg_match('/^([^#<>\p{C}]*)(#{1,9})([^#<>\p{C}]*)$/Du', $format, $match) !== 1 || mb_strlen($format) > self::LENGTH || trim($format) !== $format) {
+            return 'Invalid format';
+        }
+
+        // "M1####" would create numbers whose beginning looks like a part of the running number
+        if (preg_match('/\d$/D', $match[1]) === 1 || preg_match('/^\d/', $match[3]) === 1) {
+            return 'Digit next to the running number';
+        }
+
+        return null;
     }
 
     /**
