@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## 0.4.80-dev.1 (01.01.2027)
+
+- Umstieg von Mitgliedsbeitrag: Ab Version 7.0.0 lässt Mitgliedsbeitrag alle Daten stehen, solange Finanzen installiert ist. Der Assistent empfiehlt dann das Entfernen und warnt nicht mehr vor der Seite „Deinstallation“. Bei älteren Versionen bleiben alle Warnungen, und der Assistent rät zum Update. Geprüft wird der Programmcode, nicht die Versionsnummer
+- Die Warnung beim Entfernen von Mitgliedsbeitrag sagt jetzt, dass die Daten bleiben, aber bis zum Schritt „Umschalten“ niemand einziehen kann
+- Vergleich: neuer Hinweis bei Familien mit einem Austritt im Jahr, weil Mitgliedsbeitrag erst ab 7.0.0 mit dem Austritt des Zahlers rechnet
+
 ## 0.4.79-dev.1 (01.01.2027)
 
 - Vergleich mit Mitgliedsbeitrag: Die Seite sagt jetzt, dass Mitgliedsbeitrag je Person einen Beitrag ohne Jahr speichert und das gewählte Jahr das Jahr seiner letzten Berechnung sein muss. Ist das gewählte Jahr nicht das laufende, erscheint eine Warnung. Die Hinweise zu Eintritt und Austritt nennen auch ein anderes Jahr als möglichen Grund. Der Vergleich bleibt für jedes Jahr möglich

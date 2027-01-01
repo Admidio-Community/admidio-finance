@@ -49,6 +49,7 @@ final class ComparisonPresenter
         Comparison::NOTE_PROVISIONAL => 'PLG_FINANCE_COMPARE_PROVISIONAL',
         Comparison::NOTE_ENTRY => 'PLG_FINANCE_COMPARE_ENTRY',
         Comparison::NOTE_EXIT => 'PLG_FINANCE_COMPARE_EXIT',
+        Comparison::NOTE_FAMILY_EXIT => 'PLG_FINANCE_COMPARE_FAMILY_EXIT',
         Comparison::NOTE_DISCOUNT => 'PLG_FINANCE_COMPARE_DISCOUNT'
     );
 

@@ -206,13 +206,14 @@ final class Extension
                 $warnings[] = $gL10n->get('PLG_FINANCE_WIZARD_REMOVAL', array(implode(', ', $unfinished)));
             }
         } elseif ($plugin->id === OldPlugin::ID) {
-            // newer versions know Finance and keep the profile fields
-            if (!(new OldPlugin($gDb))->keepsFields()) {
+            // newer versions know Finance and keep all data
+            $keepsData = (new OldPlugin($gDb))->keepsData();
+            if (!$keepsData) {
                 $warnings[] = $gL10n->get('PLG_FINANCE_REMOVAL_WARNING_MEMBERSHIP_FEE');
             }
             $unswitched = (new ProgressService($gDb, (int)$gCurrentOrgId))->getUnswitched();
             if ($unswitched !== array()) {
-                $warnings[] = $gL10n->get('PLG_FINANCE_WIZARD_REMOVAL_OLD', array(implode(', ', $unswitched)));
+                $warnings[] = $gL10n->get($keepsData ? 'PLG_FINANCE_WIZARD_REMOVAL_KEPT' : 'PLG_FINANCE_WIZARD_REMOVAL_OLD', array(implode(', ', $unswitched)));
             }
         }
 

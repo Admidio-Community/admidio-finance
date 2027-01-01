@@ -92,8 +92,8 @@ Dazu kommen Aufgaben ohne eigene Nummer: Testplan für den Umstieg an den Assist
 | R-01 | Wird „Profildaten kopieren“ noch genutzt? |
 | R-02 | Welcher Name soll in der Zeile „Übernommen aus Mitgliedsbeitrag von …“ stehen? |
 | R-03 | Wie Familienrollen in der Praxis aussehen, nur als Zahlen und ohne Namen: Anzahl, davon mit genau einem Leiter, ohne Leiter und ohne IBAN |
-| R-04 | Mitgliedsbeitrag soll beim Entfernen alle Daten behalten, solange Finanzen installiert ist. Die Änderung ist seit dem 30.12.2026 [eingereicht](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217) und am 31.12.2026 noch offen. Bis sie veröffentlicht ist, darf man Version 7 nur deaktivieren und nicht entfernen, sonst löscht sie IBANs und Mandate. Danach wird der Assistent angepasst ([#29](https://github.com/Admidio-Community/admidio-finance/issues/29)). |
-| R-05 | Wie heißen Plugin, Tabellen und Einstellungen, wenn Finanzen zu Mitgliedsbeitrag wird? Vorläufig bleibt der Name „Mitgliedsbeitrag“. Für Finanzen selbst sind Name und ID seit dem 30.12.2026 entschieden ([#12](https://github.com/Admidio-Community/admidio-finance/issues/12)). |
+| R-04 | **Erledigt am 01.01.2027.** Mitgliedsbeitrag behält beim Entfernen alle Daten, solange Finanzen installiert ist ([PR 217](https://github.com/rmbinder/Mitgliedsbeitrag/pull/217)). Die Änderung ist übernommen und kommt mit 7.0.0. Ältere Versionen löschen weiter, davor warnt der Assistent ([#29](https://github.com/Admidio-Community/admidio-finance/issues/29)). |
+| R-05 | **Überholt.** Finanzen wird nicht zu Mitgliedsbeitrag, sondern bleibt ein eigenes Plugin und ist der Nachfolger. Version 7 ist die letzte Version von Mitgliedsbeitrag. Name und ID von Finanzen sind seit dem 30.12.2026 entschieden ([#12](https://github.com/Admidio-Community/admidio-finance/issues/12)). |
 | R-06 | Zeitplan für Durchsicht und Übertragung |
 
 ### Bewusste Grenzen
@@ -166,7 +166,7 @@ Umgesetzt mit [PR 5](https://github.com/Admidio-Community/admidio-finance/pull/5
 
 - Den Umstieg gibt es in der ganzen Reihe 1.x.
 - Der Einzug in Finanzen ist gesperrt, bis umgeschaltet und Mitgliedsbeitrag deaktiviert ist.
-- Der Assistent empfiehlt, Version 7 nur zu deaktivieren, bis das Entfernen sicher ist (R-04).
+- Der Assistent empfiehlt das Entfernen von Version 7 nur, wenn die installierte Version alle Daten behält, also ab 7.0.0 (R-04).
 
 ### Seit 0.4.65-dev.1 gebaut
 

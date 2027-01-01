@@ -292,7 +292,7 @@ Das ist nur aussagekräftig, wenn der Stand in Mitgliedsbeitrag frisch berechnet
 4. Ab dem Stichtag schreibt nur noch Finanzen. **Beide Plugins dürfen nie gleichzeitig einziehen**, sonst wird doppelt abgebucht.
 5. Alte Rollen werden beendet, nicht gelöscht. Vorher prüfen, ob Rechte, E-Mail-Verteiler oder Termine daran hängen.
 
-**Vorsicht beim Entfernen von Mitgliedsbeitrag:** Es löscht dann seine Profilfelder mit IBAN und Mandaten. Ausgenommen ist das nur, wenn ein Plugin auf seiner Liste installiert ist (`src/Service/Installation.php`, `DEPENDENT_PLUGINS`). Vor dem ersten Umstieg muss Finanzen auf diese Liste. Bis dahin darf Mitgliedsbeitrag nur deaktiviert, nicht entfernt werden.
+**Vorsicht beim Entfernen von Mitgliedsbeitrag:** Es löscht dann seine Profilfelder mit IBAN und Mandaten. Ausgenommen ist das nur, wenn ein Plugin auf seiner Liste installiert ist (`src/Service/Installation.php`, `DEPENDENT_PLUGINS`). Ab 7.0.0 steht Finanzen auf dieser Liste, dann bleiben alle Daten stehen (R-04). Ältere Versionen dürfen nur deaktiviert, nicht entfernt werden.
 
 ## 8. Risiken
 
