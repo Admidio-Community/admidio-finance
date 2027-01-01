@@ -430,7 +430,7 @@
   <string name="PLG_FINANCE_DEPUTY_MAIL">Somebody has started to stand in for the treasurer.</string>
   <string name="PLG_FINANCE_DEPUTY_START">Start</string>
   <string name="PLG_FINANCE_DEPUTY_UNTIL">#VAR1# is the deputy until #VAR2#</string>
-  <string name="PLG_FINANCE_DESCRIPTION">Tariff list and preview for membership fees: fixed amounts, percentages, amounts by consumption and tiers by place in the family.</string>
+  <string name="PLG_FINANCE_DESCRIPTION">Membership fees and cash book for clubs: calculate fees from tariffs, manage payments and SEPA direct debits, and keep the club’s accounts with receipts, bank statements and year-end closing.</string>
   <string name="PLG_FINANCE_DONATIONS">Donations</string>
   <string name="PLG_FINANCE_DONATIONS_DESC">Select the donations of one person. One donation leads to a single certificate, several ones to a collective certificate.</string>
   <string name="PLG_FINANCE_DONATION_ADD">Issue a certificate</string>

@@ -430,7 +430,7 @@
   <string name="PLG_FINANCE_DEPUTY_MAIL">Jemand hat die Vertretung der Kassenführung begonnen.</string>
   <string name="PLG_FINANCE_DEPUTY_START">Vertretung beginnen</string>
   <string name="PLG_FINANCE_DEPUTY_UNTIL">#VAR1# vertritt bis #VAR2#</string>
-  <string name="PLG_FINANCE_DESCRIPTION">Tarifliste und Vorschau für Mitgliedsbeiträge: feste Beträge, Prozentsätze, Beträge nach Verbrauch und Staffeln nach dem Platz in der Familie.</string>
+  <string name="PLG_FINANCE_DESCRIPTION">Mitgliedsbeiträge und Kassenbuch für Vereine: Beiträge nach Tarifen berechnen, Zahlungen und SEPA-Lastschriften verwalten und die Vereinskasse mit Belegen, Kontoauszügen und Jahresabschluss führen.</string>
   <string name="PLG_FINANCE_DONATIONS">Spenden</string>
   <string name="PLG_FINANCE_DONATIONS_DESC">Wähle die Spenden einer Person aus. Aus einer Spende wird eine einzelne Bestätigung, aus mehreren eine Sammelbestätigung.</string>
   <string name="PLG_FINANCE_DONATION_ADD">Bestätigung ausstellen</string>
